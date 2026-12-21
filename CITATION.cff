@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite this paper, please use the metadata below."
+type: article
+title: "The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets"
+authors:
+  - family-names: Goel
+    given-names: Dave
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25504226"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25504225"
+    description: "Zenodo Concept DOI (latest version)"
+repository-code: "https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds"
+url: "https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds"

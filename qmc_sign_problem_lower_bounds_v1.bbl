@@ -1,0 +1,323 @@
+\begin{thebibliography}{10}
+
+\bibitem{Loh1990}
+E.~Y. Loh, J.~E. Gubernatis, R.~T. Scalettar, S.~R. White, D.~J. Scalapino, and
+  R.~L. Sugar.
+\newblock Sign problem in the numerical simulation of many-electron systems.
+\newblock {\em Physical Review B}, 41:9301--9307, 1990.
+
+\bibitem{Foulkes2001}
+W.~M.~C. Foulkes, L.~Mitas, R.~J. Needs, and G.~Rajagopal.
+\newblock Quantum {Monte Carlo} simulations of solids.
+\newblock {\em Reviews of Modern Physics}, 73:33--83, 2001.
+
+\bibitem{Prokofev1998}
+N.~V. Prokof'ev, B.~V. Svistunov, and I.~S. Tupitsyn.
+\newblock Exact, complete, and universal continuous-time worldline {Monte
+  Carlo} approach to the statistics of discrete quantum systems.
+\newblock {\em Journal of Experimental and Theoretical Physics}, 87:310--321,
+  1998.
+
+\bibitem{Sandvik2010}
+Anders~W. Sandvik.
+\newblock Computational studies of quantum spin systems.
+\newblock In {\em AIP Conference Proceedings}, volume 1297, pages 135--338,
+  2010.
+
+\bibitem{DEmidio2020}
+Jonathan D'Emidio, Stefan Wessel, and Fr{\'e}d{\'e}ric Mila.
+\newblock Reduction of the sign problem near {$T=0$} in quantum {Monte Carlo}
+  simulations.
+\newblock {\em Physical Review B}, 102:064420, 2020.
+
+\bibitem{Shepherd2014}
+James~J. Shepherd, Gustavo~E. Scuseria, and James~S. Spencer.
+\newblock Sign problem in full configuration interaction quantum {Monte Carlo}:
+  Linear and sublinear representation regimes for the exact wave function.
+\newblock {\em Physical Review B}, 90:155130, 2014.
+
+\bibitem{TroyerWiese2005}
+Matthias Troyer and Uwe-Jens Wiese.
+\newblock Computational complexity and fundamental limitations to fermionic
+  quantum {Monte Carlo} simulations.
+\newblock {\em Physical Review Letters}, 94:170201, 2005.
+
+\bibitem{Bravyi2008}
+Sergey Bravyi, David~P. DiVincenzo, Roberto Oliveira, and Barbara~M. Terhal.
+\newblock The complexity of stoquastic local {Hamiltonian} problems.
+\newblock {\em Quantum Information and Computation}, 8:361--385, 2008.
+
+\bibitem{KlassenTerhal2019}
+Joel Klassen and Barbara~M. Terhal.
+\newblock Two-local qubit {Hamiltonians}: when are they stoquastic?
+\newblock {\em Quantum}, 3:139, 2019.
+
+\bibitem{MarvianLidarHen2019}
+Milad Marvian, Daniel~A. Lidar, and Itay Hen.
+\newblock On the computational complexity of curing non-stoquastic
+  {Hamiltonians}.
+\newblock {\em Nature Communications}, 10:1571, 2019.
+
+\bibitem{Klassen2020}
+Joel Klassen, Milad Marvian, Stephen Piddock, Marios Ioannou, Itay Hen, and
+  Barbara~M. Terhal.
+\newblock Hardness and ease of curing the sign problem for two-local qubit
+  {Hamiltonians}.
+\newblock {\em SIAM Journal on Computing}, 49:1332--1362, 2020.
+
+\bibitem{Ioannou2020}
+Marios Ioannou, Stephen Piddock, Milad Marvian, Joel Klassen, and Barbara~M.
+  Terhal.
+\newblock Termwise versus globally stoquastic local {Hamiltonians}: questions
+  of complexity and sign-curing, 2020.
+\newblock arXiv:2007.11964.
+
+\bibitem{Hen2021}
+Itay Hen.
+\newblock Determining quantum {Monte Carlo} simulability with geometric phases.
+\newblock {\em Physical Review Research}, 3:023080, 2021.
+
+\bibitem{RingelKovrizhin2017}
+Zohar Ringel and Dmitry~L. Kovrizhin.
+\newblock Quantized gravitational responses, the sign problem, and quantum
+  complexity.
+\newblock {\em Science Advances}, 3:e1701758, 2017.
+
+\bibitem{Golan2020}
+Omri Golan, Adam Smith, and Zohar Ringel.
+\newblock Intrinsic sign problem in fermionic and bosonic chiral topological
+  matter.
+\newblock {\em Physical Review Research}, 2:043032, 2020.
+
+\bibitem{Ellison2021}
+Tyler~D. Ellison, Kohtaro Kato, Zi-Wen Liu, and Timothy~H. Hsieh.
+\newblock Symmetry-protected sign problem and magic in quantum phases of
+  matter.
+\newblock {\em Quantum}, 5:612, 2021.
+
+\bibitem{Hangleiter2020}
+Dominik Hangleiter, Ingo Roth, Daniel Nagaj, and Jens Eisert.
+\newblock Easing the {Monte Carlo} sign problem.
+\newblock {\em Science Advances}, 6:eabb8341, 2020.
+
+\bibitem{LevyClark2021}
+Ryan Levy and Bryan~K. Clark.
+\newblock Mitigating the sign problem through basis rotations.
+\newblock {\em Physical Review Letters}, 126:216401, 2021.
+
+\bibitem{Booth2009}
+George~H. Booth, Alex J.~W. Thom, and Ali Alavi.
+\newblock Fermion {Monte Carlo} without fixed nodes: A game of life, death, and
+  annihilation in {Slater} determinant space.
+\newblock {\em The Journal of Chemical Physics}, 131:054106, 2009.
+
+\bibitem{MurotaTodo2025}
+Keisuke Murota and Synge Todo.
+\newblock Local basis transformation to mitigate negative sign problems, 2025.
+\newblock arXiv:2501.18069.
+
+\bibitem{Herz2026}
+Julius~S. Herz, Robin Sch{\"a}fer, Mat{\'i}as~G. Gonzalez, and David~J. Luitz.
+\newblock Sign-optimized quantum {Monte Carlo}, 2026.
+\newblock arXiv:2607.24679.
+
+\bibitem{Zhang2022}
+Xu~Zhang, Gaopei Pan, Xiao~Yan Xu, and Zi~Yang Meng.
+\newblock Fermion sign bounds theory in quantum {Monte Carlo} simulation.
+\newblock {\em Physical Review B}, 106:035121, 2022.
+
+\bibitem{Alet2016}
+Fabien Alet, Kedar Damle, and Sumiran Pujari.
+\newblock Sign-problem-free {Monte Carlo} simulation of certain frustrated
+  quantum magnets.
+\newblock {\em Physical Review Letters}, 117:197203, 2016.
+
+\bibitem{Honecker2016}
+Andreas Honecker, Stefan Wessel, R.~Kerkdyk, Thomas Pruschke, Fr{\'e}d{\'e}ric
+  Mila, and Bruce Normand.
+\newblock Thermodynamic properties of highly frustrated quantum spin ladders:
+  Influence of many-particle bound states.
+\newblock {\em Physical Review B}, 93:054408, 2016.
+
+\bibitem{Wessel2018}
+Stefan Wessel, I.~Niesen, J.~Stapmanns, B.~Normand, F.~Mila, P.~Corboz, and
+  A.~Honecker.
+\newblock Thermodynamic properties of the {Shastry-Sutherland} model from
+  quantum {Monte Carlo} simulations.
+\newblock {\em Physical Review B}, 98:174432, 2018.
+
+\bibitem{Weber2022}
+Lukas Weber, Nils Caci, and Stefan Wessel.
+\newblock Cluster quantum {Monte Carlo} study of two-dimensional weakly coupled
+  frustrated trimer antiferromagnets.
+\newblock {\em Physical Review B}, 106:035141, 2022.
+
+\bibitem{ShastrySutherland1981}
+B.~Sriram Shastry and Bill Sutherland.
+\newblock Exact ground state of a quantum mechanical antiferromagnet.
+\newblock {\em Physica B+C}, 108:1069--1070, 1981.
+
+\bibitem{Mondaini2022}
+Rubem Mondaini, S.~Tarat, and Richard~T. Scalettar.
+\newblock Quantum critical points and the sign problem.
+\newblock {\em Science}, 375:418--424, 2022.
+
+\bibitem{Blankenbecler1981}
+R.~Blankenbecler, D.~J. Scalapino, and R.~L. Sugar.
+\newblock {Monte Carlo} calculations of coupled boson-fermion systems. {I}.
+\newblock {\em Physical Review D}, 24:2278--2286, 1981.
+
+\bibitem{Hirsch1983}
+J.~E. Hirsch.
+\newblock Discrete {Hubbard-Stratonovich} transformation for fermion lattice
+  models.
+\newblock {\em Physical Review B}, 28:4059--4061, 1983.
+
+\bibitem{Nicholson2016}
+Amy~N. Nicholson.
+\newblock Lattice methods and effective field theory.
+\newblock In {\em An Advanced Course in Computational Nuclear Physics}, volume
+  936 of {\em Lecture Notes in Physics}, pages 155--236. Springer, 2017.
+
+\bibitem{WuZhang2005}
+Congjun Wu and Shou-Cheng Zhang.
+\newblock Sufficient condition for absence of the sign problem in the fermionic
+  quantum {Monte Carlo} algorithm.
+\newblock {\em Physical Review B}, 71:155115, 2005.
+
+\bibitem{LiJiangYao2016}
+Zi-Xiang Li, Yi-Fan Jiang, and Hong Yao.
+\newblock Majorana-time-reversal symmetries: A fundamental principle for
+  sign-problem-free quantum {Monte Carlo} simulations.
+\newblock {\em Physical Review Letters}, 117:267002, 2016.
+
+\bibitem{Wei2016}
+Z.~C. Wei, Congjun Wu, Yi~Li, Shiwei Zhang, and T.~Xiang.
+\newblock Majorana positivity and the fermion sign problem of quantum {Monte
+  Carlo} simulations.
+\newblock {\em Physical Review Letters}, 116:250601, 2016.
+
+\bibitem{LiYao2019}
+Zi-Xiang Li and Hong Yao.
+\newblock Sign-problem-free fermionic quantum {Monte Carlo}: Developments and
+  applications.
+\newblock {\em Annual Review of Condensed Matter Physics}, 10:337--356, 2019.
+
+\bibitem{ChandrasekharanWiese1999}
+Shailesh Chandrasekharan and Uwe-Jens Wiese.
+\newblock Meron-cluster solution of fermion sign problems.
+\newblock {\em Physical Review Letters}, 83:3116--3119, 1999.
+
+\bibitem{Nyfeler2008}
+Matthias Nyfeler, F.-J. Jiang, F.~K{\"a}mpfer, and U.-J. Wiese.
+\newblock Nested cluster algorithm for frustrated quantum antiferromagnets.
+\newblock {\em Physical Review Letters}, 100:247206, 2008.
+
+\bibitem{Anderson1951}
+P.~W. Anderson.
+\newblock Limits on the energy of the antiferromagnetic ground state.
+\newblock {\em Physical Review}, 83:1260, 1951.
+
+\bibitem{Symanzik1965}
+Kurt Symanzik.
+\newblock Proof and refinements of an inequality of {Feynman}.
+\newblock {\em Journal of Mathematical Physics}, 6:1155--1156, 1965.
+
+\bibitem{Thompson1972}
+Robert~C. Thompson.
+\newblock Principal submatrices {IX}: Interlacing inequalities for singular
+  values of submatrices.
+\newblock {\em Linear Algebra and its Applications}, 5:1--12, 1972.
+
+\bibitem{Viteritti2026}
+Luciano~Loris Viteritti, Riccardo Rende, Subir Sachdev, and Giuseppe Carleo.
+\newblock Approaching the thermodynamic limit with neural-network quantum
+  states, 2026.
+\newblock arXiv:2602.02665.
+
+\bibitem{WhiteChernyshev2007}
+Steven~R. White and A.~L. Chernyshev.
+\newblock N{\'e}el order in square and triangular lattice {Heisenberg} models.
+\newblock {\em Physical Review Letters}, 99:127004, 2007.
+
+\bibitem{Hagymasi2021}
+Imre Hagym{\'a}si, Robin Sch{\"a}fer, Roderich Moessner, and David~J. Luitz.
+\newblock Possible inversion symmetry breaking in the {$S=1/2$} pyrochlore
+  {Heisenberg} magnet.
+\newblock {\em Physical Review Letters}, 126:117204, 2021.
+
+\bibitem{Depenbrock2012}
+Stefan Depenbrock, Ian~P. McCulloch, and Ulrich Schollw{\"o}ck.
+\newblock Nature of the spin-liquid ground state of the {$S=1/2$} {Heisenberg}
+  model on the kagome lattice.
+\newblock {\em Physical Review Letters}, 109:067201, 2012.
+
+\bibitem{Liao2017}
+H.~J. Liao, Z.~Y. Xie, J.~Chen, Z.~Y. Liu, H.~D. Xie, R.~Z. Huang, B.~Normand,
+  and T.~Xiang.
+\newblock Gapless spin-liquid ground state in the {$S=1/2$} kagome
+  antiferromagnet.
+\newblock {\em Physical Review Letters}, 118:137202, 2017.
+
+\bibitem{Gong2014}
+Shou-Shu Gong, Wei Zhu, D.~N. Sheng, Olexei~I. Motrunich, and Matthew P.~A.
+  Fisher.
+\newblock Plaquette ordered phase and quantum phase diagram in the spin-{$1/2$}
+  {$J_1$--$J_2$} square {Heisenberg} model.
+\newblock {\em Physical Review Letters}, 113:027201, 2014.
+
+\bibitem{Iqbal2019}
+Yasir Iqbal, Tobias M{\"u}ller, Pratyay Ghosh, Michel J.~P. Gingras, Harald~O.
+  Jeschke, Stephan Rachel, Johannes Reuther, and Ronny Thomale.
+\newblock Quantum and classical phases of the pyrochlore {Heisenberg} model
+  with competing interactions.
+\newblock {\em Physical Review X}, 9:011005, 2019.
+
+\bibitem{NomuraImada2021}
+Yusuke Nomura and Masatoshi Imada.
+\newblock Dirac-type nodal spin liquid revealed by refined quantum many-body
+  solver using neural-network wave function, correlation ratio, and level
+  spectroscopy.
+\newblock {\em Physical Review X}, 11:031034, 2021.
+
+\bibitem{KranitzPenc2026}
+P{\'e}ter Kr{\'a}nitz and Karlo Penc.
+\newblock Rigorous {Anderson}-type lower bounds on the ground-state energy of
+  the pyrochlore {Heisenberg} antiferromagnet, 2026.
+\newblock arXiv:2601.07800.
+
+\bibitem{Verstraete2002}
+Frank Verstraete and Henri Verschelde.
+\newblock Fidelity of mixed states of two qubits.
+\newblock {\em Physical Review A}, 66:022307, 2002.
+
+\bibitem{KarakashianHen2026}
+Armen Karakashian and Itay Hen.
+\newblock Dismantling the stoquastic dichotomy, 2026.
+\newblock arXiv:2607.18596.
+
+\bibitem{Cepas2008}
+O.~C{\'e}pas, C.~M. Fong, P.~W. Leung, and C.~Lhuillier.
+\newblock Quantum phase transition induced by {Dzyaloshinskii-Moriya}
+  interactions in the kagome antiferromagnet.
+\newblock {\em Physical Review B}, 78:140405, 2008.
+
+\bibitem{Essafi2017}
+Karim Essafi, Owen Benton, and L.~D.~C. Jaubert.
+\newblock Generic nearest-neighbor kagome model: {XYZ} and
+  {Dzyaloshinskii-Moriya} couplings with comparison to the pyrochlore-lattice
+  case.
+\newblock {\em Physical Review B}, 96:205126, 2017.
+
+\bibitem{ChenHeyl2024}
+Ao~Chen and Markus Heyl.
+\newblock Empowering deep neural quantum states through efficient optimization.
+\newblock {\em Nature Physics}, 20:1476--1481, 2024.
+
+\bibitem{Corboz2013}
+Philippe Corboz and Fr{\'e}d{\'e}ric Mila.
+\newblock Tensor network study of the {Shastry-Sutherland} model in zero
+  magnetic field.
+\newblock {\em Physical Review B}, 87:115144, 2013.
+
+\end{thebibliography}

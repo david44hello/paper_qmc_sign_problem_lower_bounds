@@ -1,0 +1,609 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\IPR}{IPR}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\abs}{abs}
+
+\title[QMC Sign Problem Under Single-Site Rotations]{The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10, 82B20; Secondary 82B80, 15A42}
+\keywords{quantum Monte Carlo sign problem, frustrated quantum magnets, single-site unitary rotations, Anderson cluster bounds, Bloch--Gram identities, Fermi--Hubbard model}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25504226}{December 21, 2026, 20:36 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The quantum Monte Carlo (QMC) sign problem is a central barrier to unbiased simulation of frustrated quantum magnets, chiral spin materials, and doped correlated fermions. Existing results establish worst-case $\mathsf{NP}$-hardness for arbitrary spin glasses, binary decision complexity for exact stoquasticity, or topological/symmetry-protected obstructions, leaving open whether continuous single-site unitary rotations can drive the entrywise-comparison free-energy cost density $\Delta f(\beta, U) = f_\beta(H) - f_\beta(H_{\abs}^{(U)})$ to zero as $N \to \infty$ on canonical frustrated lattices. Here we prove uniform $N \to \infty$ thermodynamic lower bounds under single-site $\mathrm{SU}(2)^N$ rotations together with local matrix-norm and tensor-weight identities across fixed-size cluster and fermionic orbital unitary hierarchies. First, for arbitrary bilinear spin-$1/2$ coupling tensors $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ on any simple graph (isotropic Heisenberg, anisotropic XXZ/XYZ, and chiral Dzyaloshinskii--Moriya) and any $U \in \mathrm{SU}(2)^N$, we prove the two-spin-flip singular-value interlacing floor $|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}| = \tfrac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge \tfrac{1}{2}\sigma_{\min}(\mathbf{J}_e)$. Combining this with finite-cluster Anderson superadditivity and Peierls--Bogoliubov duality proves strictly positive $N\to\infty$ zero-temperature floors $c := \liminf_{N\to\infty}\Delta f_{\min}^{(1)}(\infty; N) > 0$ and finite-temperature guarantees $\liminf_{N\to\infty}\Delta f_{\min}^{(1)}(\beta; N) \ge c - (\ln 2)/\beta > 0$ for $\beta > (\ln 2)/c$ (e.g., $c \ge 0.1158\,J$, $\beta J > 5.99$ on 2D triangular; $c \ge 0.1849\,J$ on 3D pyrochlore; $c \ge 0.0271\,J$, $\beta J > 25.58$ on 2D kagome; and $c \ge 0.2627\,J_1$ on 2D $J_1$--$J_2$ square at $J_2 = 0.65\,J_1$; all $20$ reported Anderson bounds certified via arbitrary-precision exact integer congruence), while explaining individual-bond two-flip cancellation on rank-deficient XY and Kitaev bonds. Second, for arbitrary fixed-size $r$-site clusters under $\prod_c \mathrm{U}(2^{r_c})$, we prove an exact multi-bond Bloch--Gram two-cluster-flip Frobenius identity separating vertex-disjoint matchings ($\ge \tfrac{1}{16}\sum J_{ab}^2$, with a single-bond Schatten-$1$/$\ell_1$ floor $\ge \tfrac{1}{8}|J_{ab}|$ and an explicit single-bond $\mathbb{Z}_3$-DFT witness $(2\sqrt{5}+\sqrt{2})/24 \approx 0.2453 < \tfrac{1}{4}$) from shared-vertex two-dimer fans ($\mathbb{Z}_3$-DFT witnesses $\tfrac{1}{12} < \tfrac{1}{8}$ and $\tfrac{1}{6} < \tfrac{3}{16}$, bounded $\ge \tfrac{1}{16}J^2$ by singlet nullification). Third, for repulsive Hubbard models under $\mathrm{U}(M)\times\mathrm{U}(M)$, we prove exact interaction-tensor IPR identities $\sum_{(p,r)\ne(q,s)}|V_{pq;rs}|^2 \ge U^2 M(1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)))$ and show via a $2\times 2$ $\IPR=1/2$ sign-free construction (alongside conditional Shastry--Sutherland dimer collapse) that positive off-diagonal norms do not alone imply $\Delta f > 0$ (Open Questions~7.1--7.2), while delineating the boundary with centered Hirsch charge-channel and non-worldline auxiliary-field/Meron representations.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-21, 20:34 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v1}).
+\item \textbf{2026-12-21, 20:36 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25504226}{doi:10.5281/zenodo.25504226} (latest version at \href{https://doi.org/10.5281/zenodo.25504225}{doi:10.5281/zenodo.25504225}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\section{Introduction}
+\label{sec:intro}
+
+Quantum Monte Carlo (QMC) methods remove the exponential sign-reweighting barrier to unbiased equilibrium sampling whenever the chosen expansion consists exclusively of nonnegative configuration weights~\cite{Loh1990,Foulkes2001,Prokofev1998,Sandvik2010} (subject to standard Markov-chain mixing and autocorrelation requirements). In a computational basis rotated by $U$, the entrywise-comparison average sign/phase is governed by the free-energy cost density $\Delta f(\beta, U)$,
+\begin{equation}
+  \langle e^{i\theta} \rangle_\beta = \frac{Z(H)}{Z\!\big(H_{\abs}^{(U)}\big)} = \exp\!\big(-\beta N\,\Delta f(\beta, U)\big),
+  \qquad
+  \Delta f(\beta, U) := f_\beta(H) - f_\beta\!\big(H_{\abs}^{(U)}\big) \ge 0,
+  \label{eq:avg-sign}
+\end{equation}
+where $f_\beta(H) = -(\beta N)^{-1}\ln\Tr(e^{-\beta H})$ is the free-energy density and $H_{\abs}^{(U)}$ is the stoquasticized comparison Hamiltonian obtained by replacing every off-diagonal entry of $H^{(U)} := U^\dagger H U$ by its negative modulus. Whenever $\Delta f(\beta, U) \ge c > 0$ uniformly in system size $N$ (in contrast to finite-size or low-temperature sign recovery where $\Delta f(\beta, U) \to 0$ as $\beta \to \infty$~\cite{DEmidio2020}), equation~\eqref{eq:avg-sign} forces exponential suppression $\langle e^{i\theta}\rangle_\beta \le e^{-\beta N c}$ with $\beta N$. Because $\Delta f(\beta, U)$ is explicitly basis-dependent (and characterizes the entrywise worldline/path-integral absolute-weight expansion~\cite{Prokofev1998,Sandvik2010,Shepherd2014}), a fundamental open question is whether continuous unitary basis rotations within an algorithmically tractable local subgroup $\mathcal{G}$ can eliminate---or drive to a subextensive sign exponent $\Delta f_{\min}^{\mathcal{G}}(\beta) := \inf_{U \in \mathcal{G}} \Delta f(\beta, U) \to 0$ as $N\to\infty$---this free-energy cost on canonical physical Hamiltonians.
+
+Prior landmark results establish three complementary regimes yet leave quantitative thermodynamic lower bounds on canonical non-topological models open:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Worst-case and binary stoquasticity complexity:} Troyer and Wiese~\cite{TroyerWiese2005} proved worst-case $\mathsf{NP}$-hardness of computing thermal expectation values (and of a generic solution to the sign problem) for non-stoquastic spin glasses, while Bravyi \emph{et al.}~\cite{Bravyi2008}, Klassen and Terhal~\cite{KlassenTerhal2019}, Marvian, Lidar, and Hen~\cite{MarvianLidarHen2019}, Klassen \emph{et al.}~\cite{Klassen2020} (who also established a polynomial-time decision algorithm for two-local qubit Hamiltonians without one-local terms), Ioannou \emph{et al.}~\cite{Ioannou2020}, and Hen~\cite{Hen2021} classified the binary decision problem of exact termwise versus global stoquasticity curing ($\mathsf{NP}$-hard / $\mathsf{coNP}$-hard / $\Sigma_2^p$-hard / vanishing geometric phase). A negative binary verdict does not preclude a subextensive sign exponent $\Delta f_{\min}^{\mathcal{G}}(\beta) \to 0$ on translation-invariant physical lattices.
+  \item \emph{Chiral topological and symmetry-protected obstructions:} Ringel and Kovrizhin~\cite{RingelKovrizhin2017} and Golan, Smith, and Ringel~\cite{Golan2020} proved that quantized gravitational/thermal-Hall anomalies obstruct local stoquastic realizations within the corresponding chiral topological phase classes, while Ellison \emph{et al.}~\cite{Ellison2021} established symmetry-protected sign obstructions in select non-chiral phases. These topological and SPT obstructions do not yield quantitative thermodynamic floors on canonical frustrated magnets lacking established chiral anomalies---such as the $120^\circ$ N\'eel triangular antiferromagnet, kagome and pyrochlore Heisenberg magnets, frustrated $J_1$--$J_2$ square lattices, and doped repulsive Hubbard models.
+  \item \emph{Empirical basis mitigation, average-sign bounds, and special escape constructions:} Hangleiter \emph{et al.}~\cite{Hangleiter2020} optimized matrix-norm non-stoquasticity proxies on frustrated ladders; Levy and Clark~\cite{LevyClark2021} demonstrated empirical sign mitigation via single-particle orbital rotations in FCIQMC/Hubbard systems~\cite{Booth2009}; Murota and Todo~\cite{MurotaTodo2025} developed adaptive ground-state-dependent local basis optimization applied to Shastry--Sutherland and kagome models; Herz \emph{et al.}~\cite{Herz2026} investigated sign-optimized local and cluster bases on frustrated Heisenberg magnets; Zhang \emph{et al.}~\cite{Zhang2022} derived complementary bounds on the average fermion sign in fixed-representation QMC; Alet, Damle, and Pujari~\cite{Alet2016}, Honecker \emph{et al.}~\cite{Honecker2016}, Wessel \emph{et al.}~\cite{Wessel2018}, D'Emidio, Wessel, and Mila~\cite{DEmidio2020}, and Weber, Caci, and Wessel~\cite{Weber2022} identified two-site dimer and cluster bases that eliminate or suppress the sign problem on orthogonal-dimer Shastry--Sutherland~\cite{ShastrySutherland1981} and symmetric ladder/trimer models; and Mondaini, Tarat, and Scalettar~\cite{Mondaini2022} observed fixed-basis sign drops near quantum critical points. None of these works proves closed-form rotation-uniform thermodynamic lower bounds $\Delta f_{\min}^{\mathrm{SU}(2)^N}(\beta) > 0$ as $N \to \infty$.
+\end{enumerate}
+
+In this paper we establish exact $N\to\infty$ thermodynamic-limit free-energy lower bounds under single-site $\mathrm{SU}(2)^N$ rotations together with exact local matrix-norm and tensor-weight identities across fixed-size $r$-site cluster unitaries $\prod_c \mathrm{U}(2^{r_c})$ and fermionic single-particle orbital rotations $\mathrm{U}(M)\times\mathrm{U}(M)$, while cleanly delineating where non-worldline auxiliary-field (Hubbard--Stratonovich/Majorana)~\cite{Blankenbecler1981,Hirsch1983,Nicholson2016,WuZhang2005,LiJiangYao2016,Wei2016,LiYao2019} and Meron-cluster~\cite{ChandrasekharanWiese1999,Nyfeler2008} representations bypass positive entrywise comparison costs.
+
+\paragraph{Summary of main results.}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Single-site $\mathrm{SU}(2)^N$ singular-value interlacing floor (Theorem~\ref{thm:cofactor}):} For any bilinear spin-$1/2$ coupling tensor $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ on a simple graph (isotropic Heisenberg, anisotropic XXZ/XYZ, chiral Dzyaloshinskii--Moriya) and any $U \in \mathrm{SU}(2)^N$, $|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}| = \tfrac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge \tfrac{1}{2}\sigma_{\min}(\mathbf{J}_e)$, recovering exact basis invariance $\equiv |J_e|/2$ for isotropic Heisenberg, preserving $\ge |J_e|/2$ under arbitrary chiral DM vectors, and explaining individual-bond two-spin-flip cancellation on rank-deficient XY and Kitaev bonds.
+  \item \textbf{Thermodynamic-limit $\mathrm{SU}(2)^N$ floors at $T=0$ and $T>0$ (Theorem~\ref{thm:thermo}):} Combining Theorem~\ref{thm:cofactor} with finite-cluster Anderson superadditivity~\cite{Anderson1951} and finite-temperature Peierls--Bogoliubov duality~\cite{Symanzik1965} proves strictly positive $N\to\infty$ floors $\liminf_{N\to\infty}\Delta f_{\min}^{(1)} > 0$ across 2D triangular, 2D kagome, 3D pyrochlore, and 2D $J_1$--$J_2$ square lattices (Table~\ref{tab:anderson}).
+  \item \textbf{Fixed-size $r$-site cluster Bloch--Gram norm dichotomy, Schatten-$1$/$\ell_1$ floor, and conditional dimer escape (Theorem~\ref{thm:cluster}):} For arbitrary disjoint clusters of sizes $r_A, r_B \ge 1$, we prove the exact multi-bond Bloch--Gram Frobenius identity (with the required cross-site block transpose), prove the unconditional local norm floor $(d_A d_B)^{-1}\|H_{AB}^{(2)}\|_F^2 \ge \tfrac{1}{16}\sum J_{ab}^2$ for single-bond and vertex-disjoint matchings, expose explicit $\mathbb{Z}_3$-DFT shared-vertex two-dimer fan witnesses ($\tfrac{1}{12} < \tfrac{1}{8}$ and $\tfrac{1}{6} < \tfrac{3}{16}$) alongside strictly positive singlet-nullified floors $\ge \tfrac{1}{16}J^2$, prove a dimension-independent Schatten-$1$/$\ell_1$ floor $\ge \tfrac{1}{8}|J_{ab}|$ (exact $\tfrac{1}{4}|J_{ab}|$ on all controlled-$\mathrm{SU}(2)$ bases), and state a two-qubit concurrence--energy bound alongside conditional $T=0$ Shastry--Sutherland singlet collapse (without claiming an $N\to\infty$ cluster free-energy floor; Open Question~7.1).
+  \item \textbf{Fermionic $\mathrm{U}(M)\times\mathrm{U}(M)$ IPR norm duality and non-worldline boundary (Theorems~\ref{thm:hubbard}--\ref{thm:boundary}):} We prove exact scaled inclusion--exclusion and doubly-stochastic monomial-complement interaction-tensor identities for repulsive Hubbard models, contrast the known 1D open-chain Jordan--Wigner stoquastic null control ($\IPR = 1$) and an explicit $2\times 2$ $\IPR=1/2$ sign-free orbital basis against local optimization traps on larger doped lattices, and present the centered grand-canonical Hirsch charge-channel AFQMC identity alongside a remark delineating Majorana, Meron, and vanishing-geometric-phase representations.
+  \item \textbf{Multi-GPU benchmarks, independent numerical verification, and exact integer certificates:} Multi-GPU \texttt{complex128} optimization and Lanczos/dense-\texttt{eigh} benchmarks (Section~\ref{sec:numerics}), independent numerical verification checks, and overflow-checked exact integer congruence certificates for all $20$ rows of Table~\ref{tab:anderson} verify the stated identities and bounds and sharply delineate Open Questions~7.1--7.3.
+\end{enumerate}
+
+\section{Formal Setup and Variational Framework}
+\label{sec:setup}
+
+Let $H = H^\dagger$ act on a finite-dimensional Hilbert space $\mathcal{H} \cong \mathbb{C}^D$ with fixed orthonormal computational basis $\{|a\rangle\}_{a=1}^D$. For any unitary $U \in \mathrm{U}(D)$, write $H^{(U)} := U^\dagger H U$ and define its stoquasticized comparison matrix $H_{\abs}^{(U)}$ entrywise by
+\begin{equation}
+  \big(H_{\abs}^{(U)}\big)_{ab} :=
+  \begin{cases}
+    H^{(U)}_{aa}, & a = b,\\
+    -|H^{(U)}_{ab}|, & a \ne b.
+  \end{cases}
+  \label{eq:Habs}
+\end{equation}
+Because $H^{(U)}$ is Hermitian, $H_{\abs}^{(U)}$ is real symmetric with nonpositive off-diagonal entries (stoquastic) and satisfies $(H_{\abs}^{(U)})_{\abs} = H_{\abs}^{(U)}$. For a lattice of $N$ sites and inverse temperature $\beta = T^{-1} > 0$, define $f_\beta(H) := -(\beta N)^{-1}\ln\Tr(e^{-\beta H})$, $e_0(H) := N^{-1}\lambda_{\min}(H)$, $\Delta f(\beta, U) := f_\beta(H) - f_\beta(H_{\abs}^{(U)})$, and the subgroup infimum $\Delta f_{\min}^{\mathcal{G}}(\beta) := \inf_{U \in \mathcal{G}} \Delta f(\beta, U)$ for any compact subgroup $\mathcal{G} \subseteq \mathrm{U}(D)$. Note that $\Delta f(\beta, U)$ quantifies the entrywise-comparison partition-function ratio~\eqref{eq:avg-sign}; algorithm-specific path regroupings, auxiliary-field decompositions, or permutation-matrix representations can carry distinct sign structures (Section~\ref{sec:hubbard-boundary}).
+
+\begin{lemma}[Variational Comparison and Entrywise-Nonnegative Trial Bounds]
+\label{lem:var}
+For every Hermitian matrix $H$ on $\mathbb{C}^D$, every unitary $U \in \mathrm{U}(D)$, and every $\beta \in (0, \infty)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \textbf{Nonnegativity:} For every vector $\psi \in \mathbb{C}^D$, setting $|\psi|_a := |\psi_a|$ gives $\langle |\psi|, H_{\abs}^{(U)} |\psi| \rangle \le \langle \psi, H^{(U)} \psi \rangle$, whence $e_0(H_{\abs}^{(U)}) \le e_0(H)$ and $\Delta f(\infty, U) \ge 0$. Likewise, $\Tr(e^{-\beta H}) \le \Tr(e^{-\beta H_{\abs}^{(U)}})$ and $\Delta f(\beta, U) \ge 0$.
+  \item \textbf{Positive-vector Rayleigh ceiling:} For any unit vector $\Phi \in \mathbb{R}_{\ge 0}^D$ and any subset $\mathcal{S} \subseteq \{(a,b): a \ne b\}$ of ordered off-diagonal pairs, summing the off-diagonal moduli $|H^{(U)}_{ab}|$ yields
+  \begin{equation}
+    e_0\!\big(H_{\abs}^{(U)}\big)
+    \le \frac{1}{N}\sum_{a=1}^D \Phi_a^2 H^{(U)}_{aa}
+    - \frac{1}{N}\sum_{(a,b)\in\mathcal{S}} \Phi_a \Phi_b |H^{(U)}_{ab}|.
+    \label{eq:pos-rayleigh}
+  \end{equation}
+  \item \textbf{Peierls--Bogoliubov finite-$\beta$ ceiling:} For every density matrix $\rho \succeq 0$ with $\Tr\rho = 1$ (using the continuous convention $0\ln 0 := 0$ on $\ker\rho$),
+  \begin{equation}
+    f_\beta\!\big(H_{\abs}^{(U)}\big)
+    \le \frac{1}{N}\Tr\!\big(\rho\,H_{\abs}^{(U)}\big) + \frac{1}{\beta N}\Tr(\rho\ln\rho).
+    \label{eq:peierls-bog}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), since $H^{(U)}_{aa} \in \mathbb{R}$ and $\operatorname{Re}(\bar{\psi}_a H^{(U)}_{ab} \psi_b) \ge -|\psi_a|\,|H^{(U)}_{ab}|\,|\psi_b|$ for all $a \ne b$, summing over all pairs yields $\langle|\psi|, H_{\abs}^{(U)}|\psi|\rangle \le \langle\psi, H^{(U)}\psi\rangle$ while $\||\psi|\|_2 = \|\psi\|_2$. For finite $\beta > 0$, choosing $c \ge \max_a H^{(U)}_{aa}$ makes $A := cI - H_{\abs}^{(U)}$ entrywise nonnegative with $|(cI - H^{(U)})_{ab}| \le A_{ab}$ for all $a,b$. Consequently, for every integer $m \ge 1$, $|(I + \frac{\beta}{m}(cI - H^{(U)}))_{ab}| \le (I + \frac{\beta}{m}A)_{ab}$ entrywise, so entrywise triangle inequality on the $m$-fold matrix product yields $|\Tr((I + \frac{\beta}{m}(cI - H^{(U)}))^m)| \le \Tr((I + \frac{\beta}{m}A)^m)$. Taking $m\to\infty$ gives $e^{\beta c}\Tr(e^{-\beta H}) \le e^{\beta c}\Tr(e^{-\beta H_{\abs}^{(U)}})$, and multiplying by $e^{-\beta c} > 0$ yields $\Tr(e^{-\beta H}) \le \Tr(e^{-\beta H_{\abs}^{(U)}})$. Statement (ii) drops nonpositive off-diagonal terms outside $\mathcal{S}$ from the Rayleigh quotient of $\Phi$, and (iii) is the Gibbs--Peierls--Bogoliubov variational principle~\cite{Symanzik1965}.
+\end{proof}
+
+\section{Single-Site \texorpdfstring{$\mathrm{SU}(2)^N$}{SU(2)\string^N} Singular-Value Interlacing and Thermodynamic Floors}
+\label{sec:single-site}
+
+Consider an arbitrary bilinear spin-$1/2$ Hamiltonian with arbitrary site-dependent Zeeman fields on a finite \emph{simple} graph $G = (V, E)$ with $|V| = N$ (no self-loops and at most one aggregate coupling tensor $\mathbf{J}_e$ per unordered pair $e = \{i,j\}$):
+\begin{equation}
+  H = \sum_{e=(i,j)\in E} h_e + \sum_{i\in V} \vec{B}_i \cdot \mathbf{S}_i,
+  \qquad
+  h_e := \mathbf{S}_i^T \mathbf{J}_e \mathbf{S}_j = \frac{1}{4}\sum_{\mu,\nu=1}^3 (\mathbf{J}_e)_{\mu\nu}\,\sigma_i^\mu \sigma_j^\nu,
+  \label{eq:general-spin-H}
+\end{equation}
+where each $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ is an arbitrary real coupling tensor with singular values $s_1(\mathbf{J}_e) \ge s_2(\mathbf{J}_e) \ge s_3(\mathbf{J}_e) =: \sigma_{\min}(\mathbf{J}_e) \ge 0$, and $\vec{B}_i \in \mathbb{R}^3$. Under any single-site unitary $U = \bigotimes_{i=1}^N u_i \in \mathrm{SU}(2)^N$, each $u_i$ induces an adjoint rotation $O_i \in \mathrm{SO}(3)$ via $u_i^\dagger \sigma_i^\mu u_i = \sum_\alpha (O_i)_{\mu\alpha}\sigma_i^\alpha$, transforming $\mathbf{J}_e$ to $\mathbf{M}_e := O_i^T \mathbf{J}_e O_j \in \mathbb{R}^{3\times 3}$. Denote its top-left $2\times 2$ submatrix by $(\mathbf{M}_e)_{2\times 2} := \begin{psmallmatrix} M_{xx} & M_{xy}\\ M_{yx} & M_{yy}\end{psmallmatrix}$.
+
+\begin{theorem}[Anisotropic Singular-Value Interlacing Two-Spin-Flip Cofactor Floor]
+\label{thm:cofactor}
+For every edge $e = (i,j) \in E$ of a simple graph $G=(V,E)$ and every $U = \bigotimes_{k=1}^N u_k \in \mathrm{SU}(2)^N$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \textbf{Disjoint two-spin-flip support:} Distinct edges $e \ne e'$ occupy disjoint matrix entries at Hamming distance $2$ in the computational basis $\{|0\rangle, |1\rangle\}^{\otimes N}$, and the Zeeman field $\sum_i \vec{B}_i\cdot\mathbf{S}_i$ contributes strictly zero to all Hamming-distance-$2$ entries.
+  \item \textbf{Exact two-spin-flip moduli and singular-value interlacing floor:} On the four-dimensional two-spin basis $\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}$ of edge $e$, letting $\sigma_1 \ge \sigma_2 \ge 0$ be the singular values of $(\mathbf{M}_e)_{2\times 2}$,
+  \begin{align}
+    |(h_e^{(U)})_{00,11}|^2 + |(h_e^{(U)})_{01,10}|^2 &= \frac{1}{8}\|(\mathbf{M}_e)_{2\times 2}\|_F^2, \notag\\
+    |(h_e^{(U)})_{01,10}|^2 - |(h_e^{(U)})_{00,11}|^2 &= \frac{1}{4}\det\!\big((\mathbf{M}_e)_{2\times 2}\big),
+    \label{eq:twoflip-identities}
+  \end{align}
+  and consequently
+  \begin{equation}
+    |(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}|
+    = \frac{1}{2}\sigma_1\!\big((\mathbf{M}_e)_{2\times 2}\big)
+    \ge \frac{1}{2}\sigma_{\min}(\mathbf{J}_e).
+    \label{eq:cofactor-floor}
+  \end{equation}
+  For any individual bond $e=(i,j)$, choosing a common singular-value decomposition $\mathbf{J}_e = U_J \diag(s_1, s_2, \pm s_3) V_J^T$ with $U_J, V_J \in \mathrm{SO}(3)$, equality is attained whenever $O_i \in \mathrm{SO}(3)$ places the first column of $U_J$ (left $s_1$ singular vector) along the deleted $z$-row and $O_j \in \mathrm{SO}(3)$ places the second column of $V_J$ (right $s_2$ singular vector) along the deleted $z$-column (leaving $s_3 = \sigma_{\min}(\mathbf{J}_e)$ as the largest singular value of $(\mathbf{M}_e)_{2\times 2}$).
+  \item \textbf{Physical specializations:}
+  \begin{itemize}[leftmargin=*,nosep]
+    \item \emph{Isotropic Heisenberg ($\mathbf{J}_e = J_e I_3$):} $\sigma_1((\mathbf{M}_e)_{2\times 2}) \equiv |J_e|$ identically, so $|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}| \equiv |J_e|/2$ is an exact basis invariant.
+    \item \emph{Anisotropic XXZ / XYZ:} $\sigma_{\min}(\mathbf{J}_e) = \min(|J_\perp|, |J_z|)$ and $\min(|J_x|, |J_y|, |J_z|)$, respectively.
+    \item \emph{Chiral Dzyaloshinskii--Moriya ($\mathbf{J}_e = J_e I_3 + [\mathbf{D}_e]_\times$, where $[\mathbf{D}_e]_\times \mathbf{v} := \mathbf{D}_e \times \mathbf{v}$ so $\mathbf{D}_e = D\hat{z}$ gives $\mathbf{J}_e = \begin{psmallmatrix} J_e & -D & 0 \\ D & J_e & 0 \\ 0 & 0 & J_e \end{psmallmatrix}$, i.e., $J_e\mathbf{S}_i\cdot\mathbf{S}_j + \mathbf{D}_e\cdot(\mathbf{S}_j\times\mathbf{S}_i)$):} The singular values of $\mathbf{J}_e$ are $\big\{\sqrt{J_e^2 + |\mathbf{D}_e|^2},\, \sqrt{J_e^2 + |\mathbf{D}_e|^2},\, |J_e|\big\}$, so $\sigma_{\min}(\mathbf{J}_e) = |J_e|$: arbitrary chiral DM vectors never weaken the cofactor floor for any Zeeman field $\vec{B}_i$. For Hamiltonians whose remaining terms are real in the computational basis (e.g., our zero-field benchmark models with $\vec{B}_i = \mathbf{0}$; in general, complex conjugation acts on spin operators via $R = \diag(1, -1, 1)$, mapping $(D_{e,x}, D_{e,y}, D_{e,z}, B_i^y) \mapsto (-D_{e,x}, +D_{e,y}, -D_{e,z}, -B_i^y)$), reversing uniform $\mathbf{D}_e = D\hat{z} \mapsto -D\hat{z}$ acts as complex conjugation in the computational basis and preserves spectra and optimized comparison costs. In our numerical benchmarks below, triangular and pyrochlore DM models use uniform $\mathbf{D}_e = D\hat{z}$ on directed bonds rather than crystal-specific Moriya-rule vector patterns. Note that our certified triangular Anderson star (Table~\ref{tab:anderson}, Appendix~\ref{app:anderson}) uses directed steps $\{(1,0), (0,1), (1,-1)\}$ with $\mathbf{J}_e = J I_3 + [\mathbf{D}_e]_\times$, whereas the finite $3\times 4$ and $4\times 4$ triangular torus benchmarks in Suite~1 (Table~\ref{tab:su2}, Figure~\ref{fig:su2}(a)) use the distinct directed step set $\{(1,0), (0,1), (-1,-1)\}$ (equivalently $\{(1,0), (0,-1), (-1,1)\}$ under $y \mapsto -y$, with opposite antisymmetric sign $-\mathbf{D}_e$); both conventions share the exact same bond floor $\sigma_{\min}(\mathbf{J}_e) = |J_e|$, while representing physically distinct directed-triangle chiralities (Appendix~\ref{app:anderson}).
+    \item \emph{Rank-deficient XY ($\Delta=0$) and Kitaev bonds ($\operatorname{rank}\mathbf{J}_e \le 2$):} $\sigma_{\min}(\mathbf{J}_e) = 0$, admitting explicit individual-bond two-spin-flip cancellation witnesses (which need not be simultaneously compatible across all lattice bonds and do not by themselves remove one-spin-flip terms).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the computational basis of two spins, $\sigma^x|0\rangle = |1\rangle$, $\sigma^y|0\rangle = i|1\rangle$, and $\sigma^z|0\rangle = |0\rangle$, giving immediately
+\begin{equation*}
+  (h_e^{(U)})_{00,11} = \frac{1}{4}\big[(M_{xx} - M_{yy}) - i(M_{xy} + M_{yx})\big],
+  \qquad
+  (h_e^{(U)})_{01,10} = \frac{1}{4}\big[(M_{xx} + M_{yy}) + i(M_{xy} - M_{yx})\big].
+\end{equation*}
+Direct expansion yields~\eqref{eq:twoflip-identities}. Writing $a = |(h_e^{(U)})_{00,11}|$ and $b = |(h_e^{(U)})_{01,10}|$, we have $a^2 + b^2 = (\sigma_1^2 + \sigma_2^2)/8$ and $|b^2 - a^2| = \sigma_1\sigma_2/4$, so $(a+b)^2 = a^2 + b^2 + 2ab = \frac{1}{8}(\sigma_1^2 + \sigma_2^2) + \frac{1}{8}\sqrt{(\sigma_1^2+\sigma_2^2)^2 - 4\sigma_1^2\sigma_2^2} = \frac{1}{4}\sigma_1^2$, giving $a + b = \frac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2})$ since $\sigma_1 \ge \sigma_2 \ge 0$. Because $\mathbf{M}_e = O_i^T \mathbf{J}_e O_j$ has the same singular values $s_1 \ge s_2 \ge s_3 = \sigma_{\min}(\mathbf{J}_e)$ as $\mathbf{J}_e$, two applications of Thompson's singular-value interlacing theorem~\cite{Thompson1972} yield $\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge s_3(\mathbf{M}_e) = \sigma_{\min}(\mathbf{J}_e)$. Equivalently, in elementary coordinates without SVD machinery, the two-dimensional subspace $\{v \in \mathbb{R}^3 : v_3 = 0\}$ intersects $\ker(\text{row }3\text{ of }\mathbf{M}_e)$ in a unit vector $v = (v_1, v_2, 0)^T$ for which $\|\mathbf{M}_e v\|_2 = \|(\mathbf{M}_e)_{2\times 2}(v_1, v_2)^T\|_2 \ge \sigma_{\min}(\mathbf{J}_e)$, proving~\eqref{eq:cofactor-floor}.
+\end{proof}
+
+\begin{theorem}[Zero-Temperature Anderson and Finite-Temperature Peierls--Bogoliubov Ceilings]
+\label{thm:thermo}
+Define the intensive singular-value bond sum $\bar{\sigma}(H) := \frac{1}{N}\sum_{e\in E}\sigma_{\min}(\mathbf{J}_e)$. For every $H$ of the form~\eqref{eq:general-spin-H} on a simple graph $G=(V,E)$ and every $U \in \mathrm{SU}(2)^N$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \textbf{Zero-temperature stoquastic ceiling:} Evaluating Lemma~\ref{lem:var}(ii) on the uniform positive vector $|\Phi_+\rangle = |+\rangle^{\otimes N}$ (for which $\langle\Phi_+|\diag(H^{(U)})|\Phi_+\rangle = 2^{-N}\Tr(H) = 0$) over the disjoint Hamming-distance-$2$ support $\mathcal{S}_2 = \bigsqcup_{e\in E} \mathcal{S}_2(e)$ yields
+  \begin{equation}
+    e_0\!\big(H_{\abs}^{(U)}\big) \le -\frac{1}{4}\bar{\sigma}(H)
+    \qquad \Longrightarrow \qquad
+    \Delta f_{\min}^{\mathrm{SU}(2)^N}(\infty) \ge \max\!\left(0,\; e_0(H) + \frac{1}{4}\bar{\sigma}(H)\right).
+    \label{eq:zeroT-floor}
+  \end{equation}
+  \item \textbf{Finite-temperature Peierls--Bogoliubov ceiling:} Evaluating Lemma~\ref{lem:var}(iii) on the positive product density matrix $\rho_+(p) = \bigotimes_{i=1}^N \frac{1}{2}(I + p\,\sigma_i^x)$ ($p \in [0, 1]$, entropy $N h_2(\frac{1+p}{2})$ with $h_2(q) = -q\ln q - (1-q)\ln(1-q)$) yields
+  \begin{equation}
+    f_\beta\!\big(H_{\abs}^{(U)}\big)
+    \le \inf_{p \in [0,1]}\!\left[-\frac{p^2}{4}\bar{\sigma}(H) - \frac{1}{\beta}h_2\!\left(\frac{1+p}{2}\right)\right]
+    \qquad \forall\,\beta > 0.
+    \label{eq:finiteT-floor}
+  \end{equation}
+  Combined with the universal bounds $f_\beta(H) \ge e_0(H) - \beta^{-1}\ln 2$ and $f_\beta(H_{\abs}^{(U)}) \le e_0(H_{\abs}^{(U)})$ (giving $\Delta f(\beta, U) \ge \Delta f(\infty, U) - \beta^{-1}\ln 2$ pointwise in $U$), taking the infimum over $U \in \mathrm{SU}(2)^N$ and $\liminf_{N\to\infty}$ yields
+  \begin{equation}
+    \liminf_{N\to\infty}\Delta f_{\min}^{\mathrm{SU}(2)^N}(\beta; N)
+    \ge \max\!\left(0,\; c - \frac{\ln 2}{\beta}\right),
+    \qquad
+    c := \liminf_{N\to\infty}\Delta f_{\min}^{\mathrm{SU}(2)^N}(\infty; N),
+    \label{eq:finiteT-liminf-c}
+  \end{equation}
+  which is strictly positive for all $\beta > (\ln 2)/c$ whenever $c > 0$. Independently, setting $p = 1$ in~\eqref{eq:finiteT-floor} yields $\Delta f_{\min}^{\mathrm{SU}(2)^N}(\beta; N) \ge \max\!\big(0,\, e_0(H_N) + \frac{1}{4}\bar{\sigma}(H_N) - \beta^{-1}\ln 2\big)$, which under the Anderson cover of part~(iii) gives the certified thermodynamic floor
+  \begin{equation}
+    \liminf_{N\to\infty}\Delta f_{\min}^{\mathrm{SU}(2)^N}(\beta; N)
+    \ge \max\!\left(0,\; c_{\mathrm{And}} - \frac{\ln 2}{\beta}\right),
+    \qquad
+    c_{\mathrm{And}} := e_{\mathrm{And}} + \frac{1}{4}\bar{\sigma}_\infty,
+    \label{eq:finiteT-liminf-and}
+  \end{equation}
+  strictly positive for all $\beta > (\ln 2)/c_{\mathrm{And}}$ whenever $c_{\mathrm{And}} > 0$.
+  \item \textbf{Thermodynamic-limit Anderson superadditivity:} On any family of periodic lattices of sizes $N \ge N_0$ with uniform intensive bond sum $\bar{\sigma}_\infty$ admitting an exact translation-invariant finite-cluster cover $H = \sum_\alpha H_\alpha$ satisfying $N^{-1}\sum_\alpha E_0(H_\alpha) \ge e_{\mathrm{And}}$ (and with vanishing $O(|\partial\Lambda|/|\Lambda|)$ boundary corrections along arbitrary van Hove sequences), Anderson's cluster decomposition bound (superadditivity of the minimum eigenvalue)~\cite{Anderson1951} gives $e_0(H) \ge e_{\mathrm{And}}$, certifying
+  \begin{equation}
+    \liminf_{N\to\infty}\Delta f_{\min}^{\mathrm{SU}(2)^N}(\infty; N)
+    \ge \inf_{N \ge N_0} \Delta f_{\min}^{\mathrm{SU}(2)^N}(\infty; N)
+    \ge e_{\mathrm{And}} + \frac{1}{4}\bar{\sigma}_\infty.
+    \label{eq:anderson-floor}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), each edge $e=(i,j)$ contributes $2^{N-2}$ four-state blocks to $\mathcal{S}_2(e)$; inside each block, the ordered pairs $(00,11), (11,00), (01,10), (10,01)$ each carry $\Phi_a \Phi_b = 2^{-N}$, yielding $-\frac{2^{N-2}\cdot 2}{2^N}\big(|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}|\big) \le -\frac{1}{4}\sigma_{\min}(\mathbf{J}_e)$ by Theorem~\ref{thm:cofactor}. Summing over disjoint $\mathcal{S}_2(e)$ and dividing by $N$ gives~\eqref{eq:zeroT-floor}. For (ii), $\rho_+(p)$ has entrywise nonnegative matrix elements $(\rho_+(p))_{ab} = 2^{-N} p^{d_H(a,b)} \ge 0$ (where $d_H$ is Hamming distance), while every off-diagonal entry of $H_{\abs}^{(U)}$ is nonpositive (and Hamming-distance $\ge 3$ entries vanish for two-local $H$). Dropping the nonpositive Hamming-distance-$1$ terms from $\Tr(\rho_+(p) H_{\abs}^{(U)})$ can only increase the trace, leaving diagonal trace $2^{-N}\Tr(H) = 0$ and unnormalized Hamming-distance-$2$ contribution $\le -\frac{N p^2}{4}\bar{\sigma}(H)$; dividing by $N$ and substituting into~\eqref{eq:peierls-bog} gives~\eqref{eq:finiteT-floor} (with the $p=0, 1$ endpoints holding by continuity). Statement (iii) follows from $\lambda_{\min}(\sum_\alpha H_\alpha) \ge \sum_\alpha \lambda_{\min}(H_\alpha)$.
+\end{proof}
+
+\begin{remark}[Inter-unit frustration mechanism]
+Minimal single frustrated units (3-site triangles on triangular/kagome, 4-site tetrahedra on pyrochlore, and 4-site plaquettes on $J_1$--$J_2$ at $J_2 = J_1/2$) yield Anderson bounds that match $-\frac{1}{4}\bar{\sigma}_\infty$ identically ($-0.75\,J$ on triangular/pyrochlore and $-0.50\,J$ on kagome). Strictly positive thermodynamic floors emerge directly from \emph{inter-unit frustration} across shared vertices and edges: 7-site stars (triangular), 7-site double tetrahedra (pyrochlore), 12-site Stars of David (kagome), and 9-site $3\times 3$ blocks ($J_1$--$J_2$) yield strictly positive $N\to\infty$ floors across all four canonical frustrated lattices (Table~\ref{tab:anderson}).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Finite-cluster Anderson $N \to \infty$ thermodynamic $\mathrm{SU}(2)^N$ sign-problem floors (Theorem~\ref{thm:thermo}).} All $20$ printed conservative bounds ($26$ shifted matrices covering $7$-site triangular stars, $7$-site pyrochlore double-tetrahedra averaged over sublattices, $9$-site $3\times 3$ $J_1$--$J_2$ blocks in $S^z=+\frac{1}{2}$, and the $12$-site kagome Star of David in $S^z=0$, where $\mathrm{SU}(2)$ invariance guarantees every total-spin multiplet appears in the central $S^z$ sector) are certified via overflow-checked \emph{exact integer congruence} ($M = C A_{\mathrm{int}} C^\dagger$ strictly diagonally dominant in exact integer arithmetic, establishing $A_{\mathrm{int}} \succ 0$ rigorously without floating-point error bounds) and independently cross-checked to $8$ digits by direct diagonalization (dense \texttt{eigh} for $\dim \le 256$, sparse \texttt{eigsh} with tolerance $10^{-12}$ above $\dim 256$). Printed $e_{\mathrm{And}}$ and $\Delta f_{\min}^{(1)}$ values are rounded \emph{down} (with an extra $10^{-4}$ conservative margin on pyrochlore Heisenberg, whose exact value is $-0.56500000$ / $+0.18500000$). Grid-search motif weights and directed edge lists are given explicitly in Appendix~\ref{app:anderson}. Reference ground-state estimates are cited row-by-row (triangular~\cite{Viteritti2026}---cf.\ earlier DMRG~\cite{WhiteChernyshev2007}---pyrochlore~\cite{Hagymasi2021}, kagome~\cite{Depenbrock2012}---cf.\ $-0.43752$ in~\cite{Liao2017}---and $J_1$--$J_2$~\cite{Gong2014}, cf.\ also~\cite{Iqbal2019,NomuraImada2021}), alongside stronger published pyrochlore Anderson bounds of Kr\'anitz and Penc~\cite{KranitzPenc2026} ($-0.5625\,J$ on the $7$-site motif giving $\Delta f_{\min}^{(1)} \ge 0.1875\,J$, and $-0.549832\,J$ on an $18$-site motif giving $\Delta f_{\min}^{(1)} \ge 0.2001\,J$ via Theorem~\ref{thm:thermo}).}
+\label{tab:anderson}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Lattice & Model & Anderson Motif & $e_{\mathrm{And}}/J$ & $-\tfrac{1}{4}\bar{\sigma}_\infty/J$ & $\Delta f_{\min}^{(1)}/J \ge$ & Ref.\ $e_0^{\mathrm{lit}} + \tfrac{1}{4}\bar{\sigma}_\infty$ \\
+\midrule
+2D Triangular ($z=6$) & Heisenberg & 7-site star & $-0.6342$ & $-0.7500$ & $\mathbf{0.1158}$ & $0.198$ ($-0.5517$~\cite{Viteritti2026}) \\
+2D Triangular & XXZ ($\Delta=0.8$) & 7-site star & $-0.5927$ & $-0.6000$ & $\mathbf{0.0073}$ & --- \\
+2D Triangular & XXZ ($\Delta=1.2$) & 7-site star & $-0.6773$ & $-0.7500$ & $\mathbf{0.0727}$ & --- \\
+2D Triangular & XYZ $(1,0.9,0.8)$ & 7-site star & $-0.5713$ & $-0.6000$ & $\mathbf{0.0287}$ & --- \\
+2D Triangular & Chiral DM ($D=0.2$) & 7-site dir.\ star & $-0.6754$ & $-0.7500$ & $\mathbf{0.0746}$ & --- \\
+2D Triangular & Chiral DM ($D=0.4$) & 7-site dir.\ star & $-0.7408$ & $-0.7500$ & $\mathbf{0.0092}$ & --- \\
+\midrule
+3D Pyrochlore ($z=6$) & Heisenberg & 7-site double-tet & $-0.5651$ & $-0.7500$ & $\mathbf{0.1849}$ & $0.260$ ($-0.490$~\cite{Hagymasi2021}) \\
+3D Pyrochlore & XXZ ($\Delta=0.8$) & 7-site double-tet & $-0.5279$ & $-0.6000$ & $\mathbf{0.0721}$ & --- \\
+3D Pyrochlore & XXZ ($\Delta=1.2$) & 7-site double-tet & $-0.6033$ & $-0.7500$ & $\mathbf{0.1467}$ & --- \\
+3D Pyrochlore & XXZ ($\Delta=1.5$) & 7-site double-tet & $-0.6682$ & $-0.7500$ & $\mathbf{0.0818}$ & --- \\
+3D Pyrochlore & XYZ $(1,0.9,0.8)$ & 7-site double-tet & $-0.5090$ & $-0.6000$ & $\mathbf{0.0910}$ & --- \\
+3D Pyrochlore & Chiral DM ($D=0.2$) & 7-site dir.\ dtet & $-0.6014$ & $-0.7500$ & $\mathbf{0.1486}$ & --- \\
+3D Pyrochlore & Chiral DM ($D=0.4$) & 7-site dir.\ dtet & $-0.6606$ & $-0.7500$ & $\mathbf{0.0894}$ & --- \\
+\midrule
+2D Kagome ($z=4$) & Heisenberg & 12-site Star & $-0.4729$ & $-0.5000$ & $\mathbf{0.0271}$ & $0.061$ ($-0.4386$~\cite{Depenbrock2012}) \\
+\midrule
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.40$ & 9-site $3\times 3$ & $-0.5714$ & $-0.7000$ & $\mathbf{0.1286}$ & --- \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.50$ & 9-site $3\times 3$ & $-0.5563$ & $-0.7500$ & $\mathbf{0.1937}$ & $0.253$ ($-0.4968$~\cite{Gong2014}) \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.60$ & 9-site $3\times 3$ & $-0.5453$ & $-0.8000$ & $\mathbf{0.2547}$ & --- \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.65$ & 9-site $3\times 3$ & $-0.5623$ & $-0.8250$ & $\mathbf{0.2627}$ & --- \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.70$ & 9-site $3\times 3$ & $-0.5922$ & $-0.8500$ & $\mathbf{0.2578}$ & --- \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 1.00$ & 9-site $3\times 3$ & $-0.7962$ & $-1.0000$ & $\mathbf{0.2038}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fixed-Size \texorpdfstring{$r$}{r}-Site Cluster Unitary Bloch--Gram Theory and Dimer Escape}
+\label{sec:cluster}
+
+Can fixed-size multi-site entangling cluster unitaries $U = \bigotimes_{m=1}^M U_m \in \prod_{m=1}^M \mathrm{U}(2^{r_m})$ (with cluster sizes $r_m \ge 1$ bounded independently of $N$; note that global cluster phases cancel under conjugation, so $\mathrm{U}(2^{r_m})$ and $\mathrm{SU}(2^{r_m})$ produce identical orbits) eliminate the sign problem on frustrated lattices, as two-site dimer bases conditionally do at $T=0$ on orthogonal-dimer Shastry--Sutherland models where the singlet product minimizes both $H$ and $H_{\abs}^{\mathrm{ST}}$~\cite{Alet2016,Honecker2016,Wessel2018}? Let $A$ and $B$ be two disjoint clusters of arbitrary fixed sizes $r_A, r_B \ge 1$ ($d_A = 2^{r_A}$, $d_B = 2^{r_B}$) coupled by an inter-cluster isotropic Heisenberg Hamiltonian $H_{AB} = \sum_{a\in A, b\in B} J_{ab}\mathbf{S}_a\cdot\mathbf{S}_b$. Let $\mathcal{P}_A(M) = \sum_{\alpha=1}^{d_A} |\alpha\rangle\langle\alpha| M |\alpha\rangle\langle\alpha|$ denote computational-basis dephasing on $A$ (and similarly $\mathcal{P}_B$ on $B$), and define the strictly two-cluster-flip subblock
+\begin{equation}
+  H_{AB}^{(2)} := (\mathrm{id}_A - \mathcal{P}_A) \otimes (\mathrm{id}_B - \mathcal{P}_B)\big(H_{AB}^{(U)}\big),
+\end{equation}
+whose nonzero entries satisfy $\alpha \ne \alpha'$ and $\beta \ne \beta'$ simultaneously and therefore enjoy 100\% disjoint matrix support across distinct cluster pairs $(A, B)$.
+
+For each site $a \in A$ and basis state $|\alpha\rangle$ ($1 \le \alpha \le d_A$), define the reduced local Bloch vector $r_a^\mu(\alpha) := \langle\alpha|U_A^\dagger \sigma_a^\mu U_A|\alpha\rangle \in \mathbb{R}^3$ (satisfying $\|\vec{r}_a(\alpha)\|_2 \le 1$, with strict inequality whenever $U_A|\alpha\rangle$ entangles site $a$ with $A\setminus\{a\}$), and define the $3r_A \times 3r_A$ positive semidefinite \textbf{cluster Bloch--Gram matrix} $\mathbf{G}^{(A)}$ with $3\times 3$ site-pair blocks
+\begin{equation}
+  \big(G_{a,a'}^{(A)}\big)_{\mu\nu} := \frac{1}{d_A}\sum_{\alpha=1}^{d_A} r_a^\mu(\alpha)\,r_{a'}^\nu(\alpha),
+  \qquad
+  \mathbf{0} \preceq \mathbf{G}^{(A)} \preceq \mathbf{I}_{3r_A},
+  \qquad
+  \Tr\!\big(G_{a,a}^{(A)}\big) \le 1 \ \forall a \in A,
+  \label{eq:bloch-gram}
+\end{equation}
+where $\mathbf{G}^{(A)} \preceq \mathbf{I}_{3r_A}$ follows from Hilbert--Schmidt contractivity of dephasing $\mathcal{P}_A$ on the mutually orthogonal basis $\{U_A^\dagger \sigma_a^\mu U_A\}$. Note that while diagonal blocks $G_{a,a}^{(A)}$ are symmetric, cross-site blocks $G_{a,a'}^{(A)}$ ($a \ne a'$) are generally \emph{not} symmetric and satisfy $(G_{a,a'}^{(A)})^T = G_{a',a}^{(A)}$.
+
+\begin{theorem}[Bloch--Gram Dichotomy, Schatten-$1$/$\ell_1$ Floor, and Orthogonal-Dimer Escape]
+\label{thm:cluster}
+For arbitrary disjoint clusters $A, B$ of fixed sizes $r_A, r_B \ge 1$ and arbitrary cluster unitaries $U_A \in \mathrm{U}(d_A)$, $U_B \in \mathrm{U}(d_B)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \textbf{Exact multi-bond Bloch--Gram Frobenius identity:}
+  \begin{equation}
+    \frac{1}{d_A d_B}\big\|H_{AB}^{(2)}\big\|_F^2
+    = \frac{1}{16}\sum_{a,a'\in A}\sum_{b,b'\in B} J_{ab} J_{a'b'}
+      \Tr\!\Big[\big(\delta_{aa'}I_3 - G_{a,a'}^{(A)}\big)\big(\delta_{bb'}I_3 - G_{b,b'}^{(B)}\big)^T\Big].
+    \label{eq:bloch-gram-exact}
+  \end{equation}
+  \item \textbf{Unconditional single-bond and vertex-disjoint matching floor:} Whenever the inter-cluster bond set $E_{AB}$ is a single bond or a vertex-disjoint matching (every vertex in $A$ and $B$ has inter-cluster degree $\le 1$, e.g., two-bond ladders), all cross-bond Kronecker-delta--Gram terms ($a \ne a'$ or $b \ne b'$) vanish while the remaining quadratic Gram sum equals
+  $(d_A d_B)^{-1}\sum_{\alpha,\beta}\!\big(\sum_{a,b} J_{ab}\vec{r}_a(\alpha)\cdot\vec{r}_b(\beta)\big)^2 \ge 0$, proving unconditionally:
+  \begin{equation}
+    \frac{1}{d_A d_B}\big\|H_{AB}^{(2)}\big\|_F^2
+    \ge \frac{1}{16}\sum_{(a,b)\in E_{AB}} J_{ab}^2\big(3 - \Tr G_{a,a}^{(A)} - \Tr G_{b,b}^{(B)}\big)
+    \ge \frac{1}{16}\sum_{(a,b)\in E_{AB}} J_{ab}^2,
+    \label{eq:bloch-gram-disjoint}
+  \end{equation}
+  with $3\times$ enhancement ($\frac{3}{16}\sum J_{ab}^2$) whenever $G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$ (maximally entangled cluster bases).
+  \item \textbf{Shared-vertex two-dimer fan dichotomy and $\mathbb{Z}_3$-DFT witness:} For two-site dimers $A=\{1,2\}$ and $B=\{3,4\}$ ($d_A=d_B=4$) coupled by equal-strength shared-vertex fans with nonzero coupling ($J' \ne 0$, $J \ne 0$)---specifically the two-bond Shastry--Sutherland fan $H_{\mathrm{SS}} = J'(\mathbf{S}_1+\mathbf{S}_2)\cdot\mathbf{S}_3$ and the three-bond four-spin fan-bridge $H_{\mathrm{3\text{-}bond}} = J(\mathbf{S}_1\cdot\mathbf{S}_3 + \mathbf{S}_2\cdot\mathbf{S}_3 + \mathbf{S}_2\cdot\mathbf{S}_4)$---cross-site correlations $G_{a,a'}^{(A)}$ ($a\ne a'$) can strictly lower~\eqref{eq:bloch-gram-exact} below $\frac{1}{16}\sum J_{ab}^2$: choosing $U_A = U_{\mathrm{DFT}}$ (the singlet $|s\rangle$ plus the $\mathbb{Z}_3$-DFT of the three spin-$1$ triplets $|t_+\rangle=|00\rangle$, $|t_0\rangle=\frac{|01\rangle+|10\rangle}{\sqrt{2}}$, $|t_-\rangle=|11\rangle$, yielding $G_{1+2}^{(A)} = \diag(\frac{4}{3}, \frac{4}{3}, 0)$ and $\Tr G_{1+2}^{(A)} = \frac{8}{3} > 2$) and $U_B = I_4$ yields $\frac{1}{12}(J')^2 < \frac{2}{16}(J')^2$ on $H_{\mathrm{SS}}$ and $\frac{1}{6}J^2 < \frac{3}{16}J^2$ on $H_{\mathrm{3\text{-}bond}}$. Nevertheless, singlet nullification enforces $\Tr(G_{1+2}^{(A)}) \le 3$ for every orthonormal basis of $\mathbb{C}^4$, proving universal shared-vertex Frobenius floors
+  \begin{equation}
+    \frac{1}{16}\big\|H_{\mathrm{SS}}^{(2)}\big\|_F^2 \ge \frac{1}{16}(J')^2,
+    \qquad
+    \frac{1}{16}\big\|H_{\mathrm{3\text{-}bond}}^{(2)}\big\|_F^2 \ge \frac{1}{16} J^2
+    \label{eq:shared-vertex-floor}
+  \end{equation}
+  (strictly positive whenever $J' \ne 0$ or $J \ne 0$).
+  \item \textbf{Dimension-independent Schatten-$1$ and $\ell_1$ witness floor:} For any single inter-cluster bond $h_{ab} = J_{ab}\mathbf{S}_a\cdot\mathbf{S}_b$ between arbitrary clusters of sizes $r_A, r_B \ge 1$, the trace-norm triangle inequality $\|X\|_{\ell_1} \ge \|X\|_1$ combined with the unitary witness $W_{\mathrm{SWAP}} = (U_A^\dagger\otimes U_B^\dagger)(2\mathbf{S}_a\cdot\mathbf{S}_b + \frac{1}{2}I)(U_A\otimes U_B)$ and real-coefficient norm-controlled Pauli witnesses $W(M) = \sum_{\mu,\nu} M_{\mu\nu}\tilde{\sigma}_a^\mu\otimes\tilde{\sigma}_b^\nu$ ($M \in \mathbb{R}^{3\times 3}$, $\|W(M)\|_{\op} = \|M\|_1$) proves
+  \begin{align}
+    \frac{1}{d_A d_B}\big\|h_{ab}^{(2)}\big\|_{\ell_1}
+    &\ge \frac{1}{d_A d_B}\big\|h_{ab}^{(2)}\big\|_1 \notag\\
+    &\ge |J_{ab}|\max\!\left(\frac{1}{8}\Tr\!\big[(I_3 - G_{a,a}^{(A)})(I_3 - G_{b,b}^{(B)})\big],\; \frac{1}{4}\big\|(I_3 - G_{a,a}^{(A)})(I_3 - G_{b,b}^{(B)})\big\|_{\op}\right)
+    \ge \frac{1}{8}|J_{ab}|.
+    \label{eq:schatten1-floor}
+  \end{align}
+  For every controlled-$\mathrm{SU}(2)$ cluster basis ($U_A = \sum_k u_k \otimes |k\rangle\langle k|_{A'}$, $U_B = \sum_\ell v_\ell \otimes |\ell\rangle\langle\ell|_{B'}$), $h_{ab}^{(2)}$ block-diagonalizes into single-qubit blocks, giving $(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_1 \equiv \frac{1}{4}|J_{ab}|$ identically; whenever all single-site diagonals vanish ($G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$, e.g., two-qubit Bell bases on $r_A = r_B = 2$), $(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_1 = \frac{3}{8}|J_{ab}|$. However, for $J_{ab} \ne 0$, the general entangled infimum over $\mathrm{U}(4)\times\mathrm{U}(4)$ drops \emph{strictly below} $\frac{1}{4}|J_{ab}|$: the singlet-plus-$\mathbb{Z}_3$-DFT basis $U_{\mathrm{DFT}}$ on $A$ paired with $I_4$ on $B$ yields exact nonzero eigenvalues $\pm\frac{\sqrt{5}}{6}|J_{ab}|$ (mult.\ $4$) and $\pm\frac{\sqrt{2}}{6}|J_{ab}|$ (mult.\ $2$), giving $(1/16)\|h_{ab}^{(2)}\|_1 = \frac{2\sqrt{5}+\sqrt{2}}{24}|J_{ab}| \approx 0.24526\,|J_{ab}| < \frac{1}{4}|J_{ab}|$.
+  \item \textbf{Two-qubit concurrence--energy inequality and conditional Shastry--Sutherland escape:} Every two-qubit pure state $|\psi\rangle \in \mathbb{C}^4$ with intra-dimer energy $d = \langle\psi|\mathbf{S}_1\cdot\mathbf{S}_2|\psi\rangle$ and reduced one-qubit Bloch norm $r = \|\langle\psi|\vec{\sigma}_1|\psi\rangle\|_2$ obeys
+  \begin{equation}
+    d \ge -\frac{1}{4} - \frac{1}{2}\sqrt{1 - r^2},
+    \label{eq:concurrence-tradeoff}
+  \end{equation}
+  so lowering a \emph{single} basis state's intra-dimer diagonal energy toward the singlet ($d = -\frac{3}{4}$) forces $r \to 0$ on that state. Note carefully that~\eqref{eq:concurrence-tradeoff} constrains one vector at a time whereas the Frobenius weight~\eqref{eq:bloch-gram-exact} depends on the \emph{basis-averaged} Gram matrices $\mathbf{G}^{(A)}, \mathbf{G}^{(B)}$: making \emph{all} four basis states maximally entangled ($G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$, e.g., a two-qubit Bell basis $\{|s\rangle, |\Phi^+\rangle, |\Phi^-\rangle, |\Psi^+\rangle\}$) triples single-bond Frobenius weight from $\frac{1}{16}J_{ab}^2$ to $\frac{3}{16}J_{ab}^2$ by part~(ii), whereas the conventional magnetic singlet--triplet basis $U_{\mathrm{ST}}$ with columns $\{|s\rangle, |00\rangle, \frac{|01\rangle+|10\rangle}{\sqrt{2}}, |11\rangle\}$ contains two product states and satisfies $G_{a,a} = \diag(0, 0, \frac{1}{2})$ (yielding single-bond Frobenius weight $\frac{9}{64}J_{ab}^2 = 0.140625\,J_{ab}^2$ when applied to both dimers). Moreover, introducing an exact singlet without vanishing triplet Bloch vectors can \emph{decrease} the aggregate two-cluster-flip weight: for a unit-strength single bond with $U_B = I_4$, replacing $U_A = I_4$ by $U_{\mathrm{DFT}}$ lowers the minimal intra-dimer diagonal from $-\frac{1}{4}$ to $-\frac{3}{4}$ while reducing $(1/16)\|h_{ab}^{(2)}\|_F^2$ from $\frac{1}{8}$ to $\frac{1}{12}$. Conversely, on orthogonal-dimer geometries where inter-dimer coupling acts exclusively through total dimer spin $\mathbf{S}_A = \mathbf{S}_1 + \mathbf{S}_2$, exact singlet annihilation $\mathbf{S}_A|s\rangle_A \equiv \mathbf{0}$ ensures that the dimer singlet product $|S\rangle = \bigotimes_m |s\rangle_m$ is an exact eigenstate of $H$ and its rotated coordinate vector $|\tilde{S}\rangle := U_{\mathrm{ST,tot}}^\dagger |S\rangle$ is an exact eigenstate of $H_{\abs}^{\mathrm{ST}} := (U_{\mathrm{ST,tot}}^\dagger H U_{\mathrm{ST,tot}})_{\abs}$ with the identical energy $-\frac{3}{8}J_d$ per site; consequently $\Delta f(\infty, U_{\mathrm{ST}}) = 0$ whenever $|S\rangle$ minimizes $H$ and $|\tilde{S}\rangle$ minimizes $H_{\abs}^{\mathrm{ST}}$ (cf.\ Refs.~\cite{Alet2016,Wessel2018,DEmidio2020}), whereas $\Delta f(\infty, U_{\mathrm{ST}}) > 0$ holds whenever $|S\rangle$ remains a ground state of $H$ while $H_{\abs}^{\mathrm{ST}}$ acquires a strictly lower competing ground state $e_0(H_{\abs}^{\mathrm{ST}}) < -\frac{3}{8}J_d$ (if the physical ground state also leaves the singlet-product sector, e.g., on an isolated two-dimer pair $J_d(\mathbf{S}_1\cdot\mathbf{S}_2 + \mathbf{S}_3\cdot\mathbf{S}_4) + J'\mathbf{S}_A\cdot\mathbf{S}_B$ for $J' > J_d$, Marshall phase matching can keep both new ground energies equal).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Splitting $\tilde{\sigma}_a^\mu := U_A^\dagger \sigma_a^\mu U_A = D_a^\mu + O_a^\mu$ into diagonal and strictly off-diagonal parts gives $\frac{1}{d_A}\Tr(O_a^\mu O_{a'}^\nu) = \frac{1}{d_A}\Tr(\tilde{\sigma}_a^\mu\tilde{\sigma}_{a'}^\nu) - \frac{1}{d_A}\Tr(D_a^\mu D_{a'}^\nu) = \delta_{aa'}\delta_{\mu\nu} - (G_{a,a'}^{(A)})_{\mu\nu}$. Expanding $(d_A d_B)^{-1}\Tr((H_{AB}^{(2)})^2)$ with $H_{AB}^{(2)} = \frac{1}{4}\sum_{a,b,\mu} J_{ab}\, O_a^\mu \otimes O_b^\mu$ yields the componentwise contraction $\frac{1}{16}\sum_{a,a',b,b'} J_{ab}J_{a'b'}\allowbreak\sum_{\mu,\nu}(\delta_{aa'}I_3 - G_{a,a'}^{(A)})_{\mu\nu}(\delta_{bb'}I_3 - G_{b,b'}^{(B)})_{\mu\nu}$, which equals~\eqref{eq:bloch-gram-exact} (with the transpose required whenever $G_{b,b'}^{(B)}$ is non-symmetric). For a vertex-disjoint matching, $\delta_{aa'} \ne 0 \iff \delta_{bb'} \ne 0$, so all cross-bond $\delta$--$G$ terms ($a \ne a'$ or $b \ne b'$) vanish and the remaining quadratic Gram sum equals $(d_A d_B)^{-1}\sum_{\alpha,\beta}\!\big(\sum_{a,b} J_{ab}\vec{r}_a(\alpha)\cdot\vec{r}_b(\beta)\big)^2 \ge 0$, proving~\eqref{eq:bloch-gram-disjoint}.
+
+For (iii), define $G_{1+2}^{(A)} := G_{1,1}^{(A)} + G_{1,2}^{(A)} + G_{2,1}^{(A)} + G_{2,2}^{(A)}$, so $\Tr(G_{1+2}^{(A)}) = \frac{1}{4}\sum_{\alpha=1}^4 \|\vec{v}_\alpha\|_2^2$ where $\vec{v}_\alpha := \langle\alpha|U_A^\dagger(\vec{\sigma}_1+\vec{\sigma}_2)U_A|\alpha\rangle$. Because the singlet projector $P_s$ satisfies $(\vec{\sigma}_1+\vec{\sigma}_2)P_s = P_s(\vec{\sigma}_1+\vec{\sigma}_2) = 0$ and $\sup_{\|\hat{n}\|_2=1}\|\hat{n}\cdot(\vec{\sigma}_1+\vec{\sigma}_2)\|_{\op} = 2$ on the triplet subspace, every rotated unit vector $U_A|\alpha\rangle$ obeys $\|\vec{v}_\alpha\|_2 \le 2(1 - q_\alpha)$ where $q_\alpha := |\langle s|U_A|\alpha\rangle|^2 \in [0, 1]$. Summing over any orthonormal basis ($\sum_{\alpha=1}^4 q_\alpha = 1$) gives $\sum_{\alpha=1}^4 \|\vec{v}_\alpha\|_2^2 \le 4\sum_{\alpha=1}^4(1-q_\alpha)^2 \le 4\sum_{\alpha=1}^4(1-q_\alpha) = 12$, so $\Tr(G_{1+2}^{(A)}) \le 3$ unconditionally. For $H_{\mathrm{SS}}$ (two bonds, total $\delta$ term $6(J')^2$), subtracting $\Tr G_{1+2}^{(A)} \le 3$ and $2\Tr G_{3,3}^{(B)} \le 2$ while dropping the nonnegative quadratic Gram sum gives $6 - 3 - 2 = 1$. For $H_{\mathrm{3\text{-}bond}}$ (three bonds, total $\delta$ term $9 J^2$), the two linear Gram subtractions are $\Tr G_{1+2}^{(A)} + \Tr G_{2,2}^{(A)} \le 3 + 1 = 4$ and $\Tr G_{3,3}^{(B)} + \Tr G_{3+4}^{(B)} \le 1 + 3 = 4$, giving $9 - 4 - 4 = 1$ and proving~\eqref{eq:shared-vertex-floor}.
+
+For (iv), if $J_{ab} = 0$ both sides vanish trivially; assume $J_{ab} \ne 0$. Every matrix obeys $\|X\|_{\ell_1} = \sum_{I,J}|X_{IJ}|\|E_{IJ}\|_1 \ge \|X\|_1$. The unitary witness $W_{\mathrm{SWAP}}$ has eigenvalues $\pm 1$ ($\|W_{\mathrm{SWAP}}\|_{\op} = 1$) and yields $(d_A d_B)^{-1}|\Tr(W_{\mathrm{SWAP}}^\dagger h_{ab}^{(2)})| = \frac{2}{|J_{ab}|}(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_F^2 = \frac{|J_{ab}|}{8}\Tr[(I_3-G_{a,a}^{(A)})(I_3-G_{b,b}^{(B)})]$, while for any real $M \in \mathbb{R}^{3\times 3}$, SVD in $\mathrm{SO}(3)$ and simultaneous diagonalization in the two-qubit Bell basis give $\|W(M)\|_{\op} = s_1(M) + s_2(M) + s_3(M) = \|M\|_1$, so dualizing $(d_A d_B)^{-1}\Tr(W(M)^\dagger h_{ab}^{(2)}) = \frac{J_{ab}}{4}\Tr(M^T(I_3-G_{a,a}^{(A)})(I_3-G_{b,b}^{(B)}))$ (using Hermiticity of $\tilde{\sigma}_a^\mu, \tilde{\sigma}_b^\nu$) over $\|M\|_1 \le 1$ gives $\frac{|J_{ab}|}{4}\|(I_3-G_{a,a}^{(A)})(I_3-G_{b,b}^{(B)})\|_{\op}$. For the $\mathbb{Z}_3$-DFT witness, forming $U_{\mathrm{DFT}} = \big[\,|s\rangle,\, \frac{1}{\sqrt{3}}(|t_+\rangle + \omega^k |t_0\rangle + \omega^{2k}|t_-\rangle)\,\big]_{k=0,1,2}$ ($\omega = e^{2\pi i/3}$) with $U_B = I_4$ makes $h_{ab}^{(2)}$ block-diagonal across the two spectator spin-$4$ sectors on $B$; direct diagonalization of the resulting $8\times 8$ blocks yields the exact nonzero eigenvalues $\pm\frac{\sqrt{5}}{6}|J_{ab}|$ (multiplicity $4$) and $\pm\frac{\sqrt{2}}{6}|J_{ab}|$ (multiplicity $2$), summing to $\|h_{ab}^{(2)}\|_1/16 = \frac{2\sqrt{5}+\sqrt{2}}{24}|J_{ab}|$.
+
+For (v), writing any two-qubit pure state in its Schmidt decomposition $|\psi\rangle = c_0|a_0\rangle|b_0\rangle + c_1|a_1\rangle|b_1\rangle$ ($c_0, c_1 \ge 0$, $c_0^2 + c_1^2 = 1$) gives $r = |c_0^2 - c_1^2|$ and the concurrence $(1 - r^2)^{1/2} = 2 c_0 c_1$. By the maximal singlet-fraction bound for two-qubit states~\cite{Verstraete2002}, the overlap of $|\psi\rangle$ with any maximally entangled state---in particular the singlet $|s\rangle$---satisfies $|\langle s|\psi\rangle|^2 \le \frac{1}{2}(c_0 + c_1)^2 = \frac{1}{2}(1 + (1-r^2)^{1/2})$, whence $d = \frac{1}{4} - |\langle s|\psi\rangle|^2 \ge -\frac{1}{4} - \frac{1}{2}(1-r^2)^{1/2}$.
+\end{proof}
+
+\section{Fermionic Orbital-Rotation Duality and the Non-Worldline Escape Boundary}
+\label{sec:hubbard-boundary}
+
+Consider the $M$-site repulsive Fermi--Hubbard Hamiltonian
+\begin{equation}
+  H = \sum_{i,j=1}^M \sum_{\sigma\in\{\uparrow,\downarrow\}} t_{ij}\,c_{i\sigma}^\dagger c_{j\sigma}
+      + U\sum_{i=1}^M n_{i\uparrow} n_{i\downarrow},
+  \qquad U \in \mathbb{R},
+  \label{eq:hubbard}
+\end{equation}
+under arbitrary spin-dependent single-particle orbital rotations $(u_\uparrow, u_\downarrow) \in \mathrm{U}(M)\times\mathrm{U}(M)$, $c_{i\sigma} = \sum_{p=1}^M (u_\sigma)_{ip}\tilde{c}_{p\sigma}$. The transformed two-body interaction tensor is
+\begin{equation}
+  V_{pq;rs} := U\sum_{i=1}^M (u_\uparrow)^*_{ip} (u_\uparrow)_{iq} (u_\downarrow)^*_{ir} (u_\downarrow)_{is},
+\end{equation}
+and the mean orbital Inverse Participation Ratio is $\IPR(u) := \frac{1}{M}\sum_{i,p=1}^M |u_{ip}|^4 \in [\frac{1}{M}, 1]$, achieving $\IPR(u) = 1$ if and only if $u$ belongs to the monomial subgroup $S_M \ltimes \mathrm{U}(1)^M$ (site permutations and local phases) and $\IPR(u) = \frac{1}{M}$ for maximally delocalized plane-wave/Hadamard orbitals.
+
+\begin{theorem}[Exact Fermionic Orbital-Rotation IPR Duality, Monomial Closure, and Chain-vs-Loop Dichotomy]
+\label{thm:hubbard}
+For every $M \ge 1$, every $U \in \mathbb{R}$, and every $(u_\uparrow, u_\downarrow) \in \mathrm{U}(M)\times\mathrm{U}(M)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \textbf{Exact scaled inclusion--exclusion IPR duality (strictly two-spin-flip tensor block):}
+  \begin{equation}
+    \sum_{p\ne q}\sum_{r\ne s} |V_{pq;rs}|^2
+    = U^2 M\big(1 - \IPR(u_\uparrow) - \IPR(u_\downarrow)\big)
+      + \sum_{p,r=1}^M |V_{pp;rr}|^2,
+    \label{eq:ipr-duality}
+  \end{equation}
+  with $\frac{1}{M} \le \IPR(u_\sigma) \le 1$.
+  \item \textbf{Exact monomial-complement closure (total off-diagonal interaction tensor weight):} Writing $P_{ip} = |(u_\uparrow)_{ip}|^2$ and $Q_{ir} = |(u_\downarrow)_{ir}|^2$ (both doubly stochastic), Cauchy--Schwarz proves $\sum_{p,r}|V_{pp;rr}|^2 \le U^2 M\min(\IPR(u_\uparrow), \IPR(u_\downarrow))$, yielding the unconditional total off-diagonal tensor floor
+  \begin{equation}
+    \sum_{(p,r)\ne(q,s)} |V_{pq;rs}|^2
+    = U^2 M - \sum_{p,r=1}^M |V_{pp;rr}|^2
+    \ge U^2 M\Big(1 - \min\!\big(\IPR(u_\uparrow),\, \IPR(u_\downarrow)\big)\Big).
+    \label{eq:total-offdiag-ipr}
+  \end{equation}
+  For $U \ne 0$, the total off-diagonal interaction tensor vanishes if and only if $\min(\IPR(u_\uparrow),\allowbreak \IPR(u_\downarrow)) = 1$, i.e., both $u_\uparrow$ and $u_\downarrow$ lie in the monomial site-basis subgroup $S_M \ltimes \mathrm{U}(1)^M$.
+  \item \textbf{Known one-dimensional open-chain null control:} As is standard via Jordan--Wigner transformation on any one-dimensional open chain (path graph) with nearest-neighbor Hermitian hopping $t_{ij}$, a diagonal site-phase gauge $u \in \mathrm{U}(1)^M$ removes all hopping phases and renders $H$ stoquastic in the localized site occupation basis ($\IPR = 1$, where $V_{pq;rs}$ is purely diagonal), yielding $\Delta f_{\min}^{\mathrm{U}(M)^2}(\beta) \equiv 0$ identically at all particle-number sectors $(N_\uparrow, N_\downarrow)$ and all $U$. (By contrast, branching trees such as a four-vertex star already permit six-hop two-fermion exchange cycles with nontrivial fermion-exchange sign in the site basis.)
+  \item \textbf{Finite-size localization--delocalization trade-off:} On any fixed finite lattice and particle-number sector where the localized site-basis sign cost is strictly positive ($\Delta f(\beta, I_M, I_M) > 0$), compactness of $\mathrm{U}(M)\times\mathrm{U}(M)$ and invariance of $\Delta f$ on $(S_M \ltimes \mathrm{U}(1)^M)^2$ ensure a (non-explicit, $M$-, sector-, and $\beta$-dependent) neighborhood $1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)) < \delta$ on which $\Delta f(\beta, u_\uparrow, u_\downarrow) > 0$ persists, while everywhere on the complement $1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)) \ge \delta$ equation~\eqref{eq:total-offdiag-ipr} forces off-diagonal interaction tensor weight $\ge \delta U^2 M$ (and strictly two-spin-flip tensor weight $\ge \delta U^2 M$ whenever $\IPR(u_\uparrow) + \IPR(u_\downarrow) \le 1 - \delta$). As shown by the exact $2\times 2$ $\IPR=1/2$ sign-free construction in Section~\ref{sec:numerics}, positive interaction-tensor weight does not by itself forbid exact stoquasticity; upgrading this finite-size tensor trade-off to a uniform $M\to\infty$ thermodynamic free-energy floor in a fixed filling sector remains Open Question~7.2.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $P_i := u_\uparrow^\dagger E_{ii} u_\uparrow$ and $Q_i := u_\downarrow^\dagger E_{ii} u_\downarrow$. Unitarity gives $\Tr(P_i P_j) = \Tr(Q_i Q_j) = \delta_{ij}$, so $\sum_{p,q,r,s}|V_{pq;rs}|^2 = U^2\sum_{i,j}\Tr(P_i P_j)\Tr(Q_i Q_j) = U^2 M$. Fixing $p=q$ and summing over $r,s$ uses $\sum_{r,s}(Q_i)_{rs}(Q_j)^*_{rs} = \delta_{ij}$, giving $\sum_{p,r,s}|V_{pp;rs}|^2 = U^2\sum_{i,p}|(u_\uparrow)_{ip}|^4 = U^2 M\,\IPR(u_\uparrow)$; symmetrically $\sum_{p,q,r}|V_{pq;rr}|^2 = U^2 M\,\IPR(u_\downarrow)$. Setting $A = \{p=q\}$ and $B = \{r=s\}$, the indicator identity $\mathbf{1}_{(A\cup B)^c} = 1 - \mathbf{1}_A - \mathbf{1}_B + \mathbf{1}_{A\cap B}$ yields~\eqref{eq:ipr-duality}. By Cauchy--Schwarz on $\sum_p |u_{ip}|^2 = 1$, $\frac{1}{M} \le \sum_p |u_{ip}|^4 \le 1$, giving $\IPR(u) \in [\frac{1}{M}, 1]$ with equality at $1$ iff $u \in S_M \ltimes \mathrm{U}(1)^M$. For (ii), since $P_{ip} = |(u_\uparrow)_{ip}|^2$ and $Q_{ir} = |(u_\downarrow)_{ir}|^2$ satisfy $\sum_i P_{ip} = \sum_p P_{ip} = 1$, Cauchy--Schwarz yields $\sum_{p,r}(\sum_i P_{ip} Q_{ir})^2 \le \sum_{p,r}(\sum_i P_{ip})(\sum_i P_{ip} Q_{ir}^2) = \sum_{i,r} Q_{ir}^2 = M\,\IPR(u_\downarrow)$, and symmetrically $\le M\,\IPR(u_\uparrow)$; multiplying by $U^2$ and subtracting from $\sum_{p,q,r,s}|V_{pq;rs}|^2 = U^2 M$ proves~\eqref{eq:total-offdiag-ipr}. Statements (iii) and (iv) follow from 1D path Jordan--Wigner ordering and continuity on the compact group $\mathrm{U}(M)\times\mathrm{U}(M)$.
+\end{proof}
+
+\begin{theorem}[Centered Grand-Canonical Hirsch Charge-Channel AFQMC Identity]
+\label{thm:boundary}
+Consider the repulsive ($U \ge 0$) centered grand-canonical Hubbard Hamiltonian with real, spin-independent hopping matrix $T = (t_{ij}) \in \mathbb{R}^{M\times M}$,
+\begin{equation}
+  K(\mu, U) := \sum_{i,j=1}^M \sum_{\sigma\in\{\uparrow,\downarrow\}} t_{ij}\,c_{i\sigma}^\dagger c_{j\sigma}
+  + U\sum_{i=1}^M \!\left(n_{i\uparrow} - \tfrac{1}{2}\right)\!\left(n_{i\downarrow} - \tfrac{1}{2}\right)
+  - \mu\sum_{i=1}^M \!\left(n_{i\uparrow} + n_{i\downarrow} - 1\right).
+  \label{eq:centered-hubbard}
+\end{equation}
+For any finite Trotter slice count $L \ge 1$ ($\Delta\tau = \beta/L$), write $Z_L(\mu, \pm U) := \Tr\!\big[(e^{-\Delta\tau K_0} e^{-\Delta\tau V_{\pm U}})^L\big]$ with $K_0 = \sum_{i,j,\sigma} t_{ij} c_{i\sigma}^\dagger c_{j\sigma} - \mu\sum_i(n_{i\uparrow}+n_{i\downarrow}-1)$ and $V_{\pm U} = \pm U\sum_i (n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2})$. Using $U(n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2}) = \frac{U}{2}(n_{i\uparrow}+n_{i\downarrow}-1)^2 - \frac{U}{4}$ and decoupling each slice via a real Gaussian imaginary-coupled charge field $\phi_{i,\ell} \sim \mathcal{N}(0, 1)$ with real coupling $\alpha = \sqrt{\Delta\tau U} \ge 0$ (or equivalently the discrete binary Hirsch field $s_{i,\ell} \in \{\pm 1\}$ with $\cos\lambda = e^{-\Delta\tau U/2}$~\cite{Hirsch1983}, refining the repulsive-to-attractive phase-quenching mechanism of Ref.~\cite{Nicholson2016}, Eqs.~(94)--(95)) yields the exact finite-slice partition function
+\begin{equation}
+  Z_L(\mu, +U) = e^{\beta M(U/4 - \mu)} \int \mathcal{D}\phi\, w_L[\phi],
+  \qquad
+  w_L[\phi] := e^{-i\alpha\sum_{i,\ell}\phi_{i,\ell}}\det\!\big(I + B_\uparrow[\phi]\big)\det\!\big(I + B_\downarrow[\phi]\big),
+\end{equation}
+with identical single-particle propagators $B_\uparrow[\phi] = B_\downarrow[\phi] = \prod_{\ell=1}^L e^{-\Delta\tau T} e^{\Delta\tau\mu I + i\alpha\diag(\phi_{\cdot,\ell})}$. Because $T, \mu \in \mathbb{R}$ and $\alpha \in \mathbb{R}_{\ge 0}$, complex conjugation reverses only $i\alpha\phi_{i,\ell} \mapsto -i\alpha\phi_{i,\ell}$ and taking the modulus $|w_L[\phi]|$ drops the unit-modulus scalar phase $|e^{-i\alpha\sum\phi}| = 1$:
+\begin{equation}
+  |w_L[\phi]| = \det\!\big(I + B_\uparrow[\phi]\big)\,\det\!\big(I + B_\uparrow[\phi]^*\big).
+\end{equation}
+Reversing the Gaussian integral on each slice via $\frac{U}{2}(n_{i\uparrow} - n_{i\downarrow})^2 - \frac{U}{4} = -U(n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2})$ (carrying the identical field-independent normalization $e^{\beta M(U/4 - \mu)}$) gives the exact finite-slice identity $Z_{\abs,L}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z_L(\mu, -U)$. Taking the Trotter limit $L \to \infty$ ($\Delta\tau \to 0$) on both sides yields $Z_{\abs}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z(\mu, -U)$ at the \emph{same} centered chemical potential $\mu$, whence $\Delta f_{\mathrm{HS}}^{\mathrm{charge}}(\beta, \mu, U) = f_{\mathrm{GC}}(\mu, +U) - f_{\mathrm{GC}}(\mu, -U) \ge 0$. This vanishes identically at $\mu = 0$ on bipartite lattices with purely inter-sublattice real hopping $t_{ij}$ by exact particle-hole symmetry $Z(0, +U) = Z(0, -U)$ (and is empirically strictly positive in Suite~3 upon doping $\mu \ne 0$ or on non-bipartite $2\times 3$ PBC, Section~\ref{sec:numerics}).
+\end{theorem}
+
+\begin{remark}[Non-worldline escape manifolds and diagonal-unitary equivalence]
+The bounds of Theorems~\ref{thm:cofactor}--\ref{thm:hubbard} govern the entrywise-comparison functional $\Delta f(\beta, U)$ under continuous unitary basis rotations and separate cleanly from genuinely non-worldline algorithms: (a)~on half-filled bipartite lattices in the real spin-$z$ Hubbard--Stratonovich channel, particle-hole and Majorana time-reversal symmetries~\cite{WuZhang2005,LiJiangYao2016,Wei2016,LiYao2019} enforce $\det(I+B_\uparrow[\phi])\det(I+B_\downarrow[\phi]) \ge 0$ ($\Delta f_{\mathrm{AFQMC}} \equiv 0$) even where localized worldline orbital rotations incur a positive comparison cost; and (b)~Meron-cluster and dual-variable representations~\cite{ChandrasekharanWiese1999} bypass entrywise computational-basis sign costs on specialized models (though meron cancellations still fail on generic frustrated spin-$1/2$ antiferromagnets~\cite{Nyfeler2008}). By contrast, permutation-matrix-representation QMC (PMR-QMC) for Hamiltonians with vanishing geometric phase (VGP)~\cite{Hen2021} does not bypass a positive entrywise cost: as established by Karakashian and Hen~\cite{KarakashianHen2026} (Proposition~1), VGP Hamiltonians are diagonally unitarily equivalent to stoquastic Hamiltonians and therefore already satisfy $\Delta f = 0$ under entrywise comparison.
+\end{remark}
+
+\begin{theorem}[Finite-Size Parametric Continuity and Elementary Conditional Cusp Inheritance]
+\label{thm:qpt}
+For any one-parameter Hermitian family $H(g) = H_0 + g H_1$ on $\mathbb{C}^D$ and any compact unitary subgroup $\mathcal{G} \subseteq \mathrm{U}(D)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item $e_0(H(g))$ is concave and Lipschitz continuous with constant $N^{-1}\|H_1\|_{\op}$, while $e_0^{\max}(g) := \sup_{U\in\mathcal{G}} e_0(H_{\abs}^{(U)}(g))$ is Lipschitz continuous at finite $N$ with Frobenius constant $N^{-1}\|H_1\|_F$ (for $N$ spin-$1/2$ sites with $D = 2^N$ and local perturbations $\|H_1\|_{\op} = O(N)$, $\|H_1\|_F \le \sqrt{D}\|H_1\|_{\op} = O(N 2^{N/2})$, so this is strictly a finite-size continuity statement; entrywise $||a| - |b|| \le |a - b|$ implies $\|H_{\abs}^{(U)}(g) - H_{\abs}^{(U)}(g')\|_F \le \|H_1\|_F |g-g'|$ uniformly in $U$, whereas stoquasticization is \emph{not} contractive in operator norm, as verified by $A = \begin{psmallmatrix}0&1&i\\1&0&1\\-i&1&0\end{psmallmatrix}$ with $\|A\|_{\op} = \sqrt{3}$ versus $\|A_{\abs}\|_{\op} = 2$).
+  \item Elementarily, if $e_0(H(g))$ exhibits a first-order ground-state level crossing (downward derivative jump $\Delta e_0'(g_c) < 0$) at $g = g_c$ and $e_0^{\max}(g)$ is differentiable at $g_c$ (or has a strictly smaller downward jump), then $\Delta f_{\min}^{\mathcal{G}}(g) = e_0(H(g)) - e_0^{\max}(g)$ inherits a non-vanishing derivative discontinuity at $g_c$. (Without differentiability of $e_0^{\max}$, both cusps can cancel, as in the trivial diagonal family $H(g) = g\sigma^z$ where $\Delta f_{\min}(g) \equiv 0$.)
+\end{enumerate}
+\end{theorem}
+
+\section{Multi-GPU Numerical Benchmarks and Independent Verification}
+\label{sec:numerics}
+
+\subsection{Large-Scale Multi-GPU Numerical Benchmarks}
+We executed three \texttt{complex128} multi-GPU benchmark suites using PyTorch Adam over matrix-exponential and axis-angle unitary parameterizations on $\mathrm{SU}(2)^N$, $\mathrm{U}(4)^{N/2}$, and $\mathrm{U}(M)\times\mathrm{U}(M)$, coupled to matrix-free Lanczos in Suite~1 zero-temperature runs across $N = 12, 16, 18$, full numerical diagonalization (\texttt{eigh}) in the Suite~1 $N=12$ finite-$\beta$ sweeps, full numerical \texttt{eigh} for physical Hamiltonians (and for comparison Hamiltonians with $\dim \le 500$, switching to Lanczos above $\dim 500$) in Suite~3 Hubbard runs, and exact arbitrary-precision integer congruence certificates across all $20/20$ Table~\ref{tab:anderson} Anderson motifs. Because local continuous optimization over non-convex unitary manifolds produces approximate upper estimates on the true global infimum $\Delta f_{\min}$ (and Lanczos Ritz differences $\tilde{e}_0(H) - \tilde{e}_0(H_{\abs}^{(U)})$ carry numerical eigensolver uncertainty), we denote best-found optimization costs by $\widehat{\Delta f}^{(1)}$, $\widehat{\Delta f}^{(2)}$, and $\widehat{\Delta f}^{\mathrm{orb}}$ and reserve certified lower-bound inequalities strictly for Table~\ref{tab:anderson}. All numerical consistency and exact-integer verification checks passed with zero recorded violations.
+
+\paragraph{Suite 1: Single-site $\mathrm{SU}(2)^N$ frustrated magnets, $J_1$--$J_2$ sweep, and finite-temperature Peierls--Bogoliubov bounds.}
+Across four parallel GPUs spanning $N = 12, 16, 18$ periodic clusters (Hilbert dimension up to $262{,}144$; $38$ zero-temperature clusters and $30$ full-\texttt{eigh} $N=12$ finite-temperature points, zero recorded violations of Theorems~\ref{thm:cofactor}--\ref{thm:thermo}), our evaluated Theorem~\ref{thm:thermo} estimates $\widehat{\mathrm{LB}}^{(1)} := \max(0, \tilde{e}_0(H) + \frac{1}{4}\bar{\sigma}(H))$ closely track best-found $\mathrm{SU}(2)^N$ costs (Figure~\ref{fig:su2}, Table~\ref{tab:su2}, and Figure~\ref{fig:scaling}):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Anisotropic XXZ, XYZ, and chiral Dzyaloshinskii--Moriya magnets:} On $N=12$ periodic triangular ($z=6$, uniform directed bonds with $\mathbf{D}=D\hat{z}$), rank-deficient XY ($\Delta = 0$) gives $\sigma_{\min}(\mathbf{J}_e) = 0$ ($\widehat{\mathrm{LB}}^{(1)} = 0$) while $\mathrm{SU}(2)^{12}$ cuts $\Delta f$ from $0.4289$ ($S^z$) to $\widehat{\Delta f}^{(1)} = 0.3122\,J_\perp$; for $\Delta \in \{0.75, 1.0, 1.25, 1.5\}$, Theorem~\ref{thm:thermo} yields strictly positive estimates reaching $46.2\%$ tightness at $\Delta=1.0$ ($0.1724$ vs.\ $0.3735\,J$). On $N=16$ and $N=18$ clusters, tightness reaches $54.0\%$ on $N=16$ triangular ($0.2153$ vs.\ $0.3986\,J$), $41.9\%$ on $N=16$ chiral DM triangular ($D=0.30$: $0.1582$ vs.\ $0.3772\,J$), $48.0\%$ on $N=18$ triangular ($0.1689$ vs.\ $0.3522\,J$), $52.1\%$ on $N=16$ 3D pyrochlore ($0.1994$ vs.\ $0.3831\,J$), and $0.0237$ vs.\ $0.2054\,J$ on an alternating-chirality chiral DM kagome benchmark at $N=18$ ($D=0.20$, with arrow circulation $0\to 1\to 2\to 0$ on up triangles and $1\to 0\to 2\to 1$ on down triangles; note that this pattern is physically distinct from the uniform-chirality inversion-related herbertsmithite DM convention~\cite{Cepas2008,Essafi2017}, where $e_0(H) \approx -0.5012\,J < -0.50\,J$ at $D/J=0.20$ makes the isotropic trial floor zero). All Suite~1 zero-temperature ground energies use matrix-free Lanczos (residuals $\le 1.8\times 10^{-4}$ at $N=18$), while the $N=12$ finite-$\beta$ sweep uses full numerical \texttt{eigh}.
+  \item \textbf{Frustrated $J_1$--$J_2$ square sweep ($N=16$, $4\times 4$ PBC, $J_2/J_1 \in [0, 1]$):} At the unfrustrated bipartite point $J_2 = 0$, the Marshall sign rule yields $\widehat{\Delta f}^{(1)} = 0.0000$. Across the frustrated regime ($J_2/J_1 \approx 0.45$--$0.65$)~\cite{NomuraImada2021,ChenHeyl2024}, both the certified $N\to\infty$ $3\times 3$ Anderson floor and the $N=16$ evaluated lower bound climb steeply ($57.8\%$ tightness at $J_2 = 0.50$: $0.2214$ vs.\ $0.3832\,J_1$; $62.2\%$ at $J_2 = 0.60$: $0.2741$ vs.\ $0.4403\,J_1$), with the \emph{evaluated lower bound} reaching its sampled maximum at $J_2/J_1 = 0.65$ ($0.2856$ vs.\ $0.4547\,J_1$, $62.8\%$ tightness), while the best-found cost peaks nearby at $J_2/J_1 = 0.75$ ($0.4568\,J_1$) before turning over ($0.4307\,J_1$ at $J_2/J_1 = 1.0$).
+  \item \textbf{Finite-temperature Peierls--Bogoliubov sweep ($N=12$ full \texttt{eigh}, $\beta J \in [0.5, 10]$):} Evaluating the unrotated/$T=0$-selected computational basis at each $\beta$ via full numerical \texttt{eigh} and minimizing~\eqref{eq:finiteT-floor} over an $8{,}000$-point $p$-grid (each point giving a valid variational upper bound on $f_\beta(H_{\abs}^{(U)})$), all $30$ points on triangular, kagome, and $J_1$--$J_2$ ($J_2 = 0.5$) exhibit $0/30$ violations, turning strictly positive by $\beta J = 1.5$ on triangular ($\ge 0.0181\,J$, raw $0.01816$) and $J_1$--$J_2$ ($\ge 0.0828\,J_1$, raw $0.08288$) and by $\beta J = 6.0$ on kagome ($\ge 0.0228\,J$, raw $0.02285$, reaching $\ge 0.0391\,J$ at $\beta J = 10$).
+  \item \textbf{Null controls:} Bipartite $N=16$ square XY yields $\widehat{\Delta f}^{(1)} = 0.0000$, and the $N=12$ Kitaev honeycomb ($\sigma_{\min}(\mathbf{J}_e) = 0$) obeys Theorem~\ref{thm:cofactor}'s zero lower bound ($\widehat{\Delta f}^{(1)} = 0.0617$, $0$ violations).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_su2_anisotropic_and_j1j2.pdf}
+\caption{\textbf{Single-site $\mathrm{SU}(2)^N$ singular-value interlacing floors across anisotropic XXZ/DM magnets, $J_1$--$J_2$ sweeps, and finite temperatures (Suite~1).} (a)~2D triangular $N=12$ XXZ sweep ($\Delta \in [0, 2]$) and chiral DM ($D=0.30$) comparing fixed $S^z$, best-found $\mathrm{SU}(2)^{12}$, and Theorem~\ref{thm:cofactor}--\ref{thm:thermo} floors (showing rank-deficient XY drop at $\Delta=0$). (b)~$N=16$ $J_1$--$J_2$ square sweep showing the Marshall zero at $J_2=0$, sharp rise across the spin-liquid window, and analytic floor peak at $J_2/J_1 = 0.65$ tracked by the $N\to\infty$ $3\times 3$ Anderson bound. (c)~Exact finite-$\beta$ Peierls--Bogoliubov floors (Theorem~\ref{thm:thermo}(ii)) on $N=12$ triangular, kagome, and $J_1$--$J_2$ clusters ($0/30$ violations).}
+\label{fig:su2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Single-site $\mathrm{SU}(2)^N$ best-found costs versus evaluated Theorem~\ref{thm:cofactor}--\ref{thm:thermo} lower bounds across frustrated magnets (Suite~1, \texttt{complex128} GPU).} All zero-temperature Suite~1 rows use matrix-free Lanczos Ritz values $\tilde{e}_0(H)$; triangular DM rows ($N=12, 16$) use the Suite~1 directed step set $\{(1,0),(0,1),(-1,-1)\}$ with $-\mathbf{D}_e$ (distinct from Table~\ref{tab:anderson}'s certified directed-star step set $\{(1,0),(0,1),(1,-1)\}$, see Appendix~\ref{app:anderson}), and $N=18$ kagome DM uses alternating triangle chirality rather than uniform herbertsmithite chirality (see text). Thus $\widehat{\mathrm{LB}}^{(1)}/J := \max(0, \tilde{e}_0(H) + \frac{1}{4}\bar{\sigma}(H))/J$ and $\widehat{\Delta f}^{(1)}/J$ are numerical Ritz evaluations rather than one-sided certified enclosures (see Table~\ref{tab:anderson} for exact integer-certified $N\to\infty$ spectral floors). Values rounded to nearest $10^{-4}$; zero recorded violations across all rows.}
+\label{tab:su2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Lattice & Model & $N$ & $\tilde{e}_0(H)/J$ & $\widehat{\Delta f}^{(1)}/J$ & $\widehat{\mathrm{LB}}^{(1)}/J$ & Ratio \\
+\midrule
+2D Triangular & Heisenberg & $12$ & $-0.5776$ & $0.3735$ & $0.1724$ & $46.2\%$ \\
+2D Triangular & Chiral DM ($D=0.15$) & $12$ & $-0.6293$ & $0.3309$ & $0.1207$ & $36.5\%$ \\
+2D Triangular & Heisenberg & $16$ & $-0.5347$ & $0.3986$ & $0.2153$ & $54.0\%$ \\
+2D Triangular & XXZ ($\Delta=1.5$) & $16$ & $-0.6268$ & $0.3712$ & $0.1232$ & $33.2\%$ \\
+2D Triangular & Chiral DM ($D=0.30$) & $16$ & $-0.5918$ & $0.3772$ & $0.1582$ & $41.9\%$ \\
+2D Triangular & Heisenberg & $18$ & $-0.5811$ & $0.3522$ & $0.1689$ & $48.0\%$ \\
+\midrule
+2D Kagome & Heisenberg & $18$ & $-0.4471$ & $0.2236$ & $0.0529$ & $23.6\%$ \\
+2D Kagome & Alt.\ chiral DM ($D=0.20$) & $18$ & $-0.4763$ & $0.2054$ & $0.0237$ & $11.5\%$ \\
+\midrule
+3D Pyrochlore & Heisenberg & $16$ & $-0.5506$ & $0.3831$ & $0.1994$ & $52.1\%$ \\
+3D Pyrochlore & XXZ ($\Delta=1.5$) & $16$ & $-0.6454$ & $0.3537$ & $0.1046$ & $29.6\%$ \\
+\midrule
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.00$ (Marshall) & $16$ & $-0.7018$ & $0.0000$ & $0.0000$ & Exact null \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.50$ (SL) & $16$ & $-0.5286$ & $0.3832$ & $0.2214$ & $57.8\%$ \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 0.65$ (LB peak) & $16$ & $-0.5394$ & $0.4547$ & $0.2856$ & $62.8\%$ \\
+2D $J_1$--$J_2$ Square & $J_2/J_1 = 1.00$ (Stripe) & $16$ & $-0.7685$ & $0.4307$ & $0.2315$ & $53.8\%$ \\
+\midrule
+Bipartite Square & XY ($\Delta=0$, null) & $16$ & $-0.5625$ & $0.0000$ & $0.0000$ & Exact null \\
+Kitaev Honeycomb & Rank-1 ($\sigma_{\min}=0$) & $12$ & $-0.2042$ & $0.0617$ & $0.0000$ & Null floor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_thermodynamic_scaling_and_boundary.pdf}
+\caption{\textbf{Finite-size scaling toward $N\to\infty$ Anderson floors and scope classification.} (a)~Best-found $\mathrm{SU}(2)^N$ sign costs across $N = 12, 16, 18$ plotted versus $1/N$ alongside certified $N\to\infty$ finite-cluster Anderson lower bounds at $1/N = 0$ (Table~\ref{tab:anderson}). (b)~Scope map separating proved $N\to\infty$ single-site thermodynamic obstructions (Theorems~\ref{thm:cofactor}--\ref{thm:thermo}), local cluster/orbital norm constraints (Theorems~\ref{thm:cluster}--\ref{thm:hubbard}, not yet $N\to\infty$ $\Delta f$ floors), unitary zero-floor and conditional escape manifolds, and non-worldline/diagonal-equivalent representations (Theorem~\ref{thm:boundary} and Remark).}
+\label{fig:scaling}
+\end{figure}
+
+\paragraph{Suite 2: Two-site cluster $\mathrm{U}(4)^{N/2}$ benchmarks, Shastry--Sutherland escape, and Bloch--Gram dichotomy.}
+Figure~\ref{fig:cluster} and Table~\ref{tab:cluster} summarize our $\mathrm{U}(4)^{N/2}$ benchmarks (consolidating all candidate bases across $\mathrm{SU}(2)^N \subset \mathrm{U}(4)^{N/2}$, including the unrotated computational $S^z$ baseline) and our $4{,}000$-trial Haar Bloch--Gram audit ($3{,}000$ single-bond trials across $r=2,3,4$ plus $1{,}000$ three-bond triangular trials):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Orthogonal-dimer Shastry--Sutherland ($N=16$, $4\times 4$ PBC, $8$ dimers):} Including the unrotated computational $S^z$ baseline (which slightly outperforms Suite~2's random-restart $\mathrm{SU}(2)^{16}$ runs across nonzero couplings), the consolidated best-found single-site cost $\widehat{\Delta f}^{(1)}$ rises across the dimer phase ($0.0121$ at $J'/J_d = 0.2$, $0.0719$ at $0.4$, $0.1222$ at $0.5$) and reaches its sampled maximum ($0.2180$) near the literature dimer--plaquette transition $J'/J_d \approx 0.675$~\cite{Corboz2013}. At the sampled couplings $J'/J_d \in \{0.0, 0.2, 0.4, 0.5\}$, the conventional magnetic dimer singlet--triplet basis $U_{\mathrm{ST}}$ collapses $\widehat{\Delta f}^{(2)}$ to numerical zero ($0.0000$ to full solver precision; exact collapse holds wherever the singlet product minimizes both $H$ and $H_{\abs}^{\mathrm{ST}}$). For $J'/J_d \ge 0.60$, stoquasticization of inter-dimer triplet couplings pulls $e_0(H_{\abs}^{\mathrm{ST}})$ below $-\frac{3}{8}J_d$ ahead of the physical transition (consistent with Ref.~\cite{Wessel2018}), causing $\widehat{\Delta f}^{(2)}$ to re-emerge ($0.0544 \to 0.0902 \to 0.1030 \to 0.1286$ at $J'/J_d = 1.0$).
+  \item \textbf{Persistent cluster costs on frustrated lattices:} On $N=12$ and $N=16$ periodic triangular lattices and $N=12$ kagome ($2\times 2$ unit cells), continuous $\mathrm{U}(4)^{N/2}$ optimization found no improvement beyond the consolidated single-site $U = I$ candidates ($\widehat{\Delta f}^{(2)} = 0.3735$, $0.3986$, and $0.2292\,J$; separate warm-started $\mathrm{U}(4)^{N/2}$ optimization runs gave slightly higher values $0.3736$, $0.3988$, and $0.2293\,J$), whereas the conventional magnetic dimer singlet--triplet basis $U_{\mathrm{ST}}$ (for which $G_{a,a} = \diag(0, 0, \frac{1}{2})$, giving single-bond Frobenius weight $\frac{9}{64}J_{ab}^2$ by Theorem~\ref{thm:cluster}(i)) substantially worsens triangular costs ($0.5301$ and $0.5498\,J$). On $N=16$ $J_1$--$J_2$ ($J_2 = 0.5$), the explicit dimer basis $U_{\mathrm{ST}}^{\otimes 8}$ reduces the best-found cost by $36.8\%$ ($0.3832 \to 0.2424\,J_1$) while leaving a large residual cost.
+  \item \textbf{Bloch--Gram dichotomy ($4{,}000$ Haar trials):} Across $3{,}000$ single-bond Haar trials ($r = 2, 3, 4$), observed minima increase monotonically with cluster size ($0.0775$, $0.1290$, $0.1572 \ge 0.0625$, identity error $2.78\times 10^{-16}$, $0$ violations), approaching the maximally entangled $\frac{3}{16} = 0.1875$ limit. Deterministic $\mathbb{Z}_3$-DFT shared-vertex witnesses hit exact $\frac{1}{12} = 0.0833$ (two-bond SS fan) and $\frac{1}{6} = 0.1667$ (three-bond triangular fan) below the naive $\frac{1}{16}\sum J^2$ heuristic while strictly obeying the proved shared-vertex floor $\frac{1}{16} = 0.0625$ (Theorem~\ref{thm:cluster}(iii)).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_cluster_su4_shastry_sutherland.pdf}
+\caption{\textbf{Two-site cluster $\mathrm{U}(4)^{N/2}$ escape versus persistent frustrated costs and the Bloch--Gram dichotomy (Suite~2).} (a)~Shastry--Sutherland $N=16$ ($4\times 4$ PBC) sweep across $J'/J_d \in [0, 1]$ comparing consolidated single-site best-found costs (including the unrotated $S^z$ baseline), Theorem~\ref{thm:cofactor}--\ref{thm:thermo} floors, and two-site dimer costs showing numerical collapse to zero at the sampled couplings $J'/J_d \in \{0.0, 0.2, 0.4, 0.5\}$ and stoquasticization re-emergence for $J'/J_d \ge 0.60$. (b)~Consolidated single-site vs.\ two-site cluster best-found costs matching Table~\ref{tab:cluster}. (c)~Single-bond Haar minima ($3{,}000$ trials across $r=2,3,4$) alongside deterministic $\mathbb{Z}_3$-DFT witnesses on $2$-bond ladder, $2$-bond SS fan ($1/12$), and $3$-bond triangular fan ($1/6$; the additional $1{,}000$-trial Haar sampling on the $3$-bond fan gave minimum $0.2563$).}
+\label{fig:cluster}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Two-site cluster $\mathrm{U}(4)^{N/2}$ versus single-site $\mathrm{SU}(2)^N$ best-found costs across frustrated spin-$1/2$ lattices (consolidated across Suites~1--2 and exact $S^z$ baselines, \texttt{complex128}).} Because $\mathrm{SU}(2)^N \subset \mathrm{U}(4)^{N/2}$, $\widehat{\Delta f}^{(1)}$ reports the best single-site candidate across Suites~1--2 and the unrotated $S^z$ baseline, and $\widehat{\Delta f}^{(2)} = \min(\widehat{\Delta f}^{(1)}, \widehat{\Delta f}_{\mathrm{Suite\,2}}^{\mathrm{U}(4)})$; all values are upper estimates on the true subgroup minima rounded to nearest $10^{-4}$.}
+\label{tab:cluster}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Cluster ($N$, $n_{\text{dimers}}$) & $e_0(H)/J$ & $\widehat{\Delta f}^{(1)}/J$ & $\Delta f_{\mathrm{ST}}/J$ & $\widehat{\Delta f}^{(2)}/J$ & Ratio $\widehat{\Delta f}^{(2)}/\widehat{\Delta f}^{(1)}$ \\
+\midrule
+Shastry--Sutherland $N=16$ ($J'=0.50$) & $-0.3750$ & $0.1222$ & $0.0000$ & $\mathbf{0.0000}$ & $0$ (numerical zero) \\
+Shastry--Sutherland $N=16$ ($J'=0.675$) & $-0.3805$ & $0.2180$ & $0.1030$ & $0.1030$ & $0.4725$ \\
+Shastry--Sutherland $N=16$ ($J'=1.00$) & $-0.6015$ & $0.2029$ & $0.1286$ & $0.1286$ & $0.6340$ \\
+\midrule
+2D $J_1$--$J_2$ Square $N=16$ ($J_2=0.50$) & $-0.5286$ & $0.3832$ & $0.2424$ & $0.2424$ & $0.6325$ \\
+2D Kagome $N=12$ ($6$ dimers) & $-0.4537$ & $0.2292$ & $0.2353$ & $0.2292$ & $1.0000$ \\
+2D Triangular $N=12$ ($6$ dimers) & $-0.5776$ & $0.3735$ & $0.5301$ & $0.3735$ & $1.0000$ \\
+2D Triangular $N=16$ ($8$ dimers) & $-0.5347$ & $0.3986$ & $0.5498$ & $0.3986$ & $1.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Suite 3: Repulsive 2D Fermi--Hubbard $\mathrm{U}(M)\times\mathrm{U}(M)$ benchmarks, exact $2\times 2$ sign-free $\IPR=1/2$ witness, and centered Hirsch charge-HS benchmark.}
+Figure~\ref{fig:hubbard} and Table~\ref{tab:hubbard} report $50$ zero-temperature periodic Hubbard points $(L_x\times L_y, N_\uparrow, N_\downarrow, U/t)$ across $2\times 2$, $2\times 3$, and $2\times 4$ lattices with \emph{single hopping $-t$ per distinct undirected edge} (Hilbert dimension up to $4{,}900$; dense \texttt{eigh} for physical Hamiltonians and comparison Hamiltonians with $\dim \le 500$, Lanczos for comparison Hamiltonians with $\dim > 500$; zero violations of Theorem~\ref{thm:hubbard}(i)--(ii), max IPR duality residual $2.1\times 10^{-14}$):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Baseline retention vs.\ exact $2\times 2$ $\IPR=1/2$ stoquastic witness:} At $U = 0$, kinetic-eigenbasis orbitals ($\IPR^* = 0.222$--$0.362$) give $\widehat{\Delta f}^{\mathrm{orb}} = 0$. At intermediate coupling ($U/t = 2$--$6$), Adam optimization over matrix-exponential unitaries finds hybrid intermediate-IPR orbitals beating both site and kinetic-eigenbasis baselines (e.g., $2\times 3$ doped $(3,2)$ at $U=4$: site $0.3433$, kinetic eigenbasis $0.5663$, best found $0.2572$ at $\IPR = 0.333$). At strong coupling ($U/t \ge 4$ on $2\times 4$, $U/t \ge 8$ on $2\times 3$, $U/t = 16$ on $2\times 2$), none of the local Adam restarts improved upon the retained site-basis baseline ($\IPR = 1.000$), so the site basis remained the best candidate found, while kinetic-eigenbasis costs grow linearly to $7.28$. Crucially, however, on the $2\times 2$ four-site cycle, forming symmetric/antisymmetric orbitals $A_\pm = (|0\rangle \pm |2\rangle)/\sqrt{2}$, $B_\pm = (|1\rangle \pm |3\rangle)/\sqrt{2}$ on opposite-site pairs $A=\{0,2\}, B=\{1,3\}$ in ordering $(A_-, A_+, B_+, B_-)$ with phase-flipped antisymmetric $\downarrow$ orbitals $A_{-\downarrow} \mapsto -A_{-\downarrow}, B_{-\downarrow} \mapsto -B_{-\downarrow}$ ($\IPR = 1/2$, equivalent up to orbital permutations and phases to Ref.~\cite{LevyClark2021}, SM Eq.~(10)) makes $H$ \emph{identically stoquastic} ($\Delta f = 0$) at \emph{all} $U > 0$ and all fillings $N_\uparrow, N_\downarrow \in \{1,2,3\}$: hopping acts purely between the adjacent orbitals $(A_+, B_+)$ with coefficient $-2t \le 0$ and zero Jordan--Wigner pass-through signs, while the two-body interaction acts solely within the adjacent pairs $(A_-, A_+)$ and $(B_+, B_-)$ with zero pass-through signs and phase-flipped off-diagonal pair-hopping entries $-U/2 \le 0$ (verified across all $9$ filling sectors). This proves directly that the retained site-basis solution at strong coupling on $2\times 2$ is globally suboptimal (though we do not test whether the site basis is a strict local minimum) and that positive interaction-tensor weight~\eqref{eq:total-offdiag-ipr} does not by itself forbid exact stoquasticity on small symmetric cycles.
+  \item \textbf{Centered Hirsch charge-channel AFQMC benchmark (Theorem~\ref{thm:boundary}):} Evaluating the centered grand-canonical Hamiltonian~\eqref{eq:centered-hubbard} at $\beta = 4$ (with individual $f_{\mathrm{GC}}$ values omitting the additive $+\mu$ constant, which cancels identically in $\Delta f_{\mathrm{HS}}^{\mathrm{charge}} = f_{\mathrm{GC}}(\mu,+U) - f_{\mathrm{GC}}(\mu,-U)$), bipartite $2\times 2$ obeys exact particle-hole cancellation $\Delta f_{\mathrm{HS}}^{\mathrm{charge}}(\mu=0) = 0.00000000$ across $U/t \in \{2, 4, 8, 12, 16\}$, rising sharply to $2.740$ at $\mu = 3$; non-bipartite $2\times 3$ PBC (odd $3$-cycles along $y$) breaks particle-hole symmetry with strictly positive $\Delta f_{\mathrm{HS}}^{\mathrm{charge}} > 0$ even at $\mu = 0$ ($0.0077$--$0.0339$), climbing to $2.651$ at $\mu = 3$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_hubbard_orbital_ipr_duality.pdf}
+\caption{\textbf{Repulsive 2D Fermi--Hubbard $\mathrm{U}(M)\times\mathrm{U}(M)$ best-found basis costs and centered Hirsch charge-HS boundary (Suite~3).} (a)~Zero-temperature sign-problem cost $\Delta f(U)$ across site, kinetic-eigenbasis, and local Adam $\mathrm{U}(M)^2$ optimization for doped and half-filled $2\times 3$ and $2\times 4$ clusters. (b)~$\IPR$ of the best retained basis (site baseline $\IPR=1.0$ retained at strong coupling when local restarts did not improve upon it; on $2\times 2$, an exact analytic $\IPR=1/2$ stoquastic basis exists for all $U>0$). (c)~Centered grand-canonical Hirsch charge-channel HS penalty $\Delta f_{\mathrm{HS}}^{\mathrm{charge}} = f_{\mathrm{GC}}(\mu,+U) - f_{\mathrm{GC}}(\mu,-U)$ at $\beta = 4$ contrasting bipartite half-filling ($\mu=0$, exact zero) against doped ($\mu > 0$) and non-bipartite regimes.}
+\label{fig:hubbard}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Zero-temperature ($T=0$) repulsive 2D Fermi--Hubbard sign-problem costs across site, kinetic eigenbasis (\texttt{eigh} of $T$), and local Adam $\mathrm{U}(M)\times\mathrm{U}(M)$ optimization (Suite~3, \texttt{complex128} GPU, single hopping $-t$ per distinct edge).} Values are per-site $T=0$ point/upper estimates rounded to nearest $10^{-4}$ ($\Delta f_{\mathrm{kin}}$ depends on the gauge selected inside degenerate kinetic subspaces; see Section~\ref{sec:numerics}); on $2\times 2$, an exact analytic $\IPR=1/2$ stoquastic orbital basis achieves $\Delta f = 0$ at all $U > 0$ (see text).}
+\label{tab:hubbard}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Cluster & $(N_\uparrow, N_\downarrow)$ & $U/t$ & $\Delta f_{\mathrm{site}}$ & $\Delta f_{\mathrm{kin}}$ & $\widehat{\Delta f}^{\mathrm{orb}}$ & Best $\IPR^*$ \\
+\midrule
+$2\times 2$ ($M=4$) & $(2,1)$ doped & $4.0$ & $0.1780$ & $0.2285$ & $0.0106$ & $0.500$ \\
+$2\times 2$ ($M=4$) & $(2,1)$ doped & $8.0$ & $0.1436$ & $0.8210$ & $0.0343$ & $0.500$ \\
+$2\times 2$ ($M=4$) & $(2,1)$ doped & $16.0$ & $0.1108$ & $2.0932$ & $0.1108$ & $1.000$ \\
+\midrule
+$2\times 3$ ($M=6$) & $(3,2)$ doped & $4.0$ & $0.3433$ & $0.5663$ & $0.2572$ & $0.333$ \\
+$2\times 3$ ($M=6$) & $(3,2)$ doped & $8.0$ & $0.2323$ & $1.8201$ & $0.2323$ & $1.000$ \\
+$2\times 3$ ($M=6$) & $(3,2)$ doped & $16.0$ & $0.1358$ & $4.2875$ & $0.1358$ & $1.000$ \\
+\midrule
+$2\times 4$ ($M=8$) & $(4,4)$ half-filled & $4.0$ & $0.2445$ & $1.2802$ & $0.2445$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(4,4)$ half-filled & $16.0$ & $0.0158$ & $7.2646$ & $0.0158$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(4,3)$ doped & $8.0$ & $0.2253$ & $3.3170$ & $0.2253$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(4,3)$ doped & $16.0$ & $0.1418$ & $7.2758$ & $0.1418$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(3,3)$ doped & $8.0$ & $0.2417$ & $3.1938$ & $0.2417$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(3,3)$ doped & $16.0$ & $0.1655$ & $7.1617$ & $0.1655$ & $1.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Numerical Verification}
+An independent verification implementation written separately from the multi-GPU optimization code tested the specific algebraic identities, fixed-basis benchmarks, and witnesses below with \textbf{zero violations} (note that it does not re-execute the GPU optimization trajectories themselves):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Theorem~\ref{thm:cofactor} randomized check ($10{,}000$ random $3\times 3$ tensors $\mathbf{J}_e$ and $\mathrm{SO}(3)^2$ pairs):} $0/10{,}000$ violations; algebraic identities~\eqref{eq:twoflip-identities}--\eqref{eq:cofactor-floor} hold to $1.33\times 10^{-15}$; isotropic Heisenberg invariance holds to $5.55\times 10^{-16}$; Kitaev and constructive rank-$2$ XY two-flip cancellation witnesses yield exact $0.0$.
+  \item \textbf{Theorem~\ref{thm:thermo} exact diagonalization and finite-$\beta$ check:} $0$ violations across $3\times 3$ periodic triangular (Heisenberg, XXZ $\Delta=0.6$, chiral DM $D=0.3$), 6-site octahedron, 4-site tetrahedron, unfrustrated 8-site bipartite cube null control ($\Delta f = 0.0$ across all $\beta \in [0.5, 10]$), and frustrated 8-site $J_1$--$J_2$ ($J_2=0.5$) clusters, plus 8-digit agreement across independent implementations on all Anderson cluster eigenvalues in Table~\ref{tab:anderson}.
+  \item \textbf{Theorem~\ref{thm:cluster} Bloch--Gram and shared-vertex check:} $0/2{,}500$ violations across single-bond ($r_A, r_B \in \{1,2,3\}$) and vertex-disjoint 2-bond ladder Haar trials; exact confirmation of the $\mathbb{Z}_3$-DFT shared-vertex witnesses hitting $1/12 = 0.0833333333$ on $H_{\mathrm{SS}}$ and $1/6 = 0.1666666667$ on $H_{\mathrm{3\text{-}bond}}$; exact 8-site Shastry--Sutherland ($J'/J_d = 0.4$) dimer-basis $\Delta f = 0.0$.
+  \item \textbf{Theorems~\ref{thm:hubbard}--\ref{thm:boundary} Hubbard IPR and AFQMC control check:} $0/500$ violations across random $\mathrm{U}(M)^2$ unitaries ($M=4,6,8$; max residual $9.33\times 10^{-15}$); exact agreement on $2\times 2$ doped $(2,1)$ site-basis costs ($0.1780, 0.1436, 0.1231$ at $U=4,8,12$; note that this independent check uses the 1D cyclic four-point DFT ($F_{jk} = \tfrac{1}{2}e^{-2\pi i jk/4}$), giving $0.1281, 0.5659, 1.0600$, distinct from both the Cartesian 2D DFT giving $0.6712$ at $U=8$ and Suite~3's numerical \texttt{eigh} kinetic eigenbasis giving $0.2285, 0.8210, 1.4558$---all differing purely via gauge choice inside the degenerate $(\pi,0)/(0,\pi)$ kinetic subspace); and $500/500$ strictly positive determinant products ($\min = 2709.44$, $0$ negative) on the half-filled bipartite real spin-$z$ AFQMC control.
+\end{itemize}
+
+\section{Discussion, Scope, Limitations, and Open Questions}
+\label{sec:discussion}
+
+Our results establish exact, strictly positive $N\to\infty$ thermodynamic lower bounds on the entrywise QMC sign-problem free-energy cost under continuous single-site $\mathrm{SU}(2)^N$ rotations for canonical non-topological frustrated magnets (Theorems~\ref{thm:cofactor}--\ref{thm:thermo}), alongside exact local Bloch--Gram norm identities for fixed-size $r$-site cluster unitaries (Theorem~\ref{thm:cluster}) and exact localization--delocalization interaction-tensor identities for fermionic $\mathrm{U}(M)\times\mathrm{U}(M)$ orbital rotations (Theorem~\ref{thm:hubbard}).
+
+\paragraph{Scope and limitations.}
+First, Theorems~\ref{thm:cofactor}--\ref{thm:thermo} prove $N\to\infty$ thermodynamic free-energy obstructions under single-site $\mathrm{SU}(2)^N$ rotations, whereas Theorems~\ref{thm:cluster}--\ref{thm:hubbard} establish local off-diagonal matrix-norm and interaction-tensor floors rather than $N\to\infty$ free-energy bounds (since off-diagonal magnitudes alone do not preclude sign-free cancellations, as seen in orthogonal-dimer Shastry--Sutherland collapse~\cite{Alet2016,Wessel2018,DEmidio2020,Weber2022} and the $2\times 2$ $\IPR=1/2$ Hubbard witness). Furthermore, all bounds govern the entrywise-comparison functional $\Delta f(\beta, U)$ defined by $H_{\abs}^{(U)}$: non-worldline auxiliary-field (Majorana/particle-hole spin-channel AFQMC)~\cite{LiYao2019} and Meron/dual representations~\cite{ChandrasekharanWiese1999,Nyfeler2008} bypass positive entrywise costs on special symmetric manifolds, while vanishing-geometric-phase PMR-QMC~\cite{Hen2021,KarakashianHen2026} already satisfies $\Delta f = 0$ via diagonal-unitary equivalence. Second, our single-site thermodynamic floors use the isotropic uniform state $|\Phi_+\rangle$ and isotropic $\rho_+(p)$; for strongly anisotropic XXZ ($\Delta \gg 1$ or $\Delta \ll 1$), anisotropic trial states can further tighten the quantitative floor. Third, all $20$ finite-cluster Anderson bounds in Table~\ref{tab:anderson} are certified rigorously via overflow-checked exact integer congruence ($M = C A_{\mathrm{int}} C^\dagger$ strictly diagonally dominant) and independently cross-checked to $8$ digits by direct diagonalization, and remain quantitatively below full finite-$N$ best-found costs due to finite motif size (cf.\ benchmark estimates~\cite{WhiteChernyshev2007,Depenbrock2012,Gong2014,Liao2017,Iqbal2019,Hagymasi2021,NomuraImada2021,ChenHeyl2024} and larger-cluster bounds~\cite{KranitzPenc2026}).
+
+\paragraph{Open questions.}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Open Question 7.1 (Sharp universal Schatten-$1$ cluster constant and thermodynamic $r$-site cluster floor):} Theorem~\ref{thm:cluster}(iv) proves $(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_1 \ge \frac{1}{8}|J_{ab}|$ for all $U_A \in \mathrm{U}(2^{r_A}), U_B \in \mathrm{U}(2^{r_B})$ and exact equality $\frac{1}{4}|J_{ab}|$ on all controlled-$\mathrm{SU}(2)$ cluster bases, while the singlet-plus-$\mathbb{Z}_3$-DFT witness achieves $\frac{2\sqrt{5}+\sqrt{2}}{24}|J_{ab}| \approx 0.24526\,|J_{ab}| < \frac{1}{4}|J_{ab}|$ (and on $H_{\mathrm{3\text{-}bond}}$ at unit coupling $|J|=1$, $(1/16)\|H_{\mathrm{3\text{-}bond}}^{(2)}\|_1 \le \sqrt{1/6} < \frac{3}{4}$ by Cauchy--Schwarz from Theorem~\ref{thm:cluster}(iii), while pairing the singlet--triplet basis on $A$ with $I_4$ on $B$ gives $(1/16)\|H_{\mathrm{3\text{-}bond}}^{(2)}\|_{\ell_1} = 1/\sqrt{2} < \frac{3}{4}$, whereas using singlet--triplet bases on both dimers gives $\frac{13}{16}$). What is the exact universal infimum $c_* \in [\frac{1}{8},\, \frac{2\sqrt{5}+\sqrt{2}}{24}]$ of $(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_1 / |J_{ab}|$ over arbitrary entangled cluster unitaries, and what trial state proves a strictly positive analytic two-site cluster thermodynamic floor $\Delta f_{\min}^{(2,\mathrm{tri})} > 0$ on the 2D triangular lattice?
+  \item \textbf{Open Question 7.2 (Thermodynamic-limit free-energy floor for doped 2D Hubbard under $\mathrm{U}(M)\times\mathrm{U}(M)$):} Given that small symmetric cycles ($2\times 2$) admit an exact stoquastic $\IPR = 1/2$ orbital basis for all $U > 0$ (and fully polarized sectors $N_\uparrow = 0$ or $N_\downarrow = 0$ are trivially free-fermion null cases), on which larger 2D doped unpolarized Hubbard lattices ($L_x, L_y \ge 3$, $N_\uparrow, N_\downarrow > 0$) can Theorem~\ref{thm:hubbard}'s tensor floors be transferred to fixed particle-number Fock sectors to prove an $M$-independent strictly positive thermodynamic free-energy floor $\Delta f_{\min}^{\mathrm{U}(M)^2}(\beta, U/t, \delta) \ge c(\beta, U/t, \delta) > 0$ as $M \to \infty$?
+  \item \textbf{Open Question 7.3 (Continuous Hubbard--Stratonovich AFQMC lower bounds away from half-filling):} Away from half-filled Majorana/particle-hole sign-free manifolds, what is the sharpest non-perturbative lower bound on the optimal auxiliary-field QMC sign cost over all continuous Gaussian Hubbard--Stratonovich decompositions?
+\end{itemize}
+
+\appendix
+\section{Explicit Anderson Cluster Motifs, Edge-Sharing Weights, and Directed DM Conventions}
+\label{app:anderson}
+All finite-cluster Anderson bounds in Table~\ref{tab:anderson} are reproduced by the explicit weighted motifs below (certified via arbitrary-precision exact integer congruence across all $20$ entries). The weights listed below are finite-grid search weights satisfying the exact lattice-cover constraints (not necessarily global weight optima: e.g., on the $7$-site pyrochlore double-tetrahedron $(w_s, w_r) = (0.375, 0.125)$ raises the Anderson bound to $-0.5625\,J$ / floor $0.1875\,J$, established analytically by Kr\'anitz and Penc~\cite{KranitzPenc2026}, Eqs.~(15)--(16); on the $7$-site triangular star $(0.381, 0.119)$ gives $\approx -0.6330\,J$; and refined weights likewise tighten kagome and $J_1$--$J_2$). Every Table~\ref{tab:anderson} entry therefore remains a valid conservative lower bound:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{2D Triangular 7-site directed star ($z=6$, $1$ star per site):} Vertices $0=(0,0)$ and its six nearest neighbors $1=(1,0)$, $2=(0,1)$, $3=(-1,1)$, $4=(-1,0)$, $5=(0,-1)$, and $6=(1,-1)$. Directed spokes $E_s = \{(0,1),(0,2),(3,0),(4,0),(5,0),(0,6)\}$ (weight $w_s$) and directed rim $E_r = \{(2,1),(3,2),(4,3),(4,5),(5,6),(6,1)\}$ (weight $w_r$), with $2w_s + 2w_r = 1$ (every directed bond along the three lattice steps $\{(1,0), (0,1), (1,-1)\}$ appears twice as a spoke and twice as a rim with identical orientation; uniform chiral DM tensor $\mathbf{J}_e = \begin{psmallmatrix} J & -D & 0 \\ D & J & 0 \\ 0 & 0 & J \end{psmallmatrix}$, i.e., $[\mathbf{D}_e]_\times\mathbf{v} = \mathbf{D}_e\times\mathbf{v}$ with $\mathbf{D}_e = D\hat{z}$, corresponding to $D(S_i^y S_j^x - S_i^x S_j^y)$). By contrast, the finite $3\times 4$ ($N=12$) and $4\times 4$ ($N=16$) triangular torus DM benchmarks in Suite~1 (Table~\ref{tab:su2}, Figure~\ref{fig:su2}(a)) use the distinct directed step set $\{(1,0), (0,1), (-1,-1)\}$ in grid coordinates (equivalently $\{(1,0), (0,-1), (-1,1)\}$ under $y \mapsto -y$, with opposite antisymmetric sign $-\mathbf{D}_e$), which yields a distinct directed-triangle chirality and different ground energies (indeed, evaluating the $7$-site star at the Table~\ref{tab:anderson} weights with the finite-torus directed-bond orientation of Table~\ref{tab:su2} gives $e_{\mathrm{And}} \approx -0.7525\,J$ at $D=0.2$ and $-0.8914\,J$ at $D=0.4$, yielding zero $7$-site star floor at those couplings, whereas Table~\ref{tab:anderson}'s certified positive floors $+0.0746\,J$ and $+0.0092\,J$ apply strictly to the Appendix~\ref{app:anderson} directed step set $\{(1,0), (0,1), (1,-1)\}$). Both conventions share the exact same single-bond floor $\sigma_{\min}(\mathbf{J}_e) = J$. Grid-search weights used in Table~\ref{tab:anderson}: $(w_s, w_r) = (0.38, 0.12)$ for Heis/XXZ/XYZ/$D=0.2$ and $(0.37, 0.13)$ for $D=0.4$.
+  \item \textbf{3D Pyrochlore 7-site directed double-tetrahedron ($z=6$, averaged over all $4$ sublattices $s\in\{0,1,2,3\}$):} Central vertex $0$ on sublattice $s$ joined to two tetrahedra $\{0,1,2,3\}$ and $\{0,4,5,6\}$ carrying the other three sublattices; every bond is oriented strictly from lower to higher sublattice index ($a < b$) with uniform $\mathbf{D}_e = D\hat{z}$, and $2w_s + 2w_r = 1$. Grid-search weights used in Table~\ref{tab:anderson}: $(0.37, 0.13)$ for Heis/XXZ($0.8, 1.2$)/XYZ; $(0.36, 0.14)$ for XXZ($1.5$) and DM($0.2$); $(0.35, 0.15)$ for DM($0.4$).
+  \item \textbf{2D Kagome 12-site Star of David ($z=4$, $\frac{1}{3}$ star per site):} Inner hexagon $E_{\mathrm{in}} = \{(0,1),(2,1),(2,3),(4,3),(4,5),(0,5)\}$ (grid-search weight $w_{\mathrm{in}} = 0.4$) and six outer triangles $E_{\mathrm{out}} = \{(1,6),(6,0),(1,7),(7,2),(3,8),(8,2),(3,9),(9,4),(5,10),(10,4),(5,11),(11,0)\}$ (grid-search weight $w_{\mathrm{out}} = 0.3$), satisfying $w_{\mathrm{in}} + 2w_{\mathrm{out}} = 1$ (per-site total bond weight $\frac{1}{3}(6w_{\mathrm{in}} + 12w_{\mathrm{out}}) = 2$).
+  \item \textbf{2D Frustrated $J_1$--$J_2$ Square 9-site $3\times 3$ block ($1$ block per site):} Site index $3x+y$ ($x,y\in\{0,1,2\}$). Four interior $J_1$ edges $E_{1,\mathrm{in}}$ (weight $w_{1c}$) and eight boundary $J_1$ edges $E_{1,\mathrm{bd}}$ (weight $w_{1b}$) satisfy $2w_{1c} + 4w_{1b} = 1$; four central-vertex $J_2$ diagonals $E_{2,\mathrm{in}}$ (weight $w_{2c}$) and four outer $J_2$ diagonals $E_{2,\mathrm{bd}}$ (weight $w_{2b}$) satisfy $2w_{2c} + 2w_{2b} = 1$. Grid-search weights used in Table~\ref{tab:anderson} $(w_{1c}, w_{1b}, w_{2c}, w_{2b})$: $(0.40, 0.05, 0.25, 0.25)$ at $J_2=0.40$; $(0.34, 0.08, 0.25, 0.25)$ at $J_2=0.50$; $(0.34, 0.08, 0.35, 0.15)$ at $J_2\in\{0.60, 0.65, 0.70\}$; $(0.28, 0.11, 0.45, 0.05)$ at $J_2=1.00$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
