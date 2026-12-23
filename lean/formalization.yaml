@@ -1,0 +1,246 @@
+version: v0.4
+project:
+  name: >-
+    Lower bounds for the quantum Monte Carlo sign problem under local rotations
+  description: >-
+    32 compared theorems on the free-energy cost per site of replacing all off-diagonal entries of a
+    Hamiltonian by their negative moduli in a rotated basis, for finite systems with at least one
+    site, at temperature zero or at inverse temperature beta > 0. This cost is never negative. (1)
+    For every real 3 x 3 coupling tensor J and all SU(2) rotations of the two spins, the moduli of
+    the two entries that flip both spins of a bond add up to at least half the least singular value
+    of J, and some rotations attain this. The flips of different bonds sit at different entries. The
+    least singular value is given for Heisenberg, XXZ, XYZ and Dzyaloshinskii-Moriya couplings, and
+    for J of rank at most two some rotations remove both entries. (2) The least cost over all
+    single-site rotations of a bilinear spin-1/2 model is at least the ground energy per site plus a
+    quarter of the sum of the least singular values per site, at inverse temperature beta reduced by
+    ln 2 / beta. Coverings by clusters give floors for sequences of growing lattices. (3) Twenty
+    explicit positive floors, for all tori with at least three cells in each direction, on the
+    triangular, pyrochlore, kagome and square lattices, for example 0.1158 J for the triangular and
+    0.0271 J for the kagome Heisenberg model. The ground energies of the clusters are bounded by
+    exact integer certificates. (4) For Heisenberg bonds between two clusters of any size and all
+    unitary rotations of the clusters, an exact identity for the Frobenius weight of the entries
+    that change both clusters, with lower bounds for matchings and for the trace norm of a single
+    bond. Bonds that share a spin can have a smaller weight than a matching. For orthogonal dimers
+    the cost of the singlet-triplet bases at temperature zero is zero if the product of singlets is
+    a ground state of both matrices. (5) For the Hubbard model, the Hamiltonian in rotated orbitals
+    is unitarily equivalent to the original one, with the same free energy in every sector. The
+    weight of the interaction entries that change both pairs of orbitals is given by an exact
+    identity with the inverse participation ratios, and the weight of all off-diagonal entries is
+    bounded below through them. In a sector with fixed particle numbers a positive cost of the
+    localized basis stays positive for all orbitals close to it. On the cycle of four sites with
+    hopping -t, t >= 0, and U >= 0 there are orbitals with inverse participation ratio 1/2 and cost
+    zero in every sector with at most four particles of each spin direction. (6) For real hopping
+    and U >= 0, for every number of slices and in the limit of many slices, the modulus of the
+    weight of the charge field of the repulsive Hubbard model gives the partition function of the
+    attractive model. For symmetric hopping the cost of this field is the difference of the free
+    energies at +U and -U, and it is zero on bipartite lattices at chemical potential zero. (7) For
+    Hermitian H_0, H_1 and H(g) = H_0 + g H_1, the ground energy per site is concave and Lipschitz
+    in g, the supremum of the comparison ground energies over a group of unitaries is Lipschitz, and
+    the infimum of the costs at temperature zero inherits a cusp of the ground energy if this
+    supremum has a smaller jump of its slope there.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, quant-ph]
+  msc2020: [82B10, 82B20, 82M31, 15A42]
+sources:
+- title: "The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25504225
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25504225
+  relationship: formalizes
+  note: >-
+    Preprint, December 21, 2026. The formalization covers Lemma 1, Theorems 1 to 6 and Table 1 of
+    version 1 (doi:10.5281/zenodo.25504226). In Theorem 5 the hopping matrix is real symmetric where
+    free energies occur.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Lower bounds for the quantum Monte Carlo sign problem under local rotations
+  abstract: >-
+    Machine-checked proofs of the theorems of the source paper: floors for the free-energy cost of the
+    sign problem of frustrated spin-1/2 magnets under all single-site rotations, in finite systems and
+    in the thermodynamic limit, with twenty certified floors on four lattices, exact identities for
+    rotations of clusters and of the orbitals of the Hubbard model, and the identity between the
+    modulus of the charge-field weight and the attractive Hubbard model.
+status:
+  completeness: complete
+  scope: >-
+    The 32 compared theorems state the main parts of Lemma 1, Theorems 1 to 6 and Table 1 of the
+    paper. They have no published result and no step of the paper as a hypothesis. The library also
+    proves the remaining parts, which are not compared. The numerical benchmarks of the paper and
+    the last column of Table 1 are not formalized. CLAIM_MAP.tsv lists the scope of each statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude]
+    tool_setup: "Written with the help of AI: Claude wrote the Lean files."
+fidelity:
+  divergences: >-
+    The compared statements are those of the paper. Table 1 is stated for all finite periodic lattices
+    that do not identify cells at distance at most two, which includes all tori with sides at least
+    three. In Theorem 5 the hopping matrix is symmetric where free energies occur. Statements about
+    energies, free energies and costs ask for at least one site, at least one state and beta > 0, and
+    in Theorem 4 for at most M particles of each spin direction on M sites. Theorem 6 holds for every group of unitaries, compact or not. The certificates for the clusters have another form than
+    the congruence in the paper. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel and
+    lake comparator.
+alignment:
+  namespace: SignFloor
+  statements:
+  - source: "Theorem 1 (i), two-spin flips of different bonds sit at different entries."
+    lean: SignFloor.theorem_1_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (ii), the two identities, the sum of the moduli and the floor by the least singular value."
+    lean: SignFloor.theorem_1_ii
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (ii), the floor is attained."
+    lean: SignFloor.theorem_1_ii_equality
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iii), Heisenberg bonds: no dependence on the rotation."
+    lean: SignFloor.theorem_1_iii_heisenberg
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iii), least singular values of XXZ and XYZ couplings."
+    lean: SignFloor.theorem_1_iii_xyz
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iii), Dzyaloshinskii-Moriya couplings."
+    lean: SignFloor.theorem_1_iii_dm
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iii), cancellation on XY and Kitaev bonds."
+    lean: SignFloor.theorem_1_iii_cancellation
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 1 (i), quadratic form, ground energy and, for positive inverse temperature, partition function of the comparison matrix, costs nonnegative."
+    lean: SignFloor.lemma_1_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (i), ceiling and floor at temperature zero."
+    lean: SignFloor.theorem_2_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (ii), ceiling with the binary entropy and floors at positive temperature."
+    lean: SignFloor.theorem_2_ii
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (ii), lower limits for sequences of systems."
+    lean: SignFloor.theorem_2_ii_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (iii), floors from clusters in the thermodynamic limit."
+    lean: SignFloor.theorem_2_iii
+    module: RegistryChallenge
+    status: proved
+  - source: "Table 1, tori with sides at least three are large."
+    lean: SignFloor.table_1_tori
+    module: RegistryChallenge
+    status: proved
+  - source: "Table 1, all twenty rows."
+    lean: SignFloor.table_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract, the inverse temperatures 5.99 and 25.58."
+    lean: SignFloor.table_1_temperatures
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (i), the Bloch-Gram identity."
+    lean: SignFloor.theorem_3_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (ii), matchings."
+    lean: SignFloor.theorem_3_ii
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (iii), two dimers with bonds at a common site."
+    lean: SignFloor.theorem_3_iii
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (iv), floors for the trace norm and for the sum of the moduli."
+    lean: SignFloor.theorem_3_iv
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (iv), the value of the Fourier basis below one quarter."
+    lean: SignFloor.theorem_3_iv_fourier
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (v), orthogonal dimers."
+    lean: SignFloor.theorem_3_v_dimers
+    module: RegistryChallenge
+    status: proved
+  - source: "Before Theorem 4, the Hamiltonian in rotated orbitals."
+    lean: SignFloor.theorem_4_rotation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (i), the weight of the entries of the interaction tensor that change both pairs."
+    lean: SignFloor.theorem_4_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (ii), the weight of all off-diagonal entries of the interaction tensor."
+    lean: SignFloor.theorem_4_ii
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (iv), monomial changes and the neighbourhood of the localized basis."
+    lean: SignFloor.theorem_4_iv
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (iv), the example on four sites with participation ratio one half."
+    lean: SignFloor.theorem_4_iv_square
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, identities with finitely many slices, Gaussian field."
+    lean: SignFloor.theorem_5_slices
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the limit of infinitely many slices."
+    lean: SignFloor.theorem_5_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the cost of the charge field."
+    lean: SignFloor.theorem_5_cost
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, bipartite lattices at chemical potential zero."
+    lean: SignFloor.theorem_5_bipartite
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6 (i), continuity in the parameter."
+    lean: SignFloor.theorem_6_i
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6 (ii), inheritance of a cusp."
+    lean: SignFloor.theorem_6_ii
+    module: RegistryChallenge
+    status: proved
