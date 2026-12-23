@@ -34,7 +34,7 @@
 
 \title[QMC Sign Problem Under Single-Site Rotations]{The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets}
 \author{Dave Goel}
-\subjclass[2020]{Primary 82B10, 82B20; Secondary 82B80, 15A42}
+\subjclass[2020]{Primary 82B10, 82B20; Secondary 82M31, 15A42}
 \keywords{quantum Monte Carlo sign problem, frustrated quantum magnets, single-site unitary rotations, Anderson cluster bounds, Bloch--Gram identities, Fermi--Hubbard model}
 
 \begin{document}
@@ -44,19 +44,19 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25504226}{December 21, 2026, 20:36 UTC}\footnotemark[1]
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25504226}{December 21, 2026, 20:36 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/GGJCF.BYJZP}{mathpreprints.org/GGJCF.BYJZP}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-The quantum Monte Carlo (QMC) sign problem is a central barrier to unbiased simulation of frustrated quantum magnets, chiral spin materials, and doped correlated fermions. Existing results establish worst-case $\mathsf{NP}$-hardness for arbitrary spin glasses, binary decision complexity for exact stoquasticity, or topological/symmetry-protected obstructions, leaving open whether continuous single-site unitary rotations can drive the entrywise-comparison free-energy cost density $\Delta f(\beta, U) = f_\beta(H) - f_\beta(H_{\abs}^{(U)})$ to zero as $N \to \infty$ on canonical frustrated lattices. Here we prove uniform $N \to \infty$ thermodynamic lower bounds under single-site $\mathrm{SU}(2)^N$ rotations together with local matrix-norm and tensor-weight identities across fixed-size cluster and fermionic orbital unitary hierarchies. First, for arbitrary bilinear spin-$1/2$ coupling tensors $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ on any simple graph (isotropic Heisenberg, anisotropic XXZ/XYZ, and chiral Dzyaloshinskii--Moriya) and any $U \in \mathrm{SU}(2)^N$, we prove the two-spin-flip singular-value interlacing floor $|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}| = \tfrac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge \tfrac{1}{2}\sigma_{\min}(\mathbf{J}_e)$. Combining this with finite-cluster Anderson superadditivity and Peierls--Bogoliubov duality proves strictly positive $N\to\infty$ zero-temperature floors $c := \liminf_{N\to\infty}\Delta f_{\min}^{(1)}(\infty; N) > 0$ and finite-temperature guarantees $\liminf_{N\to\infty}\Delta f_{\min}^{(1)}(\beta; N) \ge c - (\ln 2)/\beta > 0$ for $\beta > (\ln 2)/c$ (e.g., $c \ge 0.1158\,J$, $\beta J > 5.99$ on 2D triangular; $c \ge 0.1849\,J$ on 3D pyrochlore; $c \ge 0.0271\,J$, $\beta J > 25.58$ on 2D kagome; and $c \ge 0.2627\,J_1$ on 2D $J_1$--$J_2$ square at $J_2 = 0.65\,J_1$; all $20$ reported Anderson bounds certified via arbitrary-precision exact integer congruence), while explaining individual-bond two-flip cancellation on rank-deficient XY and Kitaev bonds. Second, for arbitrary fixed-size $r$-site clusters under $\prod_c \mathrm{U}(2^{r_c})$, we prove an exact multi-bond Bloch--Gram two-cluster-flip Frobenius identity separating vertex-disjoint matchings ($\ge \tfrac{1}{16}\sum J_{ab}^2$, with a single-bond Schatten-$1$/$\ell_1$ floor $\ge \tfrac{1}{8}|J_{ab}|$ and an explicit single-bond $\mathbb{Z}_3$-DFT witness $(2\sqrt{5}+\sqrt{2})/24 \approx 0.2453 < \tfrac{1}{4}$) from shared-vertex two-dimer fans ($\mathbb{Z}_3$-DFT witnesses $\tfrac{1}{12} < \tfrac{1}{8}$ and $\tfrac{1}{6} < \tfrac{3}{16}$, bounded $\ge \tfrac{1}{16}J^2$ by singlet nullification). Third, for repulsive Hubbard models under $\mathrm{U}(M)\times\mathrm{U}(M)$, we prove exact interaction-tensor IPR identities $\sum_{(p,r)\ne(q,s)}|V_{pq;rs}|^2 \ge U^2 M(1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)))$ and show via a $2\times 2$ $\IPR=1/2$ sign-free construction (alongside conditional Shastry--Sutherland dimer collapse) that positive off-diagonal norms do not alone imply $\Delta f > 0$ (Open Questions~7.1--7.2), while delineating the boundary with centered Hirsch charge-channel and non-worldline auxiliary-field/Meron representations.\footnotemark[2]
+The quantum Monte Carlo (QMC) sign problem is a central barrier to unbiased simulation of frustrated quantum magnets, chiral spin materials, and doped correlated fermions. Existing results establish worst-case $\mathsf{NP}$-hardness for arbitrary spin glasses, binary decision complexity for exact stoquasticity, or topological/symmetry-protected obstructions, leaving open whether continuous single-site unitary rotations can drive the entrywise-comparison free-energy cost density $\Delta f(\beta, U) = f_\beta(H) - f_\beta(H_{\abs}^{(U)})$ to zero as $N \to \infty$ on canonical frustrated lattices. Here we prove uniform $N \to \infty$ thermodynamic lower bounds under single-site $\mathrm{SU}(2)^N$ rotations together with local matrix-norm and tensor-weight identities across fixed-size cluster and fermionic orbital unitary hierarchies. First, for arbitrary bilinear spin-$1/2$ coupling tensors $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ on any simple graph (isotropic Heisenberg, anisotropic XXZ/XYZ, and chiral Dzyaloshinskii--Moriya) and any $U \in \mathrm{SU}(2)^N$, we prove the two-spin-flip singular-value interlacing floor $|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}| = \tfrac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge \tfrac{1}{2}\sigma_{\min}(\mathbf{J}_e)$. Combining this with finite-cluster Anderson superadditivity and Peierls--Bogoliubov duality proves strictly positive $N\to\infty$ zero-temperature floors $c := \liminf_{N\to\infty}\Delta f_{\min}^{(1)}(\infty; N) > 0$ and finite-temperature guarantees $\liminf_{N\to\infty}\Delta f_{\min}^{(1)}(\beta; N) \ge c - (\ln 2)/\beta > 0$ for $\beta > (\ln 2)/c$ (e.g., for Heisenberg couplings $c \ge 0.1158\,J$, $\beta J > 5.99$ on 2D triangular; $c \ge 0.1849\,J$ on 3D pyrochlore; $c \ge 0.0271\,J$, $\beta J > 25.58$ on 2D kagome; and $c \ge 0.2627\,J_1$ on 2D $J_1$--$J_2$ square at $J_2 = 0.65\,J_1$; all $20$ reported Anderson bounds certified via arbitrary-precision exact integer congruence), while explaining individual-bond two-flip cancellation on rank-deficient XY and Kitaev bonds. Second, for arbitrary fixed-size $r$-site clusters with Heisenberg bonds between them, under $\prod_c \mathrm{U}(2^{r_c})$, we prove an exact multi-bond Bloch--Gram two-cluster-flip Frobenius identity separating vertex-disjoint matchings ($\ge \tfrac{1}{16}\sum J_{ab}^2$, with a single-bond Schatten-$1$/$\ell_1$ floor $\ge \tfrac{1}{8}|J_{ab}|$ and an explicit single-bond $\mathbb{Z}_3$-DFT witness $(2\sqrt{5}+\sqrt{2})/24 \approx 0.2453 < \tfrac{1}{4}$) from shared-vertex two-dimer fans ($\mathbb{Z}_3$-DFT witnesses $\tfrac{1}{12} < \tfrac{1}{8}$ and $\tfrac{1}{6} < \tfrac{3}{16}$, bounded $\ge \tfrac{1}{16}J^2$ by singlet nullification). Third, for repulsive Hubbard models under $\mathrm{U}(M)\times\mathrm{U}(M)$, we prove exact interaction-tensor IPR identities $\sum_{(p,r)\ne(q,s)}|V_{pq;rs}|^2 \ge U^2 M(1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)))$ and show via a $2\times 2$ $\IPR=1/2$ sign-free construction (alongside conditional Shastry--Sutherland dimer collapse) that positive off-diagonal norms do not alone imply $\Delta f > 0$ (Open Questions~7.1--7.2), while delineating the boundary with centered Hirsch charge-channel and non-worldline auxiliary-field/Meron representations.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/GGJCF.BYJZP}{mathpreprints.org/GGJCF.BYJZP} and \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-21, 20:34 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v1}).
-\item \textbf{2026-12-21, 20:36 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25504226}{doi:10.5281/zenodo.25504226} (latest version at \href{https://doi.org/10.5281/zenodo.25504225}{doi:10.5281/zenodo.25504225}).
+\item \textbf{2026-12-21, 20:38 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25504226}{doi:10.5281/zenodo.25504226} (latest \href{https://doi.org/10.5281/zenodo.25504225}{25504225}) \textperiodcentered{} \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 12:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25563872}{doi:10.5281/zenodo.25563872} $\cdot$ \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v2/lean}. Lemma~1, Theorems~1--6 and all $20$ rows of Table~\ref{tab:anderson} are proved from Mathlib using only Lean's three standard axioms, with no step of this paper and no result of the literature assumed. Their main parts, stated as $32$ theorems, are checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32 (Palomar entry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000133&version=1}). Not formalized: the numerical benchmarks, the reference energies in Table~\ref{tab:anderson}, and the bounds for other weights, motifs and bond directions in its caption and in Appendix~\ref{app:anderson}.}
 
 \section{Introduction}
 \label{sec:intro}
@@ -83,7 +83,7 @@ In this paper we establish exact $N\to\infty$ thermodynamic-limit free-energy lo
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Single-site $\mathrm{SU}(2)^N$ singular-value interlacing floor (Theorem~\ref{thm:cofactor}):} For any bilinear spin-$1/2$ coupling tensor $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ on a simple graph (isotropic Heisenberg, anisotropic XXZ/XYZ, chiral Dzyaloshinskii--Moriya) and any $U \in \mathrm{SU}(2)^N$, $|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}| = \tfrac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge \tfrac{1}{2}\sigma_{\min}(\mathbf{J}_e)$, recovering exact basis invariance $\equiv |J_e|/2$ for isotropic Heisenberg, preserving $\ge |J_e|/2$ under arbitrary chiral DM vectors, and explaining individual-bond two-spin-flip cancellation on rank-deficient XY and Kitaev bonds.
   \item \textbf{Thermodynamic-limit $\mathrm{SU}(2)^N$ floors at $T=0$ and $T>0$ (Theorem~\ref{thm:thermo}):} Combining Theorem~\ref{thm:cofactor} with finite-cluster Anderson superadditivity~\cite{Anderson1951} and finite-temperature Peierls--Bogoliubov duality~\cite{Symanzik1965} proves strictly positive $N\to\infty$ floors $\liminf_{N\to\infty}\Delta f_{\min}^{(1)} > 0$ across 2D triangular, 2D kagome, 3D pyrochlore, and 2D $J_1$--$J_2$ square lattices (Table~\ref{tab:anderson}).
-  \item \textbf{Fixed-size $r$-site cluster Bloch--Gram norm dichotomy, Schatten-$1$/$\ell_1$ floor, and conditional dimer escape (Theorem~\ref{thm:cluster}):} For arbitrary disjoint clusters of sizes $r_A, r_B \ge 1$, we prove the exact multi-bond Bloch--Gram Frobenius identity (with the required cross-site block transpose), prove the unconditional local norm floor $(d_A d_B)^{-1}\|H_{AB}^{(2)}\|_F^2 \ge \tfrac{1}{16}\sum J_{ab}^2$ for single-bond and vertex-disjoint matchings, expose explicit $\mathbb{Z}_3$-DFT shared-vertex two-dimer fan witnesses ($\tfrac{1}{12} < \tfrac{1}{8}$ and $\tfrac{1}{6} < \tfrac{3}{16}$) alongside strictly positive singlet-nullified floors $\ge \tfrac{1}{16}J^2$, prove a dimension-independent Schatten-$1$/$\ell_1$ floor $\ge \tfrac{1}{8}|J_{ab}|$ (exact $\tfrac{1}{4}|J_{ab}|$ on all controlled-$\mathrm{SU}(2)$ bases), and state a two-qubit concurrence--energy bound alongside conditional $T=0$ Shastry--Sutherland singlet collapse (without claiming an $N\to\infty$ cluster free-energy floor; Open Question~7.1).
+  \item \textbf{Fixed-size $r$-site cluster Bloch--Gram norm dichotomy, Schatten-$1$/$\ell_1$ floor, and conditional dimer escape (Theorem~\ref{thm:cluster}):} For arbitrary disjoint clusters of sizes $r_A, r_B \ge 1$ with Heisenberg bonds between them, we prove the exact multi-bond Bloch--Gram Frobenius identity (with the required cross-site block transpose), prove the unconditional local norm floor $(d_A d_B)^{-1}\|H_{AB}^{(2)}\|_F^2 \ge \tfrac{1}{16}\sum J_{ab}^2$ for single-bond and vertex-disjoint matchings, expose explicit $\mathbb{Z}_3$-DFT shared-vertex two-dimer fan witnesses ($\tfrac{1}{12} < \tfrac{1}{8}$ and $\tfrac{1}{6} < \tfrac{3}{16}$) alongside strictly positive singlet-nullified floors $\ge \tfrac{1}{16}J^2$, prove a dimension-independent Schatten-$1$/$\ell_1$ floor $\ge \tfrac{1}{8}|J_{ab}|$ (exact $\tfrac{1}{4}|J_{ab}|$ on all controlled-$\mathrm{SU}(2)$ bases), and state a two-qubit concurrence--energy bound alongside conditional $T=0$ Shastry--Sutherland singlet collapse (without claiming an $N\to\infty$ cluster free-energy floor; Open Question~7.1).
   \item \textbf{Fermionic $\mathrm{U}(M)\times\mathrm{U}(M)$ IPR norm duality and non-worldline boundary (Theorems~\ref{thm:hubbard}--\ref{thm:boundary}):} We prove exact scaled inclusion--exclusion and doubly-stochastic monomial-complement interaction-tensor identities for repulsive Hubbard models, contrast the known 1D open-chain Jordan--Wigner stoquastic null control ($\IPR = 1$) and an explicit $2\times 2$ $\IPR=1/2$ sign-free orbital basis against local optimization traps on larger doped lattices, and present the centered grand-canonical Hirsch charge-channel AFQMC identity alongside a remark delineating Majorana, Meron, and vanishing-geometric-phase representations.
   \item \textbf{Multi-GPU benchmarks, independent numerical verification, and exact integer certificates:} Multi-GPU \texttt{complex128} optimization and Lanczos/dense-\texttt{eigh} benchmarks (Section~\ref{sec:numerics}), independent numerical verification checks, and overflow-checked exact integer congruence certificates for all $20$ rows of Table~\ref{tab:anderson} verify the stated identities and bounds and sharply delineate Open Questions~7.1--7.3.
 \end{enumerate}
@@ -213,7 +213,7 @@ Define the intensive singular-value bond sum $\bar{\sigma}(H) := \frac{1}{N}\sum
     \label{eq:finiteT-liminf-and}
   \end{equation}
   strictly positive for all $\beta > (\ln 2)/c_{\mathrm{And}}$ whenever $c_{\mathrm{And}} > 0$.
-  \item \textbf{Thermodynamic-limit Anderson superadditivity:} On any family of periodic lattices of sizes $N \ge N_0$ with uniform intensive bond sum $\bar{\sigma}_\infty$ admitting an exact translation-invariant finite-cluster cover $H = \sum_\alpha H_\alpha$ satisfying $N^{-1}\sum_\alpha E_0(H_\alpha) \ge e_{\mathrm{And}}$ (and with vanishing $O(|\partial\Lambda|/|\Lambda|)$ boundary corrections along arbitrary van Hove sequences), Anderson's cluster decomposition bound (superadditivity of the minimum eigenvalue)~\cite{Anderson1951} gives $e_0(H) \ge e_{\mathrm{And}}$, certifying
+  \item \textbf{Thermodynamic-limit Anderson superadditivity:} On any family of periodic lattices of sizes $N \ge N_0$ (for Table~\ref{tab:anderson}: no nonzero period with all coordinates at most $2$ in absolute value, for example all tori with sides at least $3$) with uniform intensive bond sum $\bar{\sigma}_\infty$ admitting an exact translation-invariant finite-cluster cover $H = \sum_\alpha H_\alpha$ satisfying $N^{-1}\sum_\alpha E_0(H_\alpha) \ge e_{\mathrm{And}}$ (and with vanishing $O(|\partial\Lambda|/|\Lambda|)$ boundary corrections along arbitrary van Hove sequences), Anderson's cluster decomposition bound (superadditivity of the minimum eigenvalue)~\cite{Anderson1951} gives $e_0(H) \ge e_{\mathrm{And}}$, certifying
   \begin{equation}
     \liminf_{N\to\infty}\Delta f_{\min}^{\mathrm{SU}(2)^N}(\infty; N)
     \ge \inf_{N \ge N_0} \Delta f_{\min}^{\mathrm{SU}(2)^N}(\infty; N)
@@ -233,7 +233,7 @@ Minimal single frustrated units (3-site triangles on triangular/kagome, 4-site t
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Finite-cluster Anderson $N \to \infty$ thermodynamic $\mathrm{SU}(2)^N$ sign-problem floors (Theorem~\ref{thm:thermo}).} All $20$ printed conservative bounds ($26$ shifted matrices covering $7$-site triangular stars, $7$-site pyrochlore double-tetrahedra averaged over sublattices, $9$-site $3\times 3$ $J_1$--$J_2$ blocks in $S^z=+\frac{1}{2}$, and the $12$-site kagome Star of David in $S^z=0$, where $\mathrm{SU}(2)$ invariance guarantees every total-spin multiplet appears in the central $S^z$ sector) are certified via overflow-checked \emph{exact integer congruence} ($M = C A_{\mathrm{int}} C^\dagger$ strictly diagonally dominant in exact integer arithmetic, establishing $A_{\mathrm{int}} \succ 0$ rigorously without floating-point error bounds) and independently cross-checked to $8$ digits by direct diagonalization (dense \texttt{eigh} for $\dim \le 256$, sparse \texttt{eigsh} with tolerance $10^{-12}$ above $\dim 256$). Printed $e_{\mathrm{And}}$ and $\Delta f_{\min}^{(1)}$ values are rounded \emph{down} (with an extra $10^{-4}$ conservative margin on pyrochlore Heisenberg, whose exact value is $-0.56500000$ / $+0.18500000$). Grid-search motif weights and directed edge lists are given explicitly in Appendix~\ref{app:anderson}. Reference ground-state estimates are cited row-by-row (triangular~\cite{Viteritti2026}---cf.\ earlier DMRG~\cite{WhiteChernyshev2007}---pyrochlore~\cite{Hagymasi2021}, kagome~\cite{Depenbrock2012}---cf.\ $-0.43752$ in~\cite{Liao2017}---and $J_1$--$J_2$~\cite{Gong2014}, cf.\ also~\cite{Iqbal2019,NomuraImada2021}), alongside stronger published pyrochlore Anderson bounds of Kr\'anitz and Penc~\cite{KranitzPenc2026} ($-0.5625\,J$ on the $7$-site motif giving $\Delta f_{\min}^{(1)} \ge 0.1875\,J$, and $-0.549832\,J$ on an $18$-site motif giving $\Delta f_{\min}^{(1)} \ge 0.2001\,J$ via Theorem~\ref{thm:thermo}).}
+\caption{\textbf{Finite-cluster Anderson $N \to \infty$ thermodynamic $\mathrm{SU}(2)^N$ sign-problem floors (Theorem~\ref{thm:thermo}; $J, J_1 > 0$).} All $20$ printed conservative bounds ($26$ shifted matrices covering $7$-site triangular stars, $7$-site pyrochlore double-tetrahedra averaged over sublattices, $9$-site $3\times 3$ $J_1$--$J_2$ blocks in $S^z=+\frac{1}{2}$, and the $12$-site kagome Star of David in $S^z=0$, where $\mathrm{SU}(2)$ invariance guarantees every total-spin multiplet appears in the central $S^z$ sector) are certified via overflow-checked \emph{exact integer congruence} ($M = C A_{\mathrm{int}} C^\dagger$ strictly diagonally dominant in exact integer arithmetic, establishing $A_{\mathrm{int}} \succ 0$ rigorously without floating-point error bounds) and independently cross-checked to $8$ digits by direct diagonalization (dense \texttt{eigh} for $\dim \le 256$, sparse \texttt{eigsh} with tolerance $10^{-12}$ above $\dim 256$). Printed $e_{\mathrm{And}}$ and $\Delta f_{\min}^{(1)}$ values are rounded \emph{down} (with an extra $10^{-4}$ conservative margin on pyrochlore Heisenberg, whose exact value is $-0.56500000$ / $+0.18500000$ by addition of spins; the formal proof gives the printed bound $-0.5651$). Grid-search motif weights and directed edge lists are given explicitly in Appendix~\ref{app:anderson}. Reference ground-state estimates are cited row-by-row (triangular~\cite{Viteritti2026}---cf.\ earlier DMRG~\cite{WhiteChernyshev2007}---pyrochlore~\cite{Hagymasi2021}, kagome~\cite{Depenbrock2012}---cf.\ $-0.43752$ in~\cite{Liao2017}---and $J_1$--$J_2$~\cite{Gong2014}, cf.\ also~\cite{Iqbal2019,NomuraImada2021}), alongside stronger published pyrochlore Anderson bounds of Kr\'anitz and Penc~\cite{KranitzPenc2026} ($-0.5625\,J$ on the $7$-site motif giving $\Delta f_{\min}^{(1)} \ge 0.1875\,J$, and $-0.549832\,J$ on an $18$-site motif giving $\Delta f_{\min}^{(1)} \ge 0.2001\,J$ via Theorem~\ref{thm:thermo}).}
 \label{tab:anderson}
 \footnotesize
 \setlength{\tabcolsep}{2.4pt}
@@ -358,7 +358,7 @@ under arbitrary spin-dependent single-particle orbital rotations $(u_\uparrow, u
 \begin{equation}
   V_{pq;rs} := U\sum_{i=1}^M (u_\uparrow)^*_{ip} (u_\uparrow)_{iq} (u_\downarrow)^*_{ir} (u_\downarrow)_{is},
 \end{equation}
-and the mean orbital Inverse Participation Ratio is $\IPR(u) := \frac{1}{M}\sum_{i,p=1}^M |u_{ip}|^4 \in [\frac{1}{M}, 1]$, achieving $\IPR(u) = 1$ if and only if $u$ belongs to the monomial subgroup $S_M \ltimes \mathrm{U}(1)^M$ (site permutations and local phases) and $\IPR(u) = \frac{1}{M}$ for maximally delocalized plane-wave/Hadamard orbitals.
+and the mean orbital Inverse Participation Ratio is $\IPR(u) := \frac{1}{M}\sum_{i,p=1}^M |u_{ip}|^4 \in [\frac{1}{M}, 1]$, achieving $\IPR(u) = 1$ if and only if $u$ belongs to the monomial subgroup $S_M \ltimes \mathrm{U}(1)^M$ (site permutations and local phases) and $\IPR(u) = \frac{1}{M}$ for maximally delocalized plane-wave/Hadamard orbitals. At fixed $(N_\uparrow, N_\downarrow)$, $\Delta f(\beta, u_\uparrow, u_\downarrow)$ denotes the cost of Section~\ref{sec:setup} for the block of $H$ in this sector, in the occupation basis of the $\tilde{c}_{p\sigma}$, with $N = M$.
 
 \begin{theorem}[Exact Fermionic Orbital-Rotation IPR Duality, Monomial Closure, and Chain-vs-Loop Dichotomy]
 \label{thm:hubbard}
@@ -391,7 +391,7 @@ For (i), let $P_i := u_\uparrow^\dagger E_{ii} u_\uparrow$ and $Q_i := u_\downar
 
 \begin{theorem}[Centered Grand-Canonical Hirsch Charge-Channel AFQMC Identity]
 \label{thm:boundary}
-Consider the repulsive ($U \ge 0$) centered grand-canonical Hubbard Hamiltonian with real, spin-independent hopping matrix $T = (t_{ij}) \in \mathbb{R}^{M\times M}$,
+Consider the repulsive ($U \ge 0$) centered grand-canonical Hubbard Hamiltonian on $M \ge 1$ sites with real symmetric, spin-independent hopping matrix $T = T^{\mathsf T} = (t_{ij}) \in \mathbb{R}^{M\times M}$,
 \begin{equation}
   K(\mu, U) := \sum_{i,j=1}^M \sum_{\sigma\in\{\uparrow,\downarrow\}} t_{ij}\,c_{i\sigma}^\dagger c_{j\sigma}
   + U\sum_{i=1}^M \!\left(n_{i\uparrow} - \tfrac{1}{2}\right)\!\left(n_{i\downarrow} - \tfrac{1}{2}\right)
@@ -408,7 +408,7 @@ with identical single-particle propagators $B_\uparrow[\phi] = B_\downarrow[\phi
 \begin{equation}
   |w_L[\phi]| = \det\!\big(I + B_\uparrow[\phi]\big)\,\det\!\big(I + B_\uparrow[\phi]^*\big).
 \end{equation}
-Reversing the Gaussian integral on each slice via $\frac{U}{2}(n_{i\uparrow} - n_{i\downarrow})^2 - \frac{U}{4} = -U(n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2})$ (carrying the identical field-independent normalization $e^{\beta M(U/4 - \mu)}$) gives the exact finite-slice identity $Z_{\abs,L}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z_L(\mu, -U)$. Taking the Trotter limit $L \to \infty$ ($\Delta\tau \to 0$) on both sides yields $Z_{\abs}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z(\mu, -U)$ at the \emph{same} centered chemical potential $\mu$, whence $\Delta f_{\mathrm{HS}}^{\mathrm{charge}}(\beta, \mu, U) = f_{\mathrm{GC}}(\mu, +U) - f_{\mathrm{GC}}(\mu, -U) \ge 0$. This vanishes identically at $\mu = 0$ on bipartite lattices with purely inter-sublattice real hopping $t_{ij}$ by exact particle-hole symmetry $Z(0, +U) = Z(0, -U)$ (and is empirically strictly positive in Suite~3 upon doping $\mu \ne 0$ or on non-bipartite $2\times 3$ PBC, Section~\ref{sec:numerics}).
+Reversing the Gaussian integral on each slice via $\frac{U}{2}(n_{i\uparrow} - n_{i\downarrow})^2 - \frac{U}{4} = -U(n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2})$ (carrying the identical field-independent normalization $e^{\beta M(U/4 - \mu)}$) gives the exact finite-slice identity $Z_{\abs,L}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z_L(\mu, -U)$, where $Z_{\abs,L}^{\mathrm{charge\text{-}HS}}(\mu, +U) := e^{\beta M(U/4-\mu)}\int\mathcal{D}\phi\,|w_L[\phi]|$, $Z_{\abs}^{\mathrm{charge\text{-}HS}} := \lim_{L\to\infty} Z_{\abs,L}^{\mathrm{charge\text{-}HS}}$, $f_{\mathrm{GC}} := -(\beta M)^{-1}\ln Z$, and $\Delta f_{\mathrm{HS}}^{\mathrm{charge}} := f_{\mathrm{GC}}(\mu,+U) + (\beta M)^{-1}\ln Z_{\abs}^{\mathrm{charge\text{-}HS}}(\mu,+U)$. Taking the Trotter limit $L \to \infty$ ($\Delta\tau \to 0$) on both sides yields $Z_{\abs}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z(\mu, -U)$ at the \emph{same} centered chemical potential $\mu$, whence $\Delta f_{\mathrm{HS}}^{\mathrm{charge}}(\beta, \mu, U) = f_{\mathrm{GC}}(\mu, +U) - f_{\mathrm{GC}}(\mu, -U) \ge 0$. This vanishes identically at $\mu = 0$ on bipartite lattices with purely inter-sublattice real hopping $t_{ij}$ by exact particle-hole symmetry $Z(0, +U) = Z(0, -U)$ (and is empirically strictly positive in Suite~3 upon doping $\mu \ne 0$ or on non-bipartite $2\times 3$ PBC, Section~\ref{sec:numerics}).
 \end{theorem}
 
 \begin{remark}[Non-worldline escape manifolds and diagonal-unitary equivalence]
@@ -602,8 +602,329 @@ All finite-cluster Anderson bounds in Table~\ref{tab:anderson} are reproduced by
 \end{enumerate}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\bibliographystyle{unsrt}
-\bibliography{references}
+\begin{thebibliography}{10}
+
+\bibitem{Loh1990}
+E.~Y. Loh, J.~E. Gubernatis, R.~T. Scalettar, S.~R. White, D.~J. Scalapino, and
+  R.~L. Sugar.
+\newblock Sign problem in the numerical simulation of many-electron systems.
+\newblock {\em Physical Review B}, 41:9301--9307, 1990.
+
+\bibitem{Foulkes2001}
+W.~M.~C. Foulkes, L.~Mitas, R.~J. Needs, and G.~Rajagopal.
+\newblock Quantum {Monte Carlo} simulations of solids.
+\newblock {\em Reviews of Modern Physics}, 73:33--83, 2001.
+
+\bibitem{Prokofev1998}
+N.~V. Prokof'ev, B.~V. Svistunov, and I.~S. Tupitsyn.
+\newblock Exact, complete, and universal continuous-time worldline {Monte
+  Carlo} approach to the statistics of discrete quantum systems.
+\newblock {\em Journal of Experimental and Theoretical Physics}, 87:310--321,
+  1998.
+
+\bibitem{Sandvik2010}
+Anders~W. Sandvik.
+\newblock Computational studies of quantum spin systems.
+\newblock In {\em AIP Conference Proceedings}, volume 1297, pages 135--338,
+  2010.
+
+\bibitem{DEmidio2020}
+Jonathan D'Emidio, Stefan Wessel, and Fr{\'e}d{\'e}ric Mila.
+\newblock Reduction of the sign problem near {$T=0$} in quantum {Monte Carlo}
+  simulations.
+\newblock {\em Physical Review B}, 102:064420, 2020.
+
+\bibitem{Shepherd2014}
+James~J. Shepherd, Gustavo~E. Scuseria, and James~S. Spencer.
+\newblock Sign problem in full configuration interaction quantum {Monte Carlo}:
+  Linear and sublinear representation regimes for the exact wave function.
+\newblock {\em Physical Review B}, 90:155130, 2014.
+
+\bibitem{TroyerWiese2005}
+Matthias Troyer and Uwe-Jens Wiese.
+\newblock Computational complexity and fundamental limitations to fermionic
+  quantum {Monte Carlo} simulations.
+\newblock {\em Physical Review Letters}, 94:170201, 2005.
+
+\bibitem{Bravyi2008}
+Sergey Bravyi, David~P. DiVincenzo, Roberto Oliveira, and Barbara~M. Terhal.
+\newblock The complexity of stoquastic local {Hamiltonian} problems.
+\newblock {\em Quantum Information and Computation}, 8:361--385, 2008.
+
+\bibitem{KlassenTerhal2019}
+Joel Klassen and Barbara~M. Terhal.
+\newblock Two-local qubit {Hamiltonians}: when are they stoquastic?
+\newblock {\em Quantum}, 3:139, 2019.
+
+\bibitem{MarvianLidarHen2019}
+Milad Marvian, Daniel~A. Lidar, and Itay Hen.
+\newblock On the computational complexity of curing non-stoquastic
+  {Hamiltonians}.
+\newblock {\em Nature Communications}, 10:1571, 2019.
+
+\bibitem{Klassen2020}
+Joel Klassen, Milad Marvian, Stephen Piddock, Marios Ioannou, Itay Hen, and
+  Barbara~M. Terhal.
+\newblock Hardness and ease of curing the sign problem for two-local qubit
+  {Hamiltonians}.
+\newblock {\em SIAM Journal on Computing}, 49:1332--1362, 2020.
+
+\bibitem{Ioannou2020}
+Marios Ioannou, Stephen Piddock, Milad Marvian, Joel Klassen, and Barbara~M.
+  Terhal.
+\newblock Termwise versus globally stoquastic local {Hamiltonians}: questions
+  of complexity and sign-curing, 2020.
+\newblock arXiv:2007.11964.
+
+\bibitem{Hen2021}
+Itay Hen.
+\newblock Determining quantum {Monte Carlo} simulability with geometric phases.
+\newblock {\em Physical Review Research}, 3:023080, 2021.
+
+\bibitem{RingelKovrizhin2017}
+Zohar Ringel and Dmitry~L. Kovrizhin.
+\newblock Quantized gravitational responses, the sign problem, and quantum
+  complexity.
+\newblock {\em Science Advances}, 3:e1701758, 2017.
+
+\bibitem{Golan2020}
+Omri Golan, Adam Smith, and Zohar Ringel.
+\newblock Intrinsic sign problem in fermionic and bosonic chiral topological
+  matter.
+\newblock {\em Physical Review Research}, 2:043032, 2020.
+
+\bibitem{Ellison2021}
+Tyler~D. Ellison, Kohtaro Kato, Zi-Wen Liu, and Timothy~H. Hsieh.
+\newblock Symmetry-protected sign problem and magic in quantum phases of
+  matter.
+\newblock {\em Quantum}, 5:612, 2021.
+
+\bibitem{Hangleiter2020}
+Dominik Hangleiter, Ingo Roth, Daniel Nagaj, and Jens Eisert.
+\newblock Easing the {Monte Carlo} sign problem.
+\newblock {\em Science Advances}, 6:eabb8341, 2020.
+
+\bibitem{LevyClark2021}
+Ryan Levy and Bryan~K. Clark.
+\newblock Mitigating the sign problem through basis rotations.
+\newblock {\em Physical Review Letters}, 126:216401, 2021.
+
+\bibitem{Booth2009}
+George~H. Booth, Alex J.~W. Thom, and Ali Alavi.
+\newblock Fermion {Monte Carlo} without fixed nodes: A game of life, death, and
+  annihilation in {Slater} determinant space.
+\newblock {\em The Journal of Chemical Physics}, 131:054106, 2009.
+
+\bibitem{MurotaTodo2025}
+Keisuke Murota and Synge Todo.
+\newblock Local basis transformation to mitigate negative sign problems, 2025.
+\newblock arXiv:2501.18069.
+
+\bibitem{Herz2026}
+Julius~S. Herz, Robin Sch{\"a}fer, Mat{\'i}as~G. Gonzalez, and David~J. Luitz.
+\newblock Sign-optimized quantum {Monte Carlo}, 2026.
+\newblock arXiv:2607.24679.
+
+\bibitem{Zhang2022}
+Xu~Zhang, Gaopei Pan, Xiao~Yan Xu, and Zi~Yang Meng.
+\newblock Fermion sign bounds theory in quantum {Monte Carlo} simulation.
+\newblock {\em Physical Review B}, 106:035121, 2022.
+
+\bibitem{Alet2016}
+Fabien Alet, Kedar Damle, and Sumiran Pujari.
+\newblock Sign-problem-free {Monte Carlo} simulation of certain frustrated
+  quantum magnets.
+\newblock {\em Physical Review Letters}, 117:197203, 2016.
+
+\bibitem{Honecker2016}
+Andreas Honecker, Stefan Wessel, R.~Kerkdyk, Thomas Pruschke, Fr{\'e}d{\'e}ric
+  Mila, and Bruce Normand.
+\newblock Thermodynamic properties of highly frustrated quantum spin ladders:
+  Influence of many-particle bound states.
+\newblock {\em Physical Review B}, 93:054408, 2016.
+
+\bibitem{Wessel2018}
+Stefan Wessel, I.~Niesen, J.~Stapmanns, B.~Normand, F.~Mila, P.~Corboz, and
+  A.~Honecker.
+\newblock Thermodynamic properties of the {Shastry-Sutherland} model from
+  quantum {Monte Carlo} simulations.
+\newblock {\em Physical Review B}, 98:174432, 2018.
+
+\bibitem{Weber2022}
+Lukas Weber, Nils Caci, and Stefan Wessel.
+\newblock Cluster quantum {Monte Carlo} study of two-dimensional weakly coupled
+  frustrated trimer antiferromagnets.
+\newblock {\em Physical Review B}, 106:035141, 2022.
+
+\bibitem{ShastrySutherland1981}
+B.~Sriram Shastry and Bill Sutherland.
+\newblock Exact ground state of a quantum mechanical antiferromagnet.
+\newblock {\em Physica B+C}, 108:1069--1070, 1981.
+
+\bibitem{Mondaini2022}
+Rubem Mondaini, S.~Tarat, and Richard~T. Scalettar.
+\newblock Quantum critical points and the sign problem.
+\newblock {\em Science}, 375:418--424, 2022.
+
+\bibitem{Blankenbecler1981}
+R.~Blankenbecler, D.~J. Scalapino, and R.~L. Sugar.
+\newblock {Monte Carlo} calculations of coupled boson-fermion systems. {I}.
+\newblock {\em Physical Review D}, 24:2278--2286, 1981.
+
+\bibitem{Hirsch1983}
+J.~E. Hirsch.
+\newblock Discrete {Hubbard-Stratonovich} transformation for fermion lattice
+  models.
+\newblock {\em Physical Review B}, 28:4059--4061, 1983.
+
+\bibitem{Nicholson2016}
+Amy~N. Nicholson.
+\newblock Lattice methods and effective field theory.
+\newblock In {\em An Advanced Course in Computational Nuclear Physics}, volume
+  936 of {\em Lecture Notes in Physics}, pages 155--236. Springer, 2017.
+
+\bibitem{WuZhang2005}
+Congjun Wu and Shou-Cheng Zhang.
+\newblock Sufficient condition for absence of the sign problem in the fermionic
+  quantum {Monte Carlo} algorithm.
+\newblock {\em Physical Review B}, 71:155115, 2005.
+
+\bibitem{LiJiangYao2016}
+Zi-Xiang Li, Yi-Fan Jiang, and Hong Yao.
+\newblock Majorana-time-reversal symmetries: A fundamental principle for
+  sign-problem-free quantum {Monte Carlo} simulations.
+\newblock {\em Physical Review Letters}, 117:267002, 2016.
+
+\bibitem{Wei2016}
+Z.~C. Wei, Congjun Wu, Yi~Li, Shiwei Zhang, and T.~Xiang.
+\newblock Majorana positivity and the fermion sign problem of quantum {Monte
+  Carlo} simulations.
+\newblock {\em Physical Review Letters}, 116:250601, 2016.
+
+\bibitem{LiYao2019}
+Zi-Xiang Li and Hong Yao.
+\newblock Sign-problem-free fermionic quantum {Monte Carlo}: Developments and
+  applications.
+\newblock {\em Annual Review of Condensed Matter Physics}, 10:337--356, 2019.
+
+\bibitem{ChandrasekharanWiese1999}
+Shailesh Chandrasekharan and Uwe-Jens Wiese.
+\newblock Meron-cluster solution of fermion sign problems.
+\newblock {\em Physical Review Letters}, 83:3116--3119, 1999.
+
+\bibitem{Nyfeler2008}
+Matthias Nyfeler, F.-J. Jiang, F.~K{\"a}mpfer, and U.-J. Wiese.
+\newblock Nested cluster algorithm for frustrated quantum antiferromagnets.
+\newblock {\em Physical Review Letters}, 100:247206, 2008.
+
+\bibitem{Anderson1951}
+P.~W. Anderson.
+\newblock Limits on the energy of the antiferromagnetic ground state.
+\newblock {\em Physical Review}, 83:1260, 1951.
+
+\bibitem{Symanzik1965}
+Kurt Symanzik.
+\newblock Proof and refinements of an inequality of {Feynman}.
+\newblock {\em Journal of Mathematical Physics}, 6:1155--1156, 1965.
+
+\bibitem{Thompson1972}
+Robert~C. Thompson.
+\newblock Principal submatrices {IX}: Interlacing inequalities for singular
+  values of submatrices.
+\newblock {\em Linear Algebra and its Applications}, 5:1--12, 1972.
+
+\bibitem{Viteritti2026}
+Luciano~Loris Viteritti, Riccardo Rende, Subir Sachdev, and Giuseppe Carleo.
+\newblock Approaching the thermodynamic limit with neural-network quantum
+  states, 2026.
+\newblock arXiv:2602.02665.
+
+\bibitem{WhiteChernyshev2007}
+Steven~R. White and A.~L. Chernyshev.
+\newblock N{\'e}el order in square and triangular lattice {Heisenberg} models.
+\newblock {\em Physical Review Letters}, 99:127004, 2007.
+
+\bibitem{Hagymasi2021}
+Imre Hagym{\'a}si, Robin Sch{\"a}fer, Roderich Moessner, and David~J. Luitz.
+\newblock Possible inversion symmetry breaking in the {$S=1/2$} pyrochlore
+  {Heisenberg} magnet.
+\newblock {\em Physical Review Letters}, 126:117204, 2021.
+
+\bibitem{Depenbrock2012}
+Stefan Depenbrock, Ian~P. McCulloch, and Ulrich Schollw{\"o}ck.
+\newblock Nature of the spin-liquid ground state of the {$S=1/2$} {Heisenberg}
+  model on the kagome lattice.
+\newblock {\em Physical Review Letters}, 109:067201, 2012.
+
+\bibitem{Liao2017}
+H.~J. Liao, Z.~Y. Xie, J.~Chen, Z.~Y. Liu, H.~D. Xie, R.~Z. Huang, B.~Normand,
+  and T.~Xiang.
+\newblock Gapless spin-liquid ground state in the {$S=1/2$} kagome
+  antiferromagnet.
+\newblock {\em Physical Review Letters}, 118:137202, 2017.
+
+\bibitem{Gong2014}
+Shou-Shu Gong, Wei Zhu, D.~N. Sheng, Olexei~I. Motrunich, and Matthew P.~A.
+  Fisher.
+\newblock Plaquette ordered phase and quantum phase diagram in the spin-{$1/2$}
+  {$J_1$--$J_2$} square {Heisenberg} model.
+\newblock {\em Physical Review Letters}, 113:027201, 2014.
+
+\bibitem{Iqbal2019}
+Yasir Iqbal, Tobias M{\"u}ller, Pratyay Ghosh, Michel J.~P. Gingras, Harald~O.
+  Jeschke, Stephan Rachel, Johannes Reuther, and Ronny Thomale.
+\newblock Quantum and classical phases of the pyrochlore {Heisenberg} model
+  with competing interactions.
+\newblock {\em Physical Review X}, 9:011005, 2019.
+
+\bibitem{NomuraImada2021}
+Yusuke Nomura and Masatoshi Imada.
+\newblock Dirac-type nodal spin liquid revealed by refined quantum many-body
+  solver using neural-network wave function, correlation ratio, and level
+  spectroscopy.
+\newblock {\em Physical Review X}, 11:031034, 2021.
+
+\bibitem{KranitzPenc2026}
+P{\'e}ter Kr{\'a}nitz and Karlo Penc.
+\newblock Rigorous {Anderson}-type lower bounds on the ground-state energy of
+  the pyrochlore {Heisenberg} antiferromagnet, 2026.
+\newblock arXiv:2601.07800.
+
+\bibitem{Verstraete2002}
+Frank Verstraete and Henri Verschelde.
+\newblock Fidelity of mixed states of two qubits.
+\newblock {\em Physical Review A}, 66:022307, 2002.
+
+\bibitem{KarakashianHen2026}
+Armen Karakashian and Itay Hen.
+\newblock Dismantling the stoquastic dichotomy, 2026.
+\newblock arXiv:2607.18596.
+
+\bibitem{Cepas2008}
+O.~C{\'e}pas, C.~M. Fong, P.~W. Leung, and C.~Lhuillier.
+\newblock Quantum phase transition induced by {Dzyaloshinskii-Moriya}
+  interactions in the kagome antiferromagnet.
+\newblock {\em Physical Review B}, 78:140405, 2008.
+
+\bibitem{Essafi2017}
+Karim Essafi, Owen Benton, and L.~D.~C. Jaubert.
+\newblock Generic nearest-neighbor kagome model: {XYZ} and
+  {Dzyaloshinskii-Moriya} couplings with comparison to the pyrochlore-lattice
+  case.
+\newblock {\em Physical Review B}, 96:205126, 2017.
+
+\bibitem{ChenHeyl2024}
+Ao~Chen and Markus Heyl.
+\newblock Empowering deep neural quantum states through efficient optimization.
+\newblock {\em Nature Physics}, 20:1476--1481, 2024.
+
+\bibitem{Corboz2013}
+Philippe Corboz and Fr{\'e}d{\'e}ric Mila.
+\newblock Tensor network study of the {Shastry-Sutherland} model in zero
+  magnetic field.
+\newblock {\em Physical Review B}, 87:115144, 2013.
+
+\end{thebibliography}
 \end{document}
