@@ -1,0 +1,55 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Lemma 1 (i), quadratic form, ground energy and, for positive inverse temperature, partition function of the comparison matrix, costs nonnegative	Section 2	SignFloor.lemma_1_i	PROVED	Every Hermitian matrix on a finite nonempty set of states, every unitary matrix and N >= 1.	yes
+Lemma 1 (ii), ceiling from a nonnegative unit vector	Section 2	SignFloor.lemma_1_ii	PROVED	Any set of off-diagonal pairs may be kept. N >= 1.	no
+Lemma 1 (iii), Peierls-Bogoliubov ceiling from a density matrix	Section 2	SignFloor.lemma_1_iii	PROVED	The bound holds for every positive semidefinite matrix of trace one. N >= 1 and beta > 0.	no
+Theorem 1 (i), two-spin flips of different bonds sit at different entries	Section 3	SignFloor.theorem_1_i	PROVED	Any finite simple graph, any real tensors and fields, any single-site rotation.	yes
+Theorem 1 (ii), the two identities, the sum of the moduli and the floor by the least singular value	Section 3	SignFloor.theorem_1_ii	PROVED	Stated for the bond term on two spins and transferred to the entries of the full Hamiltonian.	yes
+Theorem 1 (ii), the floor is attained	Section 3	SignFloor.theorem_1_ii_equality	PROVED	Existence of the decomposition and of the rotations is included.	yes
+Theorem 1 (iii), Heisenberg bonds: no dependence on the rotation	Section 3	SignFloor.theorem_1_iii_heisenberg	PROVED		yes
+Theorem 1 (iii), least singular values of XXZ and XYZ couplings	Section 3	SignFloor.theorem_1_iii_xyz	PROVED		yes
+Theorem 1 (iii), Dzyaloshinskii-Moriya couplings	Section 3	SignFloor.theorem_1_iii_dm	PROVED	The last clause is for the entries of the full Hamiltonian with arbitrary fields and other bonds.	yes
+Theorem 1 (iii), reversal of the DM vector as complex conjugation	Section 3	SignFloor.theorem_1_iii_conjugation	PROVED	The reversal of a DM vector along z is complex conjugation if all other terms are real. Then the least costs agree, for at least one site, at temperature zero and for beta > 0.	no
+Theorem 1 (iii), cancellation on XY and Kitaev bonds	Section 3	SignFloor.theorem_1_iii_cancellation	PROVED	Every tensor of rank at most two.	yes
+Theorem 1 (iii), the rotations that cancel, and the limits of the cancellation	Section 3	SignFloor.theorem_1_iii_rank	PROVED	On a triangle of XY bonds not all pairs cancel together, and on one bond single flips remain.	no
+Example with all data of Theorem 1	Section 3	SignFloor.theorem_1_example	PROVED	Not in the paper. It shows that the hypotheses hold together.	no
+Theorem 2 (i), ceiling and floor at temperature zero	Section 3	SignFloor.theorem_2_i	PROVED	Every nonempty finite spin model.	yes
+Theorem 2 (ii), ceiling with the binary entropy and floors at positive temperature	Section 3	SignFloor.theorem_2_ii	PROVED	Every nonempty finite spin model and every positive inverse temperature.	yes
+Theorem 2 (ii), lower limits for sequences of systems	Section 3	SignFloor.theorem_2_ii_limit	PROVED	Any sequence of nonempty finite spin models. Limits in the extended real numbers.	yes
+Theorem 2 (iii), floors from clusters in the thermodynamic limit	Section 3	SignFloor.theorem_2_iii	PROVED	An error that tends to zero is allowed in the bound for the clusters and in the bond sums.	yes
+Example for Theorem 2 with a positive floor	Section 3	SignFloor.theorem_2_example	PROVED	Not in the paper. It shows that the hypotheses hold together.	no
+Table 1, all twenty rows	Section 3	SignFloor.table_1	PROVED	TableRow has the cover, the bound for the clusters, the floor for every large periodic lattice and the lower limits at every temperature. The last column of the printed table compares with published energies and is not formalized.	yes
+Table 1, tori with sides at least three are large	Section 3	SignFloor.table_1_tori	PROVED		yes
+Abstract, the inverse temperatures 5.99 and 25.58	Abstract	SignFloor.table_1_temperatures	PROVED	In units of 1/J, from the floors 0.1158 and 0.0271.	yes
+Before Theorem 3, phases of the cluster unitaries	Section 4	SignFloor.cluster_phase	PROVED		no
+Before Theorem 3, entries that change two clusters belong to one pair of clusters	Section 4	SignFloor.cluster_pair_unique	PROVED		no
+Before Theorem 3, properties of the Bloch-Gram matrix	Section 4	SignFloor.bloch_gram_bounds; SignFloor.gram_not_symmetric	PROVED		no
+Before Theorem 3, Bloch vectors of length one belong to product states	Section 4	SignFloor.bloch_eq_one_product; SignFloor.bloch_lt_one	PROVED		no
+Theorem 3 (i), the Bloch-Gram identity	Section 4	SignFloor.theorem_3_i	PROVED	Clusters of any size and any Heisenberg couplings between them.	yes
+Theorem 3 (ii), matchings	Section 4	SignFloor.theorem_3_ii	PROVED	Heisenberg bonds.	yes
+Theorem 3 (iii), two dimers with bonds at a common site	Section 4	SignFloor.theorem_3_iii	PROVED	The universal bound is stated for the two fans of the paper.	yes
+Theorem 3 (iv), floors for the trace norm and for the sum of the moduli	Section 4	SignFloor.theorem_3_iv	PROVED	A single Heisenberg bond between clusters of any size.	yes
+Theorem 3 (iv), controlled bases	Section 4	SignFloor.theorem_3_iv_controlled	PROVED		no
+Theorem 3 (iv), vanishing diagonal blocks and Bell bases	Section 4	SignFloor.theorem_3_iv_zero_gram; SignFloor.theorem_3_iv_bell	PROVED		no
+Theorem 3 (iv), the value of the Fourier basis below one quarter	Section 4	SignFloor.theorem_3_iv_fourier	PROVED	Fourier basis on one dimer, computational basis on the other, J not zero. The eigenvalues are given with their multiplicities.	yes
+Theorem 3 (v), concurrence and energy of a dimer	Section 4	SignFloor.theorem_3_v_concurrence	PROVED	Length of the Bloch vector and energy of a dimer. The concurrence itself is not defined in Lean.	no
+Theorem 3 (v), Bell, singlet-triplet and Fourier bases of a dimer	Section 4	SignFloor.theorem_3_v_bases	PROVED		no
+Theorem 3 (v), orthogonal dimers	Section 4	SignFloor.theorem_3_v_dimers	PROVED	The ground energies of both matrices are hypotheses of the last two clauses, as in the paper.	yes
+Theorem 3 (v), two coupled dimers	Section 4	SignFloor.theorem_3_v_two_dimers	PROVED		no
+Before Theorem 4, the Hamiltonian in rotated orbitals	Section 5	SignFloor.theorem_4_rotation	PROVED	The unitary operator on the Fock space is constructed. It keeps both particle numbers. The free energies agree for Hermitian hopping, M >= 1, beta > 0 and at most M particles of each spin direction.	yes
+Before Theorem 4, range of the inverse participation ratio	Section 5	SignFloor.theorem_4_participation	PROVED		no
+Theorem 4 (i), the weight of the entries of the interaction tensor that change both pairs	Section 5	SignFloor.theorem_4_i	PROVED	Weight of the interaction tensor. Hopping entries are not counted. M >= 1.	yes
+Theorem 4 (ii), the weight of all off-diagonal entries of the interaction tensor	Section 5	SignFloor.theorem_4_ii	PROVED	Weight of the interaction tensor. Hopping entries are not counted. M >= 1.	yes
+Theorem 4 (iii), open chains with nearest-neighbour hopping have no sign problem	Section 5	SignFloor.theorem_4_iii	PROVED	Every sector with at most M particles of each spin direction and every positive temperature.	no
+Theorem 4 (iii), the exchange cycle on a star	Section 5	SignFloor.theorem_4_iii_star	PROVED		no
+Theorem 4 (iv), monomial changes and the neighbourhood of the localized basis	Section 5	SignFloor.theorem_4_iv	PROVED	A positive cost of the localized basis is a hypothesis, as in the paper. M >= 1, beta > 0 and at most M particles of each spin direction.	yes
+Theorem 4 (iv), the example on four sites with participation ratio one half	Section 5	SignFloor.theorem_4_iv_square	PROVED	The cycle with four sites, hopping entries -t with t >= 0, and U >= 0. The cost is zero for beta > 0 and at most four particles of each spin direction.	yes
+Theorem 5, two forms of the interaction	Section 5	SignFloor.theorem_5_interaction	PROVED		no
+Theorem 5, identities with finitely many slices, Gaussian field	Section 5	SignFloor.theorem_5_slices	PROVED	Every real hopping matrix.	yes
+Theorem 5, the binary field	Section 5	SignFloor.theorem_5_binary_coupling; SignFloor.theorem_5_binary	PROVED	Every real hopping matrix.	no
+Theorem 5, the limit of infinitely many slices	Section 5	SignFloor.theorem_5_limit	PROVED	Every real hopping matrix.	yes
+Theorem 5, the cost of the charge field	Section 5	SignFloor.theorem_5_cost	PROVED	The hopping matrix is symmetric, M >= 1 and beta > 0.	yes
+Theorem 5, bipartite lattices at chemical potential zero	Section 5	SignFloor.theorem_5_bipartite	PROVED	The hopping matrix is symmetric, M >= 1 and beta > 0.	yes
+Theorem 6 (i), continuity in the parameter	Section 5	SignFloor.theorem_6_i	PROVED	Any subgroup of the unitary group, at least one state and N >= 1.	yes
+Theorem 6 (i), the comparison matrix can have a larger operator norm	Section 5	SignFloor.theorem_6_i_operator_norm	PROVED		no
+Theorem 6 (ii), inheritance of a cusp	Section 5	SignFloor.theorem_6_ii	PROVED	Any subgroup of the unitary group, at least one state and N >= 1.	yes
+Theorem 6 (ii), two cusps can cancel	Section 5	SignFloor.theorem_6_ii_cancellation	PROVED		no
