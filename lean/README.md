@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-23-000133](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000133&version=1).**
+
+The formalized main theorems are proved using only Lean's three standard axioms, with no external results assumed (scope exceptions listed below).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 23, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_qmc_sign_problem_lower_bounds/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets
 
 This folder proves Lemma 1, Theorems 1 to 6 and Table 1 of the paper. The statements are about actual matrices: spin Hamiltonians on finite graphs and periodic lattices, and fermion operators on the Fock space.
