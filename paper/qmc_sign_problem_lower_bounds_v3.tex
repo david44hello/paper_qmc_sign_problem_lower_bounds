@@ -1,0 +1,1348 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={The Quantum Sign Problem Stays Exponential in Four Cold Frustrated Magnets, However You Rotate Each Spin},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Open Question}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\IPR}{IPR}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\abs}{abs}
+
+\title[The Sign Problem under Rotations of Single Spins]{The Quantum Sign Problem Stays Exponential\\ in Four Cold Frustrated Magnets,\\ However You Rotate Each Spin}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10, 82B20; Secondary 82M31, 15A42}
+\keywords{quantum Monte Carlo sign problem, frustrated quantum magnets, single-site unitary rotations, stoquastic Hamiltonians, Anderson cluster bounds, Hubbard model}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25504226}{December 21, 2026, 20:36 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/GGJCF.BYJZP}{mathpreprints.org/GGJCF.BYJZP}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+World-line quantum Monte Carlo simulations of frustrated magnets suffer from the sign problem: in the usual bases some configuration weights are negative, and the average sign decays exponentially with the number of spins. Although a suitable rotation of each single spin removes the signs completely in some models, it was open whether such rotations can stop the exponential decay on large frustrated lattices. We prove that they cannot, at low temperature and without a magnetic field, for the nearest-neighbor spin-$1/2$ Heisenberg antiferromagnet on large periodic triangular, kagome and pyrochlore lattices, and also on the square lattice with a next-nearest-neighbor coupling between $0.27$ and $1.81$ times the nearest-neighbor one. On the triangular lattice at zero temperature, the free-energy cost per spin that drives this decay is at least $0.1158$ times the exchange coupling, and similar bounds hold for some anisotropic couplings and with some added Dzyaloshinskii--Moriya terms. By contrast, rotations of larger clusters of spins, or of the orbitals in the Hubbard model, can remove the signs in some cases.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/GGJCF.BYJZP}{mathpreprints.org/GGJCF.BYJZP} and \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-30, 01:45 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25774407}{doi:10.5281/zenodo.25774407} $\cdot$ \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 12:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25563872}{doi:10.5281/zenodo.25563872} $\cdot$ \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v2}{GitHub v2}
+\item \textbf{2026-12-21, 20:38 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25504226}{doi:10.5281/zenodo.25504226} (latest \href{https://doi.org/10.5281/zenodo.25504225}{25504225}) $\cdot$ \href{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_qmc_sign_problem_lower_bounds/tree/main/lean}}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+Above one dimension, quantum Monte Carlo is the most efficient unbiased method for quantum magnets~\cite{SavaryBalents2017,Sandvik2010}, provided that all configuration weights are nonnegative. On frustrated lattices this condition fails in the usual bases. One can still sample according to the absolute values of the weights and correct for the signs afterwards, but the average sign decays exponentially with both the number of spins and the inverse temperature, and the statistical errors grow accordingly~\cite{Loh1990,TroyerWiese2005}. Simulations of interacting fermions run into the same difficulty~\cite{Loh1990,Foulkes2001}, and the sign problem remains ``a central unresolved challenge in quantum many-body simulations''~\cite{MarvianLidarHen2019}.
+
+Whether negative weights appear depends on the basis in which the Hamiltonian is written. The square lattice, for example, splits into two sublattices such that the nearest neighbors of each site all lie in the other one. If every spin of one sublattice is rotated by $\pi$ about the $z$ axis, all off-diagonal matrix elements of the nearest-neighbor Heisenberg antiferromagnet become nonpositive, and no negative weights occur~\cite{Marshall1955,HeneliusSandvik2000}. No such splitting exists for the triangular lattice, or for the square lattice with next-nearest-neighbor couplings. Every Hamiltonian is of course free of signs in its own eigenbasis, but for a large lattice that basis is out of reach. The practical question is how much a simple change of basis can gain~\cite{Hangleiter2020}. The simplest choice is to rotate each spin separately, while numerical searches for better bases have mostly rotated pairs or triples of spins~\cite{Hangleiter2020,MurotaTodo2025,Herz2026}. Here we prove a limit to what rotations of single spins can achieve. For the Heisenberg antiferromagnet without a magnetic field on the triangular, kagome and pyrochlore lattices, and on the square lattice with two competing couplings of similar strength, the average sign at low temperature remains exponentially small in the number of spins, no matter how each single spin is rotated (Figure~\ref{fig:front}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_front_lattices.pdf}
+\caption{The least free-energy cost of the signs per spin, over all rotations of single spins, for the spin-$\frac12$ Heisenberg antiferromagnet without a magnetic field on four frustrated lattices. A positive cost means that the average sign is exponentially small in the number $N$ of spins: it equals $e^{-N\cdot\text{cost}/T}$. (a)~One can decide whether such rotations remove the signs completely~\cite{KlassenTerhal2019}. To our knowledge, no positive lower bound for the cost was known that holds for all lattice sizes. (b)~We prove the bound $c-T\ln 2$ with the constants $c$ of the Main Theorem. It holds for every choice of rotations and for every periodic lattice with at least three unit cells in each direction. For the kagome lattice it is positive only for $T < 0.039\,J$. Here $J$ couples nearest neighbors. On the square lattice, $J_1$ couples nearest and $J_2$ next-nearest neighbors, and $J_1$ is the unit.}
+\label{fig:front}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_front_j1j2.pdf}
+\caption{The square lattice with couplings $J_1$ between nearest and $J_2$ between next-nearest neighbors, at zero temperature. The six green points are the certified floors of Table~\ref{tab:anderson}. The lines between them, and down to zero near $0.264$ and $1.815$, are floors as well (Remark~\ref{rem:j1j2}). They are positive for $0.27 \le J_2/J_1 \le 1.81$. For other ratios $J_2/J_1 > 0$ we prove no floor. The floor holds for every periodic lattice with sides at least~$3$, hence also for the $4\times4$ lattice on which the blue costs were computed (Section~\ref{sec:close}).}
+\label{fig:frontj}
+\end{figure}
+
+\subsection*{The cost of the signs}
+To see where the signs come from, we write the partition function at inverse temperature $\beta$ as
+\[
+  Z(H) = \Tr e^{-\beta H} = \lim_{m\to\infty} \Tr\Big(I - \frac{\beta}{m} H\Big)^m .
+\]
+In a given basis, the trace is a sum over closed paths of $m$ basis states, the world lines of the simulation~\cite{Sandvik2010,Prokofev1998}, and the weight of a path is a product of matrix entries. Each off-diagonal entry of $H$ enters with a minus sign. If all these entries are real and nonpositive, every weight is nonnegative, and $H$ is called \emph{stoquastic}. If not, a simulation samples the moduli of the weights. This means that it simulates another Hamiltonian, in which every off-diagonal entry is replaced by minus its modulus.
+
+Let $H$ act on $N$ spins, and let $U$ be the unitary that changes the basis. We write $H^{(U)} = U^\dagger H U$ and denote by $H_{\abs}^{(U)}$ the Hamiltonian that results from $H^{(U)}$ by this replacement. The average sign is the ratio of the two partition functions,
+\begin{equation}
+  \langle \mathrm{sign} \rangle_{\beta,U} = \frac{Z(H)}{Z\big(H_{\abs}^{(U)}\big)} = e^{-\beta N\,\Delta f(\beta, U)},
+  \qquad
+  \Delta f(\beta, U) := f_\beta(H) - f_\beta\big(H_{\abs}^{(U)}\big) \ge 0,
+  \label{eq:avg-sign}
+\end{equation}
+where $f_\beta(H) = -(\beta N)^{-1}\ln Z(H)$ is the free energy per spin. We call $\Delta f(\beta,U)$ the \emph{cost} of the signs per spin in the basis~$U$. If it stays above a positive constant while $N$ grows, the average sign is exponentially small in $N$.
+
+For a given Heisenberg model, one can decide efficiently whether rotations of single spins make it stoquastic, that is, whether they cure the sign problem completely~\cite{KlassenTerhal2019}. If they do not, this alone says little about how severe the remaining sign problem is, because the cost per spin could still tend to zero on large lattices. We therefore ask: \emph{Can rotations of single spins bring the cost per spin to zero on large frustrated lattices?} At low temperature, the answer is no.
+
+\pagebreak[4]
+\begin{maintheorem}
+Let $H$ be the spin-$\frac12$ Heisenberg antiferromagnet with $N$ spins and without a magnetic field, on a periodic lattice with at least three unit cells in each direction. The lattice is triangular, pyrochlore or kagome with the coupling $J>0$ between nearest neighbors, or square with the couplings $J_1, J_2>0$ between nearest and next-nearest neighbors. For every $\beta > 0$,
+\begin{equation}
+  \langle \mathrm{sign} \rangle_{\beta,U} \le \big(2\,e^{-\beta c}\big)^N
+  \qquad\text{for all } U = u_1\otimes\cdots\otimes u_N \text{ with } u_i\in\mathrm{SU}(2),
+  \label{eq:main}
+\end{equation}
+where
+\[
+  \begin{array}{ll@{\qquad\qquad}ll}
+    c = 0.1158\,J & \text{(triangular)}, & c = 0.1849\,J & \text{(pyrochlore)},\\[2pt]
+    c = 0.0271\,J & \text{(kagome)}, & c = 0.2627\,J_1 & \text{(square, } J_2 = 0.65\,J_1).
+  \end{array}
+\]
+On the square lattice, \eqref{eq:main} holds for every ratio $0.27 \le J_2/J_1 \le 1.81$, with a constant $c>0$ that depends only on $J_1$ and $J_2$.
+\end{maintheorem}
+
+The bound~\eqref{eq:main} follows from Theorem~\ref{thm:thermo} with the constants of Table~\ref{tab:anderson} (see also Appendix~\ref{app:anderson}), and the range on the square lattice comes from Remark~\ref{rem:j1j2}. Its right side decays exponentially with the number of spins as soon as $\beta c > \ln 2$, which means $\beta J > 5.99$ on the triangular lattice and $\beta J > 25.58$ on the kagome lattice. For $100$ spins on the triangular lattice at temperature $T = J/10$, for instance, the average sign is at most $10^{-20}$ in every such basis, and a simulation would need roughly $10^{40}$ independent samples or more to resolve it.
+
+Equivalently, \eqref{eq:main} says that $\Delta f(\beta,U) \ge c - (\ln 2)/\beta$ for all rotations, so that the cost at zero temperature is at least $c$ per spin. We call such a constant $c$ a \emph{floor} for the cost. Figure~\ref{fig:frontj} shows the floor on the square lattice as a function of $J_2/J_1$; for positive ratios outside the range of the theorem, the question stays open. Table~\ref{tab:anderson} lists twenty floors, including several for anisotropic exchange and for Dzyaloshinskii--Moriya (DM) couplings, all from the general bound of Theorems~\ref{thm:cofactor} and~\ref{thm:thermo}.
+
+Two limitations should be kept in mind. First, $\Delta f$ is the cost of the signs in one kind of simulation, in which the partition function is expanded in a fixed basis and each off-diagonal matrix element is replaced by minus its modulus. Therefore~\eqref{eq:main} says nothing about algorithms that sum over groups of world lines or over auxiliary fields. Second, the theorem covers rotations of single spins only, and for some models bases of dimers or larger clusters are known to remove the signs. We return to both points in Section~\ref{sec:beyond}.
+
+\subsection*{Earlier work}
+\emph{Complexity.} Troyer and Wiese~\cite{TroyerWiese2005} proved that a generic solution of the sign problem would solve $\mathsf{NP}$-hard problems. A second line of work asks when local changes of basis make a Hamiltonian stoquastic. While this is a hard decision problem in general~\cite{MarvianLidarHen2019,Klassen2020,Ioannou2020}, there are efficient algorithms for the Heisenberg-type models that concern us~\cite{KlassenTerhal2019} and for two-local qubit Hamiltonians without one-local terms~\cite{Klassen2020}. Related work studies the complexity of stoquastic Hamiltonians themselves~\cite{Bravyi2008} and gives a criterion for nonnegative weights in a fixed basis~\cite{Hen2021}. Results of this kind decide whether the signs can be removed, but they do not measure the cost that remains if they cannot.
+
+\emph{Topological obstructions.} Hastings~\cite{Hastings2016} showed, under a technical assumption, that commuting Hamiltonians in the phase of the double semion model have a sign problem that no local quantum circuit removes. Stoquastic Hamiltonians are ruled out in broad classes of chiral topological phases as well~\cite{RingelKovrizhin2017,Golan2020}, and there are symmetry-protected obstructions in some non-chiral phases~\cite{Ellison2021}. All of these arguments rely on a phase of the right kind, which is not established for the magnets considered here, and they give no number for the cost.
+
+\emph{Better bases in practice.} Hangleiter \emph{et al.}~\cite{Hangleiter2020} measured the severity of the sign problem by a norm of the positive off-diagonal entries. They proved that deciding how far real rotations of single spins can reduce this norm is $\mathsf{NP}$-complete in general, and they minimized it numerically for frustrated ladders, with the spins grouped into pairs. Bases on pairs and triples of spins have since been optimized for the Shastry--Sutherland, kagome and other frustrated Heisenberg models~\cite{MurotaTodo2025,Herz2026}, and orbital bases for Hubbard models~\cite{LevyClark2021} in a method close to configuration-interaction Monte Carlo~\cite{Booth2009,Shepherd2014}.
+
+In special geometries, the eigenbases of dimers and trimers help without any search. They remove or reduce the sign problem of the Shastry--Sutherland model~\cite{ShastrySutherland1981,Wessel2018}, of frustrated ladders and bilayers~\cite{Alet2016,Honecker2016}, and of coupled trimers~\cite{Weber2022}. A sufficiently strong magnetic field helps too: on the triangular and kagome lattices, the average sign then returns to one as the temperature goes to zero~\cite{DEmidio2020}. For the average fermion sign in a fixed representation there are bounds~\cite{Zhang2022}, and its drop has been observed near quantum critical points~\cite{Mondaini2022}. To our knowledge, however, no bound was available that limits all single-site rotations at once on large lattices.
+
+\subsection*{Idea of the proof}
+We explain the argument for the Heisenberg antiferromagnet $H = J\sum_{ij}\mathbf{S}_i\cdot\mathbf{S}_j$ with $J>0$, on a lattice where every site has $z$ neighbors. For a fixed single-site rotation $U$, the comparison Hamiltonian $H_{\abs}^{(U)}$ has the off-diagonal entries $-|H^{(U)}_{ab}|$, and the cost at zero temperature is the difference $e_0(H) - e_0(H_{\abs}^{(U)})$ of the two ground-state energies per site. To bound this difference from below for all $U$ at once, we look for a part of $H^{(U)}$ that no rotation can make small.
+
+The matrix elements that flip two spins provide such a part. Since an entry of $H^{(U)}$ that flips exactly the spins $i$ and $j$ comes from the bond $ij$ alone, no other bond can cancel it. Each bond $h$ has two moduli of this kind, and although a rotation can move weight from one to the other, Theorem~\ref{thm:cofactor} shows that their sum is fixed:
+\[
+  \big|h^{(U)}_{00,11}\big| + \big|h^{(U)}_{01,10}\big| = \frac{J}{2}
+  \qquad\text{for every } U .
+\]
+The reason is geometric: the sum is $\frac{J}{2}$ times the largest singular value of the upper left $2\times2$ block of a rotation matrix, which is always $1$ because two planes through the origin share a line. For a general coupling matrix $\mathbf{J}_e$ the sum may change with $U$, but it never drops below half the smallest singular value of $\mathbf{J}_e$.
+
+We now test $H_{\abs}^{(U)}$ on the uniform vector $2^{-N/2}\sum_a |a\rangle$, which Levy and Clark~\cite{LevyClark2021} used in the same way to choose a basis numerically. The contribution $2^{-N}\Tr H$ of the diagonal vanishes, and the entries that flip a single spin are nonpositive and can be dropped. This leaves the two-spin flips, which contribute $-J/4$ for each of the $z/2$ bonds per site, so
+\[
+  e_0\big(H_{\abs}^{(U)}\big) \le -\frac{zJ}{8}
+  \qquad\text{for every } U .
+\]
+
+It remains to show that the true energy $e_0(H)$ lies above this ceiling, and this is where frustration enters. On a bipartite lattice it does not, because the rotation of one sublattice by $\pi$ gives $H_{\abs}^{(U)} = H^{(U)}$ and hence $e_0(H) \le -zJ/8$. On a frustrated lattice we write $H$ as a sum of translated copies of a finite cluster and use Anderson's inequality~\cite{Anderson1951} $\lambda_{\min}(\sum_\alpha H_\alpha) \ge \sum_\alpha \lambda_{\min}(H_\alpha)$. A single triangle or tetrahedron only gives back the value $-zJ/8$, but larger clusters, in which several of these units share sites, can do better. On the triangular lattice, a star of seven sites (Section~\ref{sec:single-site}) yields $e_0(H) \ge -0.6342\,J$, compared with the ceiling $-0.75\,J$, and the cost is therefore at least $0.1158\,J$ per site for every single-site rotation on every periodic triangular lattice with sides at least~$3$. Figure~\ref{fig:energies} shows the two energies for all four lattices, with $J_2 = 0.5\,J_1$ on the square one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_energies.pdf}
+\caption{Why the cost cannot vanish. For every single-site rotation, the ground-state energy of the comparison Hamiltonian lies at or below the blue line at $-\frac14\bar{\sigma}$ (Theorem~\ref{thm:thermo}(i)). For Heisenberg bonds, $\bar{\sigma}$ is the sum of all couplings divided by the number of sites. The ground-state energy of the magnet itself lies at or above the dark green line (Table~\ref{tab:anderson}). The gap between the two lines is a floor for the cost. The square lattice is shown at $J_2 = 0.5\,J_1$, where a numerical energy is available. The dots are numerical ground-state energies from the literature~\cite{Viteritti2026,Hagymasi2021,Gong2014,Depenbrock2012}.}
+\label{fig:energies}
+\end{figure}
+
+At inverse temperature $\beta$, the elementary bounds $f_\beta(H) \ge e_0(H) - (\ln 2)/\beta$ and $f_\beta(H_{\abs}^{(U)}) \le e_0(H_{\abs}^{(U)})$ leave at least $c - (\ln 2)/\beta$ of a floor $c$ at zero temperature, which is positive for $\beta > (\ln 2)/c$.
+
+Theorems~\ref{thm:cluster} and~\ref{thm:hubbard} carry the first step over to cluster unitaries and to orbital rotations of fermions. The second step has no such analogue, because off-diagonal weight alone does not exclude a basis without signs, and the Hubbard model on four sites indeed has one (Theorem~\ref{thm:hubbard}(iv)). Section~\ref{sec:beyond} explains what remains true there.
+
+\section{Setup}
+\label{sec:setup}
+
+Let $H = H^\dagger$ act on a finite-dimensional Hilbert space $\mathcal{H} \cong \mathbb{C}^D$ with a fixed orthonormal basis $\{|a\rangle\}_{a=1}^D$. For a unitary $U \in \mathrm{U}(D)$ we write $H^{(U)} := U^\dagger H U$ and define the comparison Hamiltonian $H_{\abs}^{(U)}$ of Section~\ref{sec:intro} by
+\begin{equation}
+  \big(H_{\abs}^{(U)}\big)_{ab} :=
+  \begin{cases}
+    H^{(U)}_{aa}, & a = b,\\
+    -|H^{(U)}_{ab}|, & a \ne b.
+  \end{cases}
+  \label{eq:Habs}
+\end{equation}
+Since $H^{(U)}$ is Hermitian, $H_{\abs}^{(U)}$ is real symmetric, and it is stoquastic by construction. For a lattice of $N$ sites and inverse temperature $\beta = T^{-1} > 0$, let
+\[
+  f_\beta(H) := -(\beta N)^{-1}\ln\Tr(e^{-\beta H}),
+  \qquad
+  e_0(H) := N^{-1}\lambda_{\min}(H)
+\]
+be the free energy and the ground-state energy per site. The cost is $\Delta f(\beta, U) := f_\beta(H) - f_\beta(H_{\abs}^{(U)})$, and at zero temperature $\Delta f(\infty, U) := e_0(H) - e_0(H_{\abs}^{(U)})$. For a compact subgroup $\mathcal{G} \subseteq \mathrm{U}(D)$ we write $\Delta f_{\min}^{\mathcal{G}}(\beta) := \inf_{U \in \mathcal{G}} \Delta f(\beta, U)$ for the least cost, and simply $\Delta f_{\min}$ if $\mathcal{G} = \mathrm{SU}(2)^N$ is the group of single-site rotations. A \emph{ceiling} for the energy of $H_{\abs}^{(U)}$ that holds for all $U$ gives a \emph{floor} for the least cost. The following lemma provides such ceilings.
+
+\begin{lemma}[Comparison and trial states]
+\label{lem:var}
+For every Hermitian matrix $H$ on $\mathbb{C}^D$, every unitary $U \in \mathrm{U}(D)$, and every $\beta \in (0, \infty)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item For every vector $\psi \in \mathbb{C}^D$, setting $|\psi|_a := |\psi_a|$ gives $\langle |\psi|, H_{\abs}^{(U)} |\psi| \rangle \le \langle \psi, H^{(U)} \psi \rangle$, whence $e_0(H_{\abs}^{(U)}) \le e_0(H)$ and $\Delta f(\infty, U) \ge 0$. Likewise, $\Tr(e^{-\beta H}) \le \Tr(e^{-\beta H_{\abs}^{(U)}})$ and $\Delta f(\beta, U) \ge 0$.
+  \item For any unit vector $\Phi \in \mathbb{R}_{\ge 0}^D$ and any subset $\mathcal{S} \subseteq \{(a,b): a \ne b\}$ of ordered off-diagonal pairs, summing the off-diagonal moduli $|H^{(U)}_{ab}|$ yields
+  \begin{equation}
+    e_0\!\big(H_{\abs}^{(U)}\big)
+    \le \frac{1}{N}\sum_{a=1}^D \Phi_a^2 H^{(U)}_{aa}
+    - \frac{1}{N}\sum_{(a,b)\in\mathcal{S}} \Phi_a \Phi_b |H^{(U)}_{ab}|.
+    \label{eq:pos-rayleigh}
+  \end{equation}
+  \item For every density matrix $\rho \succeq 0$ with $\Tr\rho = 1$ (using the continuous convention $0\ln 0 := 0$ on $\ker\rho$),
+  \begin{equation}
+    f_\beta\!\big(H_{\abs}^{(U)}\big)
+    \le \frac{1}{N}\Tr\!\big(\rho\,H_{\abs}^{(U)}\big) + \frac{1}{\beta N}\Tr(\rho\ln\rho).
+    \label{eq:peierls-bog}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), since $H^{(U)}_{aa} \in \mathbb{R}$ and $\operatorname{Re}(\bar{\psi}_a H^{(U)}_{ab} \psi_b) \ge -|\psi_a|\,|H^{(U)}_{ab}|\,|\psi_b|$ for all $a \ne b$, summing over all pairs yields $\langle|\psi|, H_{\abs}^{(U)}|\psi|\rangle \le \langle\psi, H^{(U)}\psi\rangle$ while $\||\psi|\|_2 = \|\psi\|_2$. For finite $\beta > 0$, choosing $c \ge \max_a H^{(U)}_{aa}$ makes $A := cI - H_{\abs}^{(U)}$ entrywise nonnegative with $|(cI - H^{(U)})_{ab}| \le A_{ab}$ for all $a,b$. Consequently, for every integer $m \ge 1$, $|(I + \frac{\beta}{m}(cI - H^{(U)}))_{ab}| \le (I + \frac{\beta}{m}A)_{ab}$ entrywise, so entrywise triangle inequality on the $m$-fold matrix product yields $|\Tr((I + \frac{\beta}{m}(cI - H^{(U)}))^m)| \le \Tr((I + \frac{\beta}{m}A)^m)$. Taking $m\to\infty$ gives $e^{\beta c}\Tr(e^{-\beta H}) \le e^{\beta c}\Tr(e^{-\beta H_{\abs}^{(U)}})$, and multiplying by $e^{-\beta c} > 0$ yields $\Tr(e^{-\beta H}) \le \Tr(e^{-\beta H_{\abs}^{(U)}})$. Statement (ii) drops nonpositive off-diagonal terms outside $\mathcal{S}$ from the Rayleigh quotient of $\Phi$, and (iii) is the Gibbs variational principle: it states that the relative entropy of $\rho$ with respect to the Gibbs state of $H_{\abs}^{(U)}$ is nonnegative.
+\end{proof}
+
+
+\section{Rotations of single spins}
+\label{sec:single-site}
+
+We now carry out the argument for general couplings between pairs of spins. Consider a spin-$1/2$ Hamiltonian with arbitrary bilinear couplings and arbitrary site-dependent Zeeman fields on a finite simple graph $G = (V, E)$ with $|V| = N$, so that each pair $e = \{i,j\}$ of coupled sites has one coupling matrix $\mathbf{J}_e$:
+\begin{equation}
+  H = \sum_{e=(i,j)\in E} h_e + \sum_{i\in V} \mathbf{B}_i \cdot \mathbf{S}_i,
+  \qquad
+  h_e := \mathbf{S}_i^T \mathbf{J}_e \mathbf{S}_j = \frac{1}{4}\sum_{\mu,\nu=1}^3 (\mathbf{J}_e)_{\mu\nu}\,\sigma_i^\mu \sigma_j^\nu,
+  \label{eq:general-spin-H}
+\end{equation}
+where each $\mathbf{J}_e \in \mathbb{R}^{3\times 3}$ is an arbitrary real matrix with singular values $s_1(\mathbf{J}_e) \ge s_2(\mathbf{J}_e) \ge s_3(\mathbf{J}_e) =: \sigma_{\min}(\mathbf{J}_e) \ge 0$, and $\mathbf{B}_i \in \mathbb{R}^3$. Under any single-site unitary $U = \bigotimes_{i=1}^N u_i \in \mathrm{SU}(2)^N$, each $u_i$ induces an adjoint rotation $O_i \in \mathrm{SO}(3)$ via $u_i^\dagger \sigma_i^\mu u_i = \sum_\alpha (O_i)_{\mu\alpha}\sigma_i^\alpha$, transforming $\mathbf{J}_e$ to $\mathbf{M}_e := O_i^T \mathbf{J}_e O_j \in \mathbb{R}^{3\times 3}$. Denote its top-left $2\times 2$ submatrix by $(\mathbf{M}_e)_{2\times 2} := \begin{psmallmatrix} M_{xx} & M_{xy}\\ M_{yx} & M_{yy}\end{psmallmatrix}$.
+
+An entry of $H^{(U)}$ that flips exactly two spins comes from a single bond. The first theorem computes these entries and shows how far a rotation can reduce them: the coupling of a bond is a $3\times3$ matrix, a rotation only selects which $2\times2$ block of it these entries see, and the largest singular value of such a block is never below the smallest singular value of the whole matrix.
+
+\begin{theorem}[Two-spin flips under single-site rotations]
+\label{thm:cofactor}
+For every edge $e = (i,j) \in E$ of a simple graph $G=(V,E)$ and every $U = \bigotimes_{k=1}^N u_k \in \mathrm{SU}(2)^N$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item Distinct edges $e \ne e'$ occupy disjoint matrix entries at Hamming distance $2$ in the computational basis $\{|0\rangle, |1\rangle\}^{\otimes N}$, and the Zeeman field $\sum_i \mathbf{B}_i\cdot\mathbf{S}_i$ contributes zero to all entries at Hamming distance $2$.
+  \item On the two-spin basis $\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}$ of $e$, let $\sigma_1 \ge \sigma_2 \ge 0$ be the singular values of $(\mathbf{M}_e)_{2\times 2}$. Then
+  \begin{align}
+    |(h_e^{(U)})_{00,11}|^2 + |(h_e^{(U)})_{01,10}|^2 &= \frac{1}{8}\|(\mathbf{M}_e)_{2\times 2}\|_F^2, \notag\\
+    |(h_e^{(U)})_{01,10}|^2 - |(h_e^{(U)})_{00,11}|^2 &= \frac{1}{4}\det\!\big((\mathbf{M}_e)_{2\times 2}\big),
+    \label{eq:twoflip-identities}
+  \end{align}
+  and consequently
+  \begin{equation}
+    |(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}|
+    = \frac{1}{2}\sigma_1\!\big((\mathbf{M}_e)_{2\times 2}\big)
+    \ge \frac{1}{2}\sigma_{\min}(\mathbf{J}_e).
+    \label{eq:cofactor-floor}
+  \end{equation}
+  For each individual bond, equality is attained by a suitable rotation of its two spins.
+  \item For special couplings this means:
+  \begin{itemize}[leftmargin=*,nosep]
+    \item \emph{Heisenberg} ($\mathbf{J}_e = J_e I_3$): $\sigma_1((\mathbf{M}_e)_{2\times 2}) = |J_e|$, so the sum in~\eqref{eq:cofactor-floor} equals $|J_e|/2$ for every $U$.
+    \item \emph{XXZ and XYZ}: $\sigma_{\min}(\mathbf{J}_e) = \min(|J_\perp|, |J_z|)$ and $\min(|J_x|, |J_y|, |J_z|)$, respectively.
+    \item \emph{Dzyaloshinskii--Moriya} ($\mathbf{J}_e = J_e I_3 + [\mathbf{D}_e]_\times$ with $[\mathbf{D}_e]_\times \mathbf{v} := \mathbf{D}_e \times \mathbf{v}$): The singular values of $\mathbf{J}_e$ are $\sqrt{J_e^2 + |\mathbf{D}_e|^2}$, twice, and $|J_e|$, so $\sigma_{\min}(\mathbf{J}_e) = |J_e|$ for every vector $\mathbf{D}_e$.
+    \item \emph{Rank-deficient couplings} ($\operatorname{rank}\mathbf{J}_e \le 2$, for example XY and Kitaev bonds): $\sigma_{\min}(\mathbf{J}_e) = 0$, and for each individual bond a suitable rotation of its two spins makes both two-spin-flip entries vanish.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the computational basis of two spins, $\sigma^x|0\rangle = |1\rangle$, $\sigma^y|0\rangle = i|1\rangle$, and $\sigma^z|0\rangle = |0\rangle$, giving immediately
+\begin{equation*}
+  (h_e^{(U)})_{00,11} = \frac{1}{4}\big[(M_{xx} - M_{yy}) - i(M_{xy} + M_{yx})\big],
+  \qquad
+  (h_e^{(U)})_{01,10} = \frac{1}{4}\big[(M_{xx} + M_{yy}) + i(M_{xy} - M_{yx})\big].
+\end{equation*}
+Direct expansion yields~\eqref{eq:twoflip-identities}. Writing $a = |(h_e^{(U)})_{00,11}|$ and $b = |(h_e^{(U)})_{01,10}|$, we have $a^2 + b^2 = (\sigma_1^2 + \sigma_2^2)/8$ and $|b^2 - a^2| = \sigma_1\sigma_2/4$, so $(a+b)^2 = a^2 + b^2 + 2ab = \frac{1}{8}(\sigma_1^2 + \sigma_2^2) + \frac{1}{8}\sqrt{(\sigma_1^2+\sigma_2^2)^2 - 4\sigma_1^2\sigma_2^2} = \frac{1}{4}\sigma_1^2$, giving $a + b = \frac{1}{2}\sigma_1((\mathbf{M}_e)_{2\times 2})$ since $\sigma_1 \ge \sigma_2 \ge 0$. Because $\mathbf{M}_e = O_i^T \mathbf{J}_e O_j$ has the same singular values $s_1 \ge s_2 \ge s_3 = \sigma_{\min}(\mathbf{J}_e)$ as $\mathbf{J}_e$, two applications of Thompson's singular-value interlacing theorem~\cite{Thompson1972} yield $\sigma_1((\mathbf{M}_e)_{2\times 2}) \ge s_3(\mathbf{M}_e) = \sigma_{\min}(\mathbf{J}_e)$. The last inequality can also be seen directly: the two-dimensional subspace $\{v \in \mathbb{R}^3 : v_3 = 0\}$ intersects $\ker(\text{row }3\text{ of }\mathbf{M}_e)$ in a unit vector $v = (v_1, v_2, 0)^T$ for which $\|\mathbf{M}_e v\|_2 = \|(\mathbf{M}_e)_{2\times 2}(v_1, v_2)^T\|_2 \ge \sigma_{\min}(\mathbf{J}_e)$, proving~\eqref{eq:cofactor-floor}.
+
+For the equality case, choose a singular-value decomposition $\mathbf{J}_e = U_J \diag(s_1, s_2, \pm s_3) V_J^T$ with $U_J, V_J \in \mathrm{SO}(3)$. Let the third column of $O_i \in \mathrm{SO}(3)$ be the first column of $U_J$, and let the third column of $O_j \in \mathrm{SO}(3)$ be the second column of $V_J$. The first two columns of $O_i$ then span the same plane as the second and third columns of $U_J$, and the first two columns of $O_j$ span the same plane as the first and third columns of $V_J$. Hence $(\mathbf{M}_e)_{2\times 2}$ has the singular values $s_3$ and $0$, and equality holds in~\eqref{eq:cofactor-floor}.
+\end{proof}
+
+\begin{remark}[DM couplings and couplings of lower rank]
+The DM coupling in Theorem~\ref{thm:cofactor}(iii) is $J_e\mathbf{S}_i\cdot\mathbf{S}_j + \mathbf{D}_e\cdot(\mathbf{S}_j\times\mathbf{S}_i)$. Complex conjugation in the computational basis maps $(D_{e,x}, D_{e,y}, D_{e,z}, B_i^y)$ to $(-D_{e,x}, D_{e,y}, -D_{e,z}, -B_i^y)$. If the remaining terms of $H$ are real in this basis, the reversal of a uniform vector $\mathbf{D}_e = D\hat{z}$ is therefore complex conjugation, and it preserves the spectrum and the optimized costs. The cancellations on rank-deficient bonds concern one bond at a time. They need not be compatible across all bonds of a lattice, and they do not by themselves remove the one-spin flips.
+\end{remark}
+
+The second theorem turns this into floors for the cost. Its main step is part~(i), which parts~(ii) and~(iii) carry over to positive temperature and to large lattices.
+
+\begin{theorem}[Floors for finite systems and in the thermodynamic limit]
+\label{thm:thermo}
+Let $H$ be of the form~\eqref{eq:general-spin-H} on a simple graph $G=(V,E)$ with $|V| = N$, and let $\bar{\sigma}(H) := \frac{1}{N}\sum_{e\in E}\sigma_{\min}(\mathbf{J}_e)$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item For every $U \in \mathrm{SU}(2)^N$,
+  \begin{equation}
+    e_0\!\big(H_{\abs}^{(U)}\big) \le -\frac{1}{4}\bar{\sigma}(H),
+    \qquad\text{and hence}\qquad
+    \Delta f_{\min}(\infty) \ge \max\!\left(0,\; e_0(H) + \frac{1}{4}\bar{\sigma}(H)\right).
+    \label{eq:zeroT-floor}
+  \end{equation}
+  \item For every $U \in \mathrm{SU}(2)^N$ and every $\beta > 0$, with $h_2(q) = -q\ln q - (1-q)\ln(1-q)$,
+  \begin{equation}
+    f_\beta\!\big(H_{\abs}^{(U)}\big)
+    \le \inf_{p \in [0,1]}\!\left[-\frac{p^2}{4}\bar{\sigma}(H) - \frac{1}{\beta}h_2\!\left(\frac{1+p}{2}\right)\right],
+    \label{eq:finiteT-floor}
+  \end{equation}
+  and $\Delta f_{\min}(\beta) \ge \max\!\big(0,\, e_0(H) + \frac{1}{4}\bar{\sigma}(H) - \beta^{-1}\ln 2\big)$. For every sequence of such systems,
+  \begin{equation}
+    \liminf_{N\to\infty}\Delta f_{\min}(\beta; N)
+    \ge \max\!\left(0,\; c - \frac{\ln 2}{\beta}\right),
+    \qquad
+    c := \liminf_{N\to\infty}\Delta f_{\min}(\infty; N),
+    \label{eq:finiteT-liminf-c}
+  \end{equation}
+  which is strictly positive for $\beta > (\ln 2)/c$ whenever $c > 0$.
+  \item Consider a family of such systems of sizes $N \ge N_0$ with the same bond sum $\bar{\sigma}(H) = \bar{\sigma}_\infty$. Suppose that each $H$ is a sum $H = \sum_\alpha H_\alpha$ of Hermitian cluster terms with $N^{-1}\sum_\alpha E_0(H_\alpha) \ge e_{\mathrm{And}}$. Then $e_0(H) \ge e_{\mathrm{And}}$, and
+  \begin{equation}
+    \liminf_{N\to\infty}\Delta f_{\min}(\infty; N)
+    \ge \inf_{N \ge N_0} \Delta f_{\min}(\infty; N)
+    \ge c_{\mathrm{And}} := e_{\mathrm{And}} + \frac{1}{4}\bar{\sigma}_\infty.
+    \label{eq:anderson-floor}
+  \end{equation}
+  For every $\beta > 0$,
+  \begin{equation}
+    \liminf_{N\to\infty}\Delta f_{\min}(\beta; N)
+    \ge \max\!\left(0,\; c_{\mathrm{And}} - \frac{\ln 2}{\beta}\right),
+    \label{eq:finiteT-liminf-and}
+  \end{equation}
+  which is strictly positive for $\beta > (\ln 2)/c_{\mathrm{And}}$ whenever $c_{\mathrm{And}} > 0$. Both lower limits remain valid if the two hypotheses hold up to errors that vanish as $N\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+In Table~\ref{tab:anderson} the family consists of all periodic lattices without a nonzero period whose coordinates are all at most $2$ in absolute value, for example of all tori with sides at least $3$. Vanishing errors occur for instance as boundary corrections $O(|\partial\Lambda|/|\Lambda|)$ along van Hove sequences.
+
+\begin{proof}
+For (i), we evaluate Lemma~\ref{lem:var}(ii) on the uniform positive vector $|\Phi_+\rangle = |+\rangle^{\otimes N}$, for which $\langle\Phi_+|\diag(H^{(U)})|\Phi_+\rangle = 2^{-N}\Tr(H) = 0$, over the disjoint support $\mathcal{S}_2 = \bigsqcup_{e\in E} \mathcal{S}_2(e)$ at Hamming distance $2$. Each edge $e=(i,j)$ contributes $2^{N-2}$ four-state blocks to $\mathcal{S}_2(e)$; inside each block, the ordered pairs $(00,11), (11,00), (01,10), (10,01)$ each carry $\Phi_a \Phi_b = 2^{-N}$, yielding $-\frac{2^{N-2}\cdot 2}{2^N}\big(|(h_e^{(U)})_{00,11}| + |(h_e^{(U)})_{01,10}|\big) \le -\frac{1}{4}\sigma_{\min}(\mathbf{J}_e)$ by Theorem~\ref{thm:cofactor}. Summing over disjoint $\mathcal{S}_2(e)$ and dividing by $N$ gives~\eqref{eq:zeroT-floor}. For (ii), we evaluate Lemma~\ref{lem:var}(iii) on the positive product density matrix $\rho_+(p) = \bigotimes_{i=1}^N \frac{1}{2}(I + p\,\sigma_i^x)$ with $p \in [0,1]$, whose entropy is $N h_2(\frac{1+p}{2})$. The matrix $\rho_+(p)$ has entrywise nonnegative matrix elements $(\rho_+(p))_{ab} = 2^{-N} p^{d_H(a,b)} \ge 0$ (where $d_H$ is Hamming distance), while every off-diagonal entry of $H_{\abs}^{(U)}$ is nonpositive (and Hamming-distance $\ge 3$ entries vanish for two-local $H$). Dropping the nonpositive Hamming-distance-$1$ terms from $\Tr(\rho_+(p) H_{\abs}^{(U)})$ can only increase the trace, leaving diagonal trace $2^{-N}\Tr(H) = 0$ and unnormalized Hamming-distance-$2$ contribution $\le -\frac{N p^2}{4}\bar{\sigma}(H)$; dividing by $N$ and substituting into~\eqref{eq:peierls-bog} gives~\eqref{eq:finiteT-floor} (with the $p=0, 1$ endpoints holding by continuity). We also have $f_\beta(H) \ge e_0(H) - \beta^{-1}\ln 2$ and $f_\beta(H_{\abs}^{(U)}) \le e_0(H_{\abs}^{(U)})$, so $\Delta f(\beta, U) \ge \Delta f(\infty, U) - \beta^{-1}\ln 2$ for every $U$. We take the infimum over $U$ and use~\eqref{eq:zeroT-floor} for the finite system, and we take the lower limit $N\to\infty$ for~\eqref{eq:finiteT-liminf-c}.
+
+Statement (iii) follows from Anderson's inequality~\cite{Anderson1951}, $\lambda_{\min}(\sum_\alpha H_\alpha) \ge \sum_\alpha \lambda_{\min}(H_\alpha)$, together with~(i) and~(ii).
+\end{proof}
+
+\subsection*{Which clusters to use}
+Part~(iii) of Theorem~\ref{thm:thermo} needs a good lower bound for the ground-state energy of the magnet. The smallest frustrated units are not enough. A triangle on the triangular or kagome lattice, a tetrahedron on the pyrochlore lattice, and a plaquette of four sites on the square lattice at $J_2 = J_1/2$ all give exactly $-\frac14\bar{\sigma}_\infty$, that is $-0.75\,J$ on the triangular and pyrochlore lattices, $-0.50\,J$ on the kagome lattice and $-0.75\,J_1$ on the square lattice. The resulting floor is zero. A positive floor appears once several units share sites or bonds and the bonds of the cluster get suitable weights. The weighted units then cannot all reach their least energy together. On the kagome lattice the weights are essential: with equal weights, six singlets, one in each triangle of the Star of David, bring the floor back to zero. Four clusters suffice for our purpose (Figure~\ref{fig:clusters}): the star of seven sites on the triangular lattice, two tetrahedra with a common site on the pyrochlore lattice, the Star of David with twelve sites on the kagome lattice, and the $3\times3$ block on the square lattice. Table~\ref{tab:anderson} lists the floors that they give. The clusters, their weights and the certificates for their energies are described in Appendix~\ref{app:anderson}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_clusters.pdf}
+\caption{The four clusters behind Table~\ref{tab:anderson}, with the weights of their bonds for the Heisenberg models. On the square lattice, solid lines are the bonds $J_1$ and dashed lines the bonds $J_2$.
+Copies of a cluster cover the lattice so that the weights on each bond add up to~$1$ (Appendix~\ref{app:anderson}).}
+\label{fig:clusters}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Floors $c$ for the cost per spin at zero temperature, without a magnetic field. They hold for every single-site rotation and every periodic lattice with at least three unit cells in each direction. The energy $e_{\mathrm{And}}$ is a certified lower bound for the ground-state energy per spin, by Anderson's inequality for the cluster in the third column, rounded down, and $c = e_{\mathrm{And}} + \frac14\bar{\sigma}_\infty$. The last column shows the value of $e_0 + \frac14\bar{\sigma}_\infty$ for the numerical ground-state energy $e_0$ from the literature. The unit is $J$ (for XXZ couplings $J_\perp$), or $J_1$ on the square lattice. The DM rows have $\mathbf{D}_e = D\hat{z}$ on every bond, with the bond directions of Appendix~\ref{app:anderson}. On the triangular lattice these directions are not threefold symmetric, and for the symmetric pattern the star gives no positive floor at $D = 0.2$ and $0.4$.}
+\label{tab:anderson}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Lattice & Model & Cluster & $e_{\mathrm{And}}$ & $-\tfrac{1}{4}\bar{\sigma}_\infty$ & Floor $c$ & With numerical $e_0$ \\
+\midrule
+Triangular & Heisenberg & 7-site star & $-0.6342$ & $-0.7500$ & $\mathbf{0.1158}$ & $0.198$ ($-0.5517$~\cite{Viteritti2026}) \\
+Triangular & XXZ ($\Delta=0.8$) & 7-site star & $-0.5927$ & $-0.6000$ & $\mathbf{0.0073}$ & --- \\
+Triangular & XXZ ($\Delta=1.2$) & 7-site star & $-0.6773$ & $-0.7500$ & $\mathbf{0.0727}$ & --- \\
+Triangular & XYZ $(1,0.9,0.8)$ & 7-site star & $-0.5713$ & $-0.6000$ & $\mathbf{0.0287}$ & --- \\
+Triangular & DM ($D=0.2$) & 7-site star & $-0.6754$ & $-0.7500$ & $\mathbf{0.0746}$ & --- \\
+Triangular & DM ($D=0.4$) & 7-site star & $-0.7408$ & $-0.7500$ & $\mathbf{0.0092}$ & --- \\
+\midrule
+Pyrochlore & Heisenberg & two tetrahedra & $-0.5651$ & $-0.7500$ & $\mathbf{0.1849}$ & $0.260$ ($-0.490$~\cite{Hagymasi2021}) \\
+Pyrochlore & XXZ ($\Delta=0.8$) & two tetrahedra & $-0.5279$ & $-0.6000$ & $\mathbf{0.0721}$ & --- \\
+Pyrochlore & XXZ ($\Delta=1.2$) & two tetrahedra & $-0.6033$ & $-0.7500$ & $\mathbf{0.1467}$ & --- \\
+Pyrochlore & XXZ ($\Delta=1.5$) & two tetrahedra & $-0.6682$ & $-0.7500$ & $\mathbf{0.0818}$ & --- \\
+Pyrochlore & XYZ $(1,0.9,0.8)$ & two tetrahedra & $-0.5090$ & $-0.6000$ & $\mathbf{0.0910}$ & --- \\
+Pyrochlore & DM ($D=0.2$) & two tetrahedra & $-0.6014$ & $-0.7500$ & $\mathbf{0.1486}$ & --- \\
+Pyrochlore & DM ($D=0.4$) & two tetrahedra & $-0.6606$ & $-0.7500$ & $\mathbf{0.0894}$ & --- \\
+\midrule
+Kagome & Heisenberg & Star of David & $-0.4729$ & $-0.5000$ & $\mathbf{0.0271}$ & $0.061$ ($-0.4386$~\cite{Depenbrock2012}) \\
+\midrule
+Square & $J_2/J_1 = 0.40$ & $3\times 3$ block & $-0.5714$ & $-0.7000$ & $\mathbf{0.1286}$ & --- \\
+Square & $J_2/J_1 = 0.50$ & $3\times 3$ block & $-0.5563$ & $-0.7500$ & $\mathbf{0.1937}$ & $0.253$ ($-0.4968$~\cite{Gong2014}) \\
+Square & $J_2/J_1 = 0.60$ & $3\times 3$ block & $-0.5453$ & $-0.8000$ & $\mathbf{0.2547}$ & --- \\
+Square & $J_2/J_1 = 0.65$ & $3\times 3$ block & $-0.5623$ & $-0.8250$ & $\mathbf{0.2627}$ & --- \\
+Square & $J_2/J_1 = 0.70$ & $3\times 3$ block & $-0.5922$ & $-0.8500$ & $\mathbf{0.2578}$ & --- \\
+Square & $J_2/J_1 = 1.00$ & $3\times 3$ block & $-0.7962$ & $-1.0000$ & $\mathbf{0.2038}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Between and beyond the rows of Table~\ref{tab:anderson}]
+\label{rem:j1j2}
+Let the couplings depend linearly on a parameter $g$, and let $\bar{\sigma}$ be a concave function of $g$. The ground-state energy per site $e_0$ is concave in $g$ too, being a minimum of linear functions. So the floor $F(g) = e_0 + \frac{1}{4}\bar{\sigma}$ of Theorem~\ref{thm:thermo}(i) is concave in $g$ on each finite lattice, and between two values of $g$ it lies above the straight line that joins lower bounds for $F$ at these values. For antiferromagnetic couplings along the axes $\sigma_{\min} = \min(J_x, J_y, J_z)$ is concave, and for the DM couplings $\sigma_{\min} = J$ does not depend on $D$. Hence the floors of Table~\ref{tab:anderson} are positive on whole intervals: for $0.8 \le \Delta \le 1.2$ on the triangular lattice, for $0.8 \le \Delta \le 1.5$ on the pyrochlore lattice, for $0 \le D/J \le 0.4$ on both with the bond directions of Appendix~\ref{app:anderson}, and for $0.40 \le J_2/J_1 \le 1.00$ on the square lattice.
+
+On the square lattice a cruder bound extends the interval. A site and its four nearest neighbors form a star with least energy $-\frac{3}{2}J_1$, and each nearest-neighbor bond lies in exactly two stars. So these bonds alone have energy at least $-0.75\,J_1$ per site. At $J_2 = 0$ this gives $F \ge -0.25\,J_1$, and the line from there to the value at $J_2/J_1 = 0.40$ is positive for $J_2/J_1 \ge 0.27$. The same bound holds for the diagonal bonds. For $J_2 \ge J_1$ we add the energy of the excess $J_2 - J_1$ on the diagonal bonds and obtain
+\[
+  F \ge 0.2038\,J_1 - 0.25\,(J_2 - J_1),
+\]
+which is positive for $J_2/J_1 \le 1.81$. The sign problem therefore survives every single-site rotation for all $0.27 \le J_2/J_1 \le 1.81$.
+\end{remark}
+
+
+\section{The floors and the best rotations found}
+\label{sec:close}
+
+The floors of Table~\ref{tab:anderson} are rigorous but not sharp. To see how much is lost, we minimized the cost over single-site rotations numerically on periodic clusters with $12$ to $18$ spins (Appendix~\ref{sec:numerics}). The best value found is a numerical upper bound for the least cost, which we compare with the numerical lower bound that Theorem~\ref{thm:thermo}(i) gives when we insert the ground-state energy of the cluster itself. For the Heisenberg model, the lower bound reaches between $46\%$ and $54\%$ of the upper one on the triangular clusters, $52\%$ on the pyrochlore cluster with $16$ spins, $24\%$ on the kagome cluster with $18$ spins, and up to $63\%$ on the square lattice with $16$ spins, whose upper bounds are the blue points in Figure~\ref{fig:frontj}.
+
+Two steps of the proof are responsible for the loss. The uniform trial vector ignores the single spin flips, and the finite cluster gives only a lower bound for the true energy. On the triangular lattice, for example, the seven-site star yields $c = 0.1158\,J$, or $\frac12(\sqrt5-2)\,J \approx 0.1180\,J$ with the best weights (Appendix~\ref{app:anderson}), while the numerical ground-state energy in place of the cluster bound would yield about $0.198\,J$ (last column of Table~\ref{tab:anderson}). Larger clusters improve the constants. On the pyrochlore lattice, the energy bound of Kr\'anitz and Penc~\cite{KranitzPenc2026} on $18$ sites raises the floor from $0.1849\,J$ to $0.2001\,J$.
+
+On all of these periodic Heisenberg clusters, the search found no rotation with a lower cost than the ordinary $S^z$ basis, whereas rotations do help for XXZ couplings with $\Delta < 1$ and for XYZ couplings. We return to this observation in Section~\ref{sec:discussion}.
+
+\section{Beyond single-site rotations}
+\label{sec:beyond}
+
+We now turn to more general changes of basis. Since a Hamiltonian without off-diagonal entries has no signs, the first question is how much off-diagonal weight must remain. Here the first step of our argument still works, both for clusters of spins and for the orbitals of fermions: between clusters a certain amount of weight always survives, and in the Hubbard model it can vanish only if the orbitals are localized on single sites. The second step does not carry over, because off-diagonal weight need not produce signs. The theorems of this section therefore bound weights, and they give no floor for the cost.
+
+\subsection*{Clusters of spins}
+Divide the lattice into clusters of a fixed size and apply an arbitrary unitary to each of them. For two clusters $A$ and $B$ with state spaces of dimension $d_A$ and $d_B$, coupled by Heisenberg bonds of strength $J_{ab}$ between $a\in A$ and $b\in B$, let $H_{AB}^{(2)}$ be the part of the rotated coupling that changes the states of both clusters. Theorem~\ref{thm:cluster} in Appendix~\ref{app:cluster} gives an exact formula for its Frobenius norm. If no two of the bonds share a site, it implies
+\[
+  \frac{1}{d_A d_B}\big\|H_{AB}^{(2)}\big\|_F^2 \ge \frac{1}{16}\sum_{a,b} J_{ab}^2
+\]
+for all unitaries on the clusters, however large they are. Bonds with a common site behave differently, and their floors do not simply add up. For two such bonds of strength $J'$ between two dimers, we give a basis with the weight $\frac{1}{12}(J')^2$, which is less than the $\frac18 (J')^2$ of the formula above, and we prove that the weight is never below $\frac{1}{16}(J')^2$.
+
+Even so, a basis without signs may exist. A well-known example is the Shastry--Sutherland model~\cite{ShastrySutherland1981}, in which every coupling between two dimers acts through the total spin of one of them. In the basis of singlets and triplets on the dimers, the cost at zero temperature is exactly zero as long as the product of singlets is the ground state of both $H$ and its comparison Hamiltonian~\cite{Wessel2018,Alet2016}. On our cluster with $16$ spins this happens at all sampled couplings up to $J'/J_d = 0.5$, while the cost is positive from $J'/J_d = 0.6$ on. We found no such escape on the triangular and kagome clusters, where the optimization over all two-site unitaries did not improve on the best single-site rotation. On the square lattice with $16$ spins and $J_2 = 0.5\,J_1$, by contrast, a dimer basis lowers the cost by $37\%$, from $0.3832\,J_1$ to $0.2424\,J_1$.
+
+\subsection*{Orbitals in the Hubbard model}
+In the Hubbard model on $M$ sites, one can rotate the orbitals of the two spin species by unitaries $u_\uparrow, u_\downarrow \in \mathrm{U}(M)$. This turns the interaction into a tensor $V_{pq;rs}$ whose off-diagonal weight is controlled by the inverse participation ratios $\IPR(u) = \frac1M\sum_{i,p}|u_{ip}|^4$. The ratio equals $1$ if each orbital sits on a single site, and $\frac1M$ if each is spread evenly over the lattice. Theorem~\ref{thm:hubbard} in Appendix~\ref{sec:hubbard-boundary} gives exact identities, and in particular
+\[
+  \sum_{(p,r)\ne(q,s)} |V_{pq;rs}|^2 \ge U^2 M\Big(1 - \min\big(\IPR(u_\uparrow),\, \IPR(u_\downarrow)\big)\Big).
+\]
+The more the orbitals spread out, the less diagonal the interaction becomes. Again this alone does not force signs. On the cycle with four sites, Levy and Clark~\cite{LevyClark2021} found an orbital basis with $\IPR = \frac12$ that has no sign problem at half filling, and by Theorem~\ref{thm:hubbard}(iv) the same basis has none for any $U>0$ and any filling.
+
+\subsection*{Other representations}
+The cost $\Delta f$ belongs to an expansion in a basis, whereas auxiliary-field methods~\cite{Blankenbecler1981} sum over other objects. On half-filled bipartite lattices their weights can be made nonnegative by symmetry~\cite{WuZhang2005,LiJiangYao2016,Wei2016,LiYao2019}, although a basis expansion may have a positive cost there. For one auxiliary field, the cost can be computed exactly. If one decouples the repulsive Hubbard interaction in the charge channel~\cite{Hirsch1983} and drops the phases, one obtains the attractive model with $-U$ in place of $U$ at the same chemical potential~\cite{Nicholson2016}. The cost is therefore the difference between the two free energies, and it vanishes at half filling on bipartite lattices (Theorem~\ref{thm:boundary}).
+
+Cluster algorithms are not bound by our result either~\cite{ChandrasekharanWiese1999}. On the kagome and the frustrated square lattice, the nested cluster algorithm of Nyfeler \emph{et al.}~\cite{Nyfeler2008} eliminates the sign problem at moderate temperatures, although it does not reach very low ones. For Hamiltonians with a vanishing geometric phase~\cite{Hen2021}, on the other hand, there is nothing to bypass: a diagonal unitary makes them stoquastic~\cite{Hen2021,KarakashianHen2026}, so that their cost is zero in our sense too.
+
+In several models the average sign drops near quantum critical points~\cite{Mondaini2022}, and the least cost may signal a phase transition as well. As a small step in this direction, Theorem~\ref{thm:qpt} in Appendix~\ref{sec:hubbard-boundary} shows that on a finite lattice the least cost depends continuously on the couplings, and that a kink of the ground-state energy at a level crossing leads to a kink of the least cost, unless a kink of the comparison energy cancels it.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Since the sign problem depends on the basis, one may hope for a better one~\cite{Hangleiter2020}. Our result limits this hope for rotations of single spins. On large periodic triangular, kagome and pyrochlore lattices, and on the square lattice with $0.27 \le J_2/J_1 \le 1.81$, every such basis has a cost per spin above a fixed positive constant at low temperature, and a better choice can reduce the exponent only down to this constant. In practice, a longer search among rotations of single spins will not make these lattices tractable at large sizes and at temperatures below those of Figure~\ref{fig:front}. Progress has to come from elsewhere, for example from bases of several spins, from auxiliary fields, or from methods that group configurations.
+
+The proof uses little: one entrywise bound for each bond, a uniform trial vector, and a lower bound for the ground-state energy. It applies whenever frustration keeps the true energy above $-\frac14\bar{\sigma}$, and it stops where the smallest singular value of the couplings vanishes, as for XY and Kitaev bonds. For strongly anisotropic couplings the bound becomes weak, and a trial vector adapted to the anisotropy should do better. A strong magnetic field lowers the true energy and thereby ends the argument as well. This is as it must be, since the sign problem of the triangular and kagome lattices disappears at low temperature in a sufficiently strong field~\cite{DEmidio2020}.
+
+\subsection*{The best rotation of single spins}
+For Heisenberg couplings, the cost of a rotation depends only on the quantization axes of the spins, and $U = I$ means that all axes are parallel. For these couplings, no other choice of axes had a lower cost in any of our computations on periodic lattices (Section~\ref{sec:close} and Appendix~\ref{sec:numerics-checks}). For parallel axes, the comparison Hamiltonian is
+\[
+  K = \sum_{(i,j)\in E} J_{ij}\big(S_i^z S_j^z - S_i^x S_j^x - S_i^y S_j^y\big).
+\]
+
+\begin{conjecture}[Parallel axes are best]
+\label{conj:identity}
+Let $H$ be the Heisenberg antiferromagnet with $J>0$ on the triangular, kagome or pyrochlore lattice, or the $J_1$--$J_2$ model on the square lattice with $J_1, J_2 > 0$, without a magnetic field. Then on every sufficiently large periodic lattice, the least cost at zero temperature over all single-site rotations is attained at $U = I$, and it equals $e_0(H) - e_0(K)$.
+\end{conjecture}
+
+The Hamiltonian $K$ has no sign problem, so quantum Monte Carlo can compute $e_0(K)$ on large lattices, and if the conjecture holds, the least cost is exactly the difference of two ground-state energies. A heuristic argument supports it. If neighboring axes differ by a small angle $\theta$, the diagonal entries and the two-spin flips change by $O(\theta^2)$, while new single spin flips of order $\theta$ appear, which can only lower the energy of the comparison Hamiltonian and so raise the cost. On the triangular, kagome and pyrochlore lattices, $K$ describes hard-core bosons at half filling with a repulsion of twice the hopping, and simulations of large lattices found it ordered in the $xy$ plane~\cite{WesselTroyer2005,Isakov2006,Banerjee2008}. In such a state the single spin flips act at first order in $\theta$ and win at small angles. On a very small system with a unique ground state, however, this state has a definite $S^z$, the effect is only of second order, and the two contributions compete.
+
+Two examples show that the assumptions matter. On a single tetrahedron, parallel axes cost $0.2500\,J$ per site, whereas two pairs of parallel axes at an angle of $45^\circ$ cost only $0.2388\,J$, so the statement fails for very small systems. It also fails for anisotropic couplings: for the XXZ model with $\Delta = 0.75$ on $12$ sites of the triangular lattice, we found a rotated basis with the cost $0.3431\,J_\perp$, while the unrotated one has $0.3890\,J_\perp$.
+
+\subsection*{Open questions}
+Our result concerns one kind of basis and one kind of expansion, and the following questions lie just beyond it.
+
+\begin{question}[Rotations of clusters]
+\label{q:cluster}
+Is there a positive floor for the cost on the triangular lattice if arbitrary unitaries on pairs of neighboring sites are allowed, or on clusters of any fixed size?
+\end{question}
+
+A proof needs a trial state that sees more than the off-diagonal weight. Even for a single bond, the best constant in the weight bound of Theorem~\ref{thm:cluster}(iv) is not known (Remark~\ref{rem:traceconstants}).
+
+\begin{question}[Doped Hubbard model]
+\label{q:hubbard}
+Fix the coupling $U > 0$ and the densities $N_\uparrow/M$ and $N_\downarrow/M$, both positive and away from half filling. On which two-dimensional lattices with side lengths at least $3$ does the least cost at zero temperature over all orbital rotations stay above a positive constant as $M\to\infty$?
+\end{question}
+
+The four-site cycle shows that small symmetric lattices can escape, and if one spin species is absent, the particles are free and there is no cost at all. For larger doped lattices, the question is whether the weight in Theorem~\ref{thm:hubbard} turns into a floor for the free energy.
+
+\begin{question}[Auxiliary fields]
+\label{q:hs}
+Away from half filling, what is the least sign cost of auxiliary-field quantum Monte Carlo over all continuous Gaussian Hubbard--Stratonovich decouplings of the Hubbard interaction?
+\end{question}
+
+Theorem~\ref{thm:boundary} answers this for one field, the charge channel. A lower bound for all decouplings would be the analogue of~\eqref{eq:main} for determinant methods.
+
+
+\appendix
+
+\section{The clusters and their energies}
+\label{app:anderson}
+This appendix gives the clusters and weights behind the energies $e_{\mathrm{And}}$ of Table~\ref{tab:anderson}, and explains how the energies are certified.
+
+\subsection*{Clusters and weights}
+We write the Hamiltonian of the lattice as a sum of copies of one of the clusters in Figure~\ref{fig:clusters}. In a cluster each bond carries a weight. The copies are placed so that the
+weights of the copies of each lattice bond add up to $1$. Any weights with this property give a valid lower bound $e_{\mathrm{And}}$. Ours come from a grid search and need not be optimal.
+
+\emph{Star of seven sites (triangular lattice).} There is one star around each site. In the coordinates of the lattice it consists of the center $(0,0)$ and its six neighbors $\pm(1,0)$, $\pm(0,1)$ and
+$\pm(1,-1)$. The six bonds at the center have the weight $w_s$, and the six bonds on the rim have the weight $w_r$. Each bond of the lattice lies at the center of two stars and on the rim of two others,
+so $2w_s + 2w_r = 1$. For the DM rows of Table~\ref{tab:anderson} each bond is directed from $i$ to $j$ along one of the steps $(1,0)$, $(0,1)$, $(1,-1)$, in the same way in every copy. Its coupling is
+\begin{equation*}
+  \mathbf{S}_i^T \mathbf{J}_e \mathbf{S}_j = J\,\mathbf{S}_i\cdot\mathbf{S}_j + D\,(S_i^y S_j^x - S_i^x S_j^y),
+  \qquad
+  \mathbf{J}_e = \begin{pmatrix} J & -D & 0 \\ D & J & 0 \\ 0 & 0 & J \end{pmatrix},
+\end{equation*}
+that is, $\mathbf{D}_e = D\hat{z}$ in the notation of Theorem~\ref{thm:cofactor}.
+
+\emph{Two tetrahedra with a common site (pyrochlore lattice).} There is one such cluster for each site, which is the common site. Each of the two tetrahedra contains one site of each of the four sublattices.
+The six bonds at the common site have the weight $w_s$, and the other six have the weight $w_r$. Each bond of the lattice lies at the common site in two clusters and away from it in two others, so again
+$2w_s + 2w_r = 1$. The energy $e_{\mathrm{And}}$ is the average over the four sublattices of the common site. For the DM rows we number the sublattices from $0$ to $3$ and direct each bond from the lower
+to the higher number, with the same $\mathbf{J}_e$ as above.
+
+\emph{Star of David (kagome lattice).} There is one star for each hexagon, that is one for every three sites. It has the six sites of the hexagon and the six tips of the triangles around it. The six bonds of the
+hexagon have the weight $w_{\mathrm{in}}$, and the twelve bonds from the tips to the hexagon have the weight $w_{\mathrm{out}}$. Each bond of the lattice belongs to the hexagon of one star and to the outer
+bonds of two others, so $w_{\mathrm{in}} + 2w_{\mathrm{out}} = 1$.
+
+\emph{Block of $3\times3$ sites (square lattice).} There is one block for each site. Of its nearest-neighbor bonds, the four at the central site have the weight $w_{1c}$, and the eight on the boundary have the
+weight $w_{1b}$. Of its diagonal bonds, the four at the central site have the weight $w_{2c}$, and the four that join the midpoints of adjacent sides have the weight $w_{2b}$. Counting the copies gives
+$2w_{1c} + 4w_{1b} = 1$ and $2w_{2c} + 2w_{2b} = 1$.
+
+\medskip
+The weights behind Table~\ref{tab:anderson} are the following.\nopagebreak
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cluster & Rows of Table~\ref{tab:anderson} & Weights \\
+\midrule
+Star of seven sites, $(w_s, w_r)$ & Heisenberg, XXZ, XYZ, DM ($D=0.2$) & $(0.38, 0.12)$ \\
+ & DM ($D=0.4$) & $(0.37, 0.13)$ \\
+\midrule
+Two tetrahedra, $(w_s, w_r)$ & Heisenberg, XXZ ($\Delta=0.8$, $1.2$), XYZ & $(0.37, 0.13)$ \\
+ & XXZ ($\Delta=1.5$), DM ($D=0.2$) & $(0.36, 0.14)$ \\
+ & DM ($D=0.4$) & $(0.35, 0.15)$ \\
+\midrule
+Star of David, $(w_{\mathrm{in}}, w_{\mathrm{out}})$ & Heisenberg & $(0.40, 0.30)$ \\
+\midrule
+$3\times3$ block, $(w_{1c}, w_{1b}, w_{2c}, w_{2b})$ & $J_2/J_1 = 0.40$ & $(0.40, 0.05, 0.25, 0.25)$ \\
+ & $J_2/J_1 = 0.50$ & $(0.34, 0.08, 0.25, 0.25)$ \\
+ & $J_2/J_1 = 0.60$, $0.65$, $0.70$ & $(0.34, 0.08, 0.35, 0.15)$ \\
+ & $J_2/J_1 = 1.00$ & $(0.28, 0.11, 0.45, 0.05)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+For some rows, other weights give slightly better bounds. For the Heisenberg model on the star of seven sites, the best weights can be found by hand. The center couples only to the total spin of the rim. For a ring of six spins with unit coupling, the least energies with total spin $1$ and $2$ are $-\frac12(\sqrt5+2)$ and $-\frac12$. The lowest levels of the star with these two values are therefore
+\[
+  -\Big(w_s + \frac{\sqrt5+2}{2}\,w_r\Big)J
+  \qquad\text{and}\qquad
+  -\Big(\frac32\,w_s + \frac12\,w_r\Big)J .
+\]
+With $w_s + w_r = \frac12$ they cross at $w_r = \frac12(\sqrt5-2)$, where the levels with total spin $0$ and $3$ of the rim lie higher. One of the two rises with $w_r$ and the other one falls, so these weights are the best ones, and $e_{\mathrm{And}} = -\frac34 J + w_r J$. This gives the floor $\frac12(\sqrt5-2)\,J \approx 0.1180\,J$. For the two tetrahedra, $(0.375, 0.125)$ gives the value $-0.5625\,J$ that Kr\'anitz and Penc found analytically~\cite[Eqs.~(15)--(16)]{KranitzPenc2026}. The bounds for the kagome and the square lattice can be improved in the same way.
+
+\subsection*{Patterns of DM bonds on the triangular lattice}
+The floors of Table~\ref{tab:anderson} for DM couplings belong to the bond directions $\{(1,0), (0,1), (1,-1)\}$ of the star above. The computations on the $3\times4$ and $4\times4$ lattices in Appendix~\ref{sec:numerics} (Table~\ref{tab:su2}, Figure~\ref{fig:su2}(a)) use the directions $\{(1,0), (0,1), (-1,-1)\}$ instead. Under $y \mapsto -y$ these become $\{(1,0), (0,-1), (-1,1)\}$ with the opposite sign $-\mathbf{D}_e$. The two patterns have a different chirality around the triangles and different ground-state energies. The second one is threefold symmetric. Apart from the boundary conditions, a rotation about the $z$ axis by an angle linear in the position turns the first pattern into the second one with a third of the DM angle. For $D = 0.4\,J$ the result is a symmetric DM coupling of about $0.14\,J$, with the exchange $1.07\,J$ in the plane and $J$ along the $z$ axis. The value $\sigma_{\min}(\mathbf{J}_e) = J$ of each bond is the same, but the floors of Table~\ref{tab:anderson} do not carry over. With the same weights and the second pattern, the seven-site star gives $e_{\mathrm{And}} \approx -0.7525\,J$ at $D = 0.2\,J$ and $-0.8914\,J$ at $D = 0.4\,J$, and hence no positive floor. Other weights do not change this.
+
+
+\subsection*{Certificates}
+The energies $e_{\mathrm{And}}$ of Table~\ref{tab:anderson} are certified in exact integer arithmetic. For the $3\times3$ block we work in the sector $S^z = \frac12$, and for the Star of David in the sector $S^z = 0$. This is enough, because every multiplet of the total spin has a state in the sector. We shift each cluster Hamiltonian by the claimed energy and scale it to a matrix $A_{\mathrm{int}}$ with integer entries (Gaussian integers for the DM rows). Then we found a congruence $M = C A_{\mathrm{int}} C^\dagger$ such that $M$ is strictly diagonally dominant with positive diagonal. This proves $A_{\mathrm{int}} \succ 0$ without any rounding error. Independent certificates for the same energies are available at the address in footnote~2. Each one is a triangular matrix $L$ with integer entries such that a multiple of the shifted matrix minus $LL^T$ is diagonally dominant. A direct diagonalization confirms the energies to eight digits. The printed values are rounded down. For the Heisenberg model on the pyrochlore lattice we keep an additional margin of $10^{-4}$. The exact value there is $-0.565$, by the addition of spins, and at this value the shifted matrix would be singular.
+
+The numerical energies in the last column of Table~\ref{tab:anderson} are those of~\cite{Viteritti2026} (triangular, extrapolated in the variance), \cite{Hagymasi2021} (pyrochlore), \cite{Depenbrock2012} (kagome, compare $-0.43752$ in~\cite{Liao2017}) and~\cite{Gong2014} (square, compare also~\cite{NomuraImada2021}). On the pyrochlore lattice, stronger energy bounds are known. Kr\'anitz and Penc~\cite{KranitzPenc2026} proved $-0.5625\,J$ with the cluster of seven sites and $-0.549832\,J$ with $18$ sites. By Theorem~\ref{thm:thermo} they give the floors $0.1875\,J$ and $0.2001\,J$.
+
+\section{Rotations of clusters}
+\label{app:cluster}
+
+In this appendix we divide the lattice into clusters of fixed sizes $r_m \ge 1$ and apply a unitary $U = \bigotimes_m U_m$ with $U_m \in \mathrm{U}(2^{r_m})$. A global phase of $U_m$ cancels, so $\mathrm{U}(2^{r_m})$ and $\mathrm{SU}(2^{r_m})$ give the same Hamiltonians. The theorem computes how much weight remains in the entries that change the states of two clusters at once. It is the analogue of Theorem~\ref{thm:cofactor}, and it gives no floor for the cost.
+
+Let $A$ and $B$ be two disjoint clusters of arbitrary fixed sizes $r_A, r_B \ge 1$ ($d_A = 2^{r_A}$, $d_B = 2^{r_B}$) coupled by an inter-cluster isotropic Heisenberg Hamiltonian $H_{AB} = \sum_{a\in A, b\in B} J_{ab}\mathbf{S}_a\cdot\mathbf{S}_b$. Let $\mathcal{P}_A(M) = \sum_{\alpha=1}^{d_A} |\alpha\rangle\langle\alpha| M |\alpha\rangle\langle\alpha|$ be the map that keeps only the diagonal of an operator on $A$, and similarly $\mathcal{P}_B$ on $B$. We define
+\begin{equation}
+  H_{AB}^{(2)} := (\mathrm{id}_A - \mathcal{P}_A) \otimes (\mathrm{id}_B - \mathcal{P}_B)\big(H_{AB}^{(U)}\big),
+\end{equation}
+whose nonzero entries satisfy both $\alpha \ne \alpha'$ and $\beta \ne \beta'$. For different pairs $(A, B)$ of clusters, these entries stand at different places of the matrix.
+
+For each site $a \in A$ and basis state $|\alpha\rangle$ ($1 \le \alpha \le d_A$), define the reduced local Bloch vector $r_a^\mu(\alpha) := \langle\alpha|U_A^\dagger \sigma_a^\mu U_A|\alpha\rangle \in \mathbb{R}^3$ (satisfying $\|\mathbf{r}_a(\alpha)\|_2 \le 1$, with strict inequality whenever $U_A|\alpha\rangle$ entangles site $a$ with $A\setminus\{a\}$), and define the $3r_A \times 3r_A$ positive semidefinite \emph{cluster Bloch--Gram matrix} $\mathbf{G}^{(A)}$ with $3\times 3$ site-pair blocks
+\begin{equation}
+  \big(G_{a,a'}^{(A)}\big)_{\mu\nu} := \frac{1}{d_A}\sum_{\alpha=1}^{d_A} r_a^\mu(\alpha)\,r_{a'}^\nu(\alpha),
+  \qquad
+  \mathbf{0} \preceq \mathbf{G}^{(A)} \preceq \mathbf{I}_{3r_A},
+  \qquad
+  \Tr\!\big(G_{a,a}^{(A)}\big) \le 1 \ \forall a \in A,
+  \label{eq:bloch-gram}
+\end{equation}
+where $\mathbf{G}^{(A)} \preceq \mathbf{I}_{3r_A}$ holds because $\mathcal{P}_A$ is a contraction in the Hilbert--Schmidt norm and the operators $U_A^\dagger \sigma_a^\mu U_A$ are mutually orthogonal. The blocks $G_{a,a}^{(A)}$ are symmetric. For $a \ne a'$ the blocks $G_{a,a'}^{(A)}$ are in general not symmetric, and $(G_{a,a'}^{(A)})^T = G_{a',a}^{(A)}$.
+
+We shall use three bases of a two-site cluster. With the singlet $|s\rangle$ and the triplets $|t_+\rangle=|00\rangle$, $|t_0\rangle=\frac{|01\rangle+|10\rangle}{\sqrt{2}}$, $|t_-\rangle=|11\rangle$, let $U_{\mathrm{ST}}$ be the magnetic singlet--triplet basis with columns $|s\rangle, |t_+\rangle, |t_0\rangle, |t_-\rangle$, and let
+\[
+  U_{\mathrm{DFT}} = \Big[\,|s\rangle,\ \tfrac{1}{\sqrt{3}}\big(|t_+\rangle + \omega^k |t_0\rangle + \omega^{2k}|t_-\rangle\big)\,\Big]_{k=0,1,2},
+  \qquad \omega = e^{2\pi i/3}.
+\]
+The third one is the Bell basis $\{|s\rangle, |\Phi^+\rangle, |\Phi^-\rangle, |\Psi^+\rangle\}$.
+
+\begin{theorem}[Norm floors for cluster rotations]
+\label{thm:cluster}
+For arbitrary disjoint clusters $A, B$ of fixed sizes $r_A, r_B \ge 1$ and arbitrary cluster unitaries $U_A \in \mathrm{U}(d_A)$, $U_B \in \mathrm{U}(d_B)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item The Frobenius norm of $H_{AB}^{(2)}$ is given by
+  \begin{equation}
+    \frac{1}{d_A d_B}\big\|H_{AB}^{(2)}\big\|_F^2
+    = \frac{1}{16}\sum_{a,a'\in A}\sum_{b,b'\in B} J_{ab} J_{a'b'}
+      \Tr\!\Big[\big(\delta_{aa'}I_3 - G_{a,a'}^{(A)}\big)\big(\delta_{bb'}I_3 - G_{b,b'}^{(B)}\big)^T\Big].
+    \label{eq:bloch-gram-exact}
+  \end{equation}
+  \item If every vertex in $A$ and $B$ has inter-cluster degree $\le 1$ (for example, for a single bond or a two-bond ladder), then
+  \begin{equation}
+    \frac{1}{d_A d_B}\big\|H_{AB}^{(2)}\big\|_F^2
+    \ge \frac{1}{16}\sum_{(a,b)\in E_{AB}} J_{ab}^2\big(3 - \Tr G_{a,a}^{(A)} - \Tr G_{b,b}^{(B)}\big)
+    \ge \frac{1}{16}\sum_{(a,b)\in E_{AB}} J_{ab}^2,
+    \label{eq:bloch-gram-disjoint}
+  \end{equation}
+  and the left side equals $\frac{3}{16}\sum J_{ab}^2$ if $G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$ at both ends of every bond.
+  \item For two dimers $A=\{1,2\}$ and $B=\{3,4\}$ let $H_{\mathrm{SS}} = J'(\mathbf{S}_1+\mathbf{S}_2)\cdot\mathbf{S}_3$ and $H_{\mathrm{3\text{-}bond}} = J(\mathbf{S}_1\cdot\mathbf{S}_3 + \mathbf{S}_2\cdot\mathbf{S}_3 + \mathbf{S}_2\cdot\mathbf{S}_4)$ with $J', J \ne 0$. For all $U_A, U_B \in \mathrm{U}(4)$,
+  \begin{equation}
+    \frac{1}{16}\big\|H_{\mathrm{SS}}^{(2)}\big\|_F^2 \ge \frac{1}{16}(J')^2,
+    \qquad
+    \frac{1}{16}\big\|H_{\mathrm{3\text{-}bond}}^{(2)}\big\|_F^2 \ge \frac{1}{16} J^2 .
+    \label{eq:shared-vertex-floor}
+  \end{equation}
+  The larger floor $\frac{1}{16}\sum J_{ab}^2$ of part~(ii) fails here: for $U_A = U_{\mathrm{DFT}}$ and $U_B = I_4$ the two weights are $\frac{1}{12}(J')^2 < \frac{2}{16}(J')^2$ and $\frac{1}{6}J^2 < \frac{3}{16}J^2$.
+  \item For a single inter-cluster bond $h_{ab} = J_{ab}\mathbf{S}_a\cdot\mathbf{S}_b$ between clusters of arbitrary sizes $r_A, r_B \ge 1$,
+  \begin{equation}
+    \begin{split}
+    \frac{1}{d_A d_B}\big\|h_{ab}^{(2)}\big\|_{\ell_1}
+    &\ge \frac{1}{d_A d_B}\big\|h_{ab}^{(2)}\big\|_1 \\
+    &\ge |J_{ab}|\max\!\Big(\tfrac{1}{8}\Tr\!\big[(I_3 - G_{a,a}^{(A)})(I_3 - G_{b,b}^{(B)})\big],\; \tfrac{1}{4}\big\|(I_3 - G_{a,a}^{(A)})(I_3 - G_{b,b}^{(B)})\big\|_{\op}\Big) \\
+    &\ge \tfrac{1}{8}|J_{ab}|.
+    \end{split}
+    \label{eq:schatten1-floor}
+  \end{equation}
+  The normalized trace norm $(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_1$ equals $\frac{1}{4}|J_{ab}|$ for every controlled-$\mathrm{SU}(2)$ basis ($U_A = \sum_k u_k \otimes |k\rangle\langle k|_{A'}$, $U_B = \sum_\ell v_\ell \otimes |\ell\rangle\langle\ell|_{B'}$), and it equals $\frac{3}{8}|J_{ab}|$ whenever $G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$. For two dimers with $U_A = U_{\mathrm{DFT}}$ and $U_B = I_4$, the nonzero eigenvalues of $h_{ab}^{(2)}$ are $\pm\frac{\sqrt{5}}{6}|J_{ab}|$ (four times each) and $\pm\frac{\sqrt{2}}{6}|J_{ab}|$ (twice each), so that
+  \[
+    \frac{1}{16}\big\|h_{ab}^{(2)}\big\|_1 = \frac{2\sqrt{5}+\sqrt{2}}{24}|J_{ab}| \approx 0.24526\,|J_{ab}|,
+  \]
+  which is strictly below $\frac{1}{4}|J_{ab}|$ for $J_{ab} \ne 0$.
+  \item Every two-qubit pure state $|\psi\rangle \in \mathbb{C}^4$ with intra-dimer energy $d = \langle\psi|\mathbf{S}_1\cdot\mathbf{S}_2|\psi\rangle$ and reduced one-qubit Bloch norm $r = \|\langle\psi|\boldsymbol{\sigma}_1|\psi\rangle\|_2$ obeys
+  \begin{equation}
+    d \ge -\frac{1}{4} - \frac{1}{2}\sqrt{1 - r^2}.
+    \label{eq:concurrence-tradeoff}
+  \end{equation}
+  Suppose that $H$ consists of the intra-dimer bonds $J_d\,\mathbf{S}_{m,1}\cdot\mathbf{S}_{m,2}$ and of couplings $J'(\mathbf{S}_{m,1}+\mathbf{S}_{m,2})\cdot\mathbf{S}_b$, of any strengths $J' \in \mathbb{R}$, between the total spin of a dimer $m$ and a site $b$ of another dimer. Then the dimer singlet product $|S\rangle = \bigotimes_m |s\rangle_m$ is an exact eigenstate of $H$, and $|\tilde{S}\rangle := U_{\mathrm{ST,tot}}^\dagger |S\rangle$ is an exact eigenstate of $H_{\abs}^{\mathrm{ST}} := (U_{\mathrm{ST,tot}}^\dagger H U_{\mathrm{ST,tot}})_{\abs}$, both with energy $-\frac{3}{8}J_d$ per site. Consequently $\Delta f(\infty, U_{\mathrm{ST}}) = 0$ whenever $|S\rangle$ minimizes $H$ and $|\tilde{S}\rangle$ minimizes $H_{\abs}^{\mathrm{ST}}$, whereas $\Delta f(\infty, U_{\mathrm{ST}}) > 0$ whenever $|S\rangle$ minimizes $H$ and $e_0(H_{\abs}^{\mathrm{ST}}) < -\frac{3}{8}J_d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(i).} Let $\tilde{\sigma}_a^\mu := U_A^\dagger \sigma_a^\mu U_A = D_a^\mu + O_a^\mu$, where $D_a^\mu$ is the diagonal part and $O_a^\mu$ the off-diagonal part, and similarly on $B$. The two parts are orthogonal in the Hilbert--Schmidt inner product. Therefore
+\[
+  \frac{1}{d_A}\Tr\big(O_a^\mu O_{a'}^\nu\big)
+  = \frac{1}{d_A}\Tr\big(\tilde{\sigma}_a^\mu\tilde{\sigma}_{a'}^\nu\big) - \frac{1}{d_A}\Tr\big(D_a^\mu D_{a'}^\nu\big)
+  = \big(\delta_{aa'}I_3 - G_{a,a'}^{(A)}\big)_{\mu\nu}.
+\]
+By definition, $H_{AB}^{(2)} = \frac{1}{4}\sum_{a,b,\mu} J_{ab}\, O_a^\mu \otimes O_b^\mu$. This matrix is Hermitian, and the trace of its square is
+\[
+  \frac{1}{d_A d_B}\big\|H_{AB}^{(2)}\big\|_F^2
+  = \frac{1}{16}\sum_{a,a'\in A}\sum_{b,b'\in B} J_{ab}J_{a'b'}
+    \sum_{\mu,\nu}\big(\delta_{aa'}I_3 - G_{a,a'}^{(A)}\big)_{\mu\nu}\big(\delta_{bb'}I_3 - G_{b,b'}^{(B)}\big)_{\mu\nu}.
+\]
+The sum over $\mu$ and $\nu$ is the trace of the first matrix times the transpose of the second. This is~\eqref{eq:bloch-gram-exact}.
+
+\emph{Part~(ii).} The trace in~\eqref{eq:bloch-gram-exact} is
+\[
+  3\,\delta_{aa'}\delta_{bb'} - \delta_{bb'}\Tr G_{a,a'}^{(A)} - \delta_{aa'}\Tr G_{b,b'}^{(B)}
+  + \Tr\!\big[G_{a,a'}^{(A)}\big(G_{b,b'}^{(B)}\big)^T\big].
+\]
+For all couplings, the last terms add up to a sum of squares,
+\[
+  \sum_{a,a'\in A}\sum_{b,b'\in B} J_{ab}J_{a'b'}\Tr\!\big[G_{a,a'}^{(A)}\big(G_{b,b'}^{(B)}\big)^T\big]
+  = \frac{1}{d_A d_B}\sum_{\alpha,\beta}\Big(\sum_{a,b} J_{ab}\,\mathbf{r}_a(\alpha)\cdot\mathbf{r}_b(\beta)\Big)^2 \ge 0 .
+\]
+Now let every site lie on at most one bond. If $J_{ab}J_{a'b'} \ne 0$, then $a = a'$ holds exactly when $b = b'$. The first three terms therefore contribute only if the two bonds are the same. This gives the first inequality in~\eqref{eq:bloch-gram-disjoint}, and the second one follows from the trace bound in~\eqref{eq:bloch-gram}. If $G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$ at both ends of every bond, then the vectors $\mathbf{r}_a(\alpha)$ and $\mathbf{r}_b(\beta)$ vanish there, the squares vanish as well, and only the first term is left.
+
+\emph{Part~(iii).} Let $G_{1+2}^{(A)} := \sum_{a,a'\in\{1,2\}} G_{a,a'}^{(A)}$ and $G_{3+4}^{(B)} := \sum_{b,b'\in\{3,4\}} G_{b,b'}^{(B)}$. With $\mathbf{v}_\alpha := \langle\alpha|U_A^\dagger(\boldsymbol{\sigma}_1+\boldsymbol{\sigma}_2)U_A|\alpha\rangle$ we have $\Tr G_{1+2}^{(A)} = \frac{1}{4}\sum_{\alpha=1}^4 \|\mathbf{v}_\alpha\|_2^2$. We first show that this trace is at most $3$. The operator $\boldsymbol{\sigma}_1+\boldsymbol{\sigma}_2$ vanishes on the singlet and maps the triplet space to itself, and there $\mathbf{n}\cdot(\boldsymbol{\sigma}_1+\boldsymbol{\sigma}_2)$ has norm $2$ for every unit vector $\mathbf{n}$. Hence $\|\mathbf{v}_\alpha\|_2 \le 2(1-q_\alpha)$ with $q_\alpha := |\langle s|U_A|\alpha\rangle|^2 \in [0,1]$. The vectors $U_A|\alpha\rangle$ form an orthonormal basis, so $\sum_\alpha q_\alpha = 1$ and
+\[
+  4\Tr G_{1+2}^{(A)} = \sum_{\alpha=1}^4\|\mathbf{v}_\alpha\|_2^2
+  \le 4\sum_{\alpha=1}^4(1-q_\alpha)^2 \le 4\sum_{\alpha=1}^4(1-q_\alpha) = 12 .
+\]
+In the same way $\Tr G_{3+4}^{(B)} \le 3$. We now insert the bonds of the two Hamiltonians into the expansion of part~(ii) and drop the squares. This gives
+\begin{align*}
+  \frac{1}{16}\big\|H_{\mathrm{SS}}^{(2)}\big\|_F^2
+  &\ge \frac{(J')^2}{16}\Big(6 - \Tr G_{1+2}^{(A)} - 2\Tr G_{3,3}^{(B)}\Big)
+  \ge \frac{(J')^2}{16}(6 - 3 - 2) = \frac{(J')^2}{16},\\
+  \frac{1}{16}\big\|H_{\mathrm{3\text{-}bond}}^{(2)}\big\|_F^2
+  &\ge \frac{J^2}{16}\Big(9 - \Tr G_{1+2}^{(A)} - \Tr G_{2,2}^{(A)} - \Tr G_{3,3}^{(B)} - \Tr G_{3+4}^{(B)}\Big)\\
+  &\ge \frac{J^2}{16}(9 - 3 - 1 - 1 - 3) = \frac{J^2}{16},
+\end{align*}
+which is~\eqref{eq:shared-vertex-floor}. For $U_A = U_{\mathrm{DFT}}$ we have $G_{1+2}^{(A)} = \diag(\frac{4}{3}, \frac{4}{3}, 0)$, with the trace $\frac{8}{3} > 2$, and~\eqref{eq:bloch-gram-exact} gives the two weights in the statement.
+
+\emph{Part~(iv).} For $J_{ab} = 0$ all terms are zero, so let $J_{ab} \ne 0$. We write $X := I_3 - G_{a,a}^{(A)}$ and $Y := I_3 - G_{b,b}^{(B)}$. Both matrices are symmetric. The first inequality in~\eqref{eq:schatten1-floor} holds for every matrix $Z = \sum_{k,l} Z_{kl}E_{kl}$, because the matrix units have trace norm one and so $\|Z\|_1 \le \sum_{k,l}|Z_{kl}| = \|Z\|_{\ell_1}$. For the second inequality we use that $\|h_{ab}^{(2)}\|_1 \ge |\Tr(W^\dagger h_{ab}^{(2)})|$ for every matrix $W$ with $\|W\|_{\op} \le 1$. We choose $W$ in two ways.
+
+The first choice is the exchange of the two spins in the rotated basis,
+\[
+  W_{\mathrm{SWAP}} = (U_A\otimes U_B)^\dagger\big(2\,\mathbf{S}_a\cdot\mathbf{S}_b + \tfrac{1}{2}I\big)(U_A\otimes U_B)
+  = \frac{2}{J_{ab}}h_{ab}^{(U)} + \frac{1}{2}I .
+\]
+Its eigenvalues are $\pm1$. The matrix $h_{ab}^{(2)}$ has zero diagonal and consists of entries of $h_{ab}^{(U)}$, so with~\eqref{eq:bloch-gram-exact}
+\[
+  \frac{1}{d_A d_B}\big|\Tr\big(W_{\mathrm{SWAP}}^\dagger h_{ab}^{(2)}\big)\big|
+  = \frac{2}{|J_{ab}|}\,\frac{1}{d_A d_B}\big\|h_{ab}^{(2)}\big\|_F^2
+  = \frac{|J_{ab}|}{8}\Tr[XY].
+\]
+The second choice is $W(M) = \sum_{\mu,\nu} M_{\mu\nu}\,\tilde{\sigma}_a^\mu\otimes\tilde{\sigma}_b^\nu$ with a real $3\times3$ matrix $M$. We decompose $M = R\diag(t_1,t_2,t_3)R'^T$ with $R, R' \in \mathrm{SO}(3)$, where the numbers $|t_i|$ are the singular values of $M$. Rotations of the spins $a$ and $b$ then turn $W(M)$ into $\sum_i t_i\,\sigma_a^i\sigma_b^i$. This operator is diagonal in the Bell basis of the two spins, and its norm is $|t_1|+|t_2|+|t_3|$. Hence $\|W(M)\|_{\op} = \|M\|_1$. Since the matrices $\tilde{\sigma}_a^\mu$ and $\tilde{\sigma}_b^\nu$ are Hermitian,
+\[
+  \frac{1}{d_A d_B}\Tr\big(W(M)^\dagger h_{ab}^{(2)}\big) = \frac{J_{ab}}{4}\Tr\big(M^T XY\big),
+\]
+and the maximum of the modulus over all $M$ with $\|M\|_1 \le 1$ is $\frac{1}{4}|J_{ab}|\,\|XY\|_{\op}$. This proves the second inequality. The third one follows from part~(ii), which for a single bond says that $\Tr[XY] \ge 1$.
+
+It remains to compute the values of the trace norm. In a controlled-$\mathrm{SU}(2)$ basis, $h_{ab}^{(2)}$ is block-diagonal in $(k,\ell)$, and each of the $d_A d_B/4$ blocks consists of the two-spin flips of one Heisenberg bond under a single-site rotation. By Theorem~\ref{thm:cofactor}(iii) the two moduli in such a block add up to $\frac{1}{2}|J_{ab}|$. Each of them occurs twice, so the block has the trace norm $|J_{ab}|$, and the normalized value is $\frac{1}{4}|J_{ab}|$. If $G_{a,a}^{(A)} = G_{b,b}^{(B)} = 0$, then the diagonal parts $D_a^\mu$ and $D_b^\mu$ vanish and $h_{ab}^{(2)} = h_{ab}^{(U)}$. Its eigenvalues are those of $J_{ab}\,\mathbf{S}_a\cdot\mathbf{S}_b$, namely $\frac{1}{4}J_{ab}$ for the triplets and $-\frac{3}{4}J_{ab}$ for the singlet. The normalized trace norm is then $\frac{1}{4}\big(3\cdot\frac{1}{4} + \frac{3}{4}\big)|J_{ab}| = \frac{3}{8}|J_{ab}|$. For $U_A = U_{\mathrm{DFT}}$ and $U_B = I_4$, the matrix $h_{ab}^{(2)}$ is block-diagonal with respect to the two states of the spin of $B$ that does not belong to the bond. Direct diagonalization of the two $8\times8$ blocks gives the eigenvalues in the statement, and the sum of their moduli is $16\cdot\frac{2\sqrt{5}+\sqrt{2}}{24}|J_{ab}|$.
+
+\emph{Part~(v).} Let $|\psi\rangle = c_0|a_0\rangle|b_0\rangle + c_1|a_1\rangle|b_1\rangle$ be the Schmidt decomposition, with $c_0, c_1 \ge 0$ and $c_0^2 + c_1^2 = 1$. Then $r = |c_0^2 - c_1^2|$, and the concurrence is $2c_0c_1 = \sqrt{1-r^2}$. By the bound on the maximal singlet fraction of two-qubit states~\cite{Verstraete2002}, which holds for the overlap with every maximally entangled state,
+\[
+  |\langle s|\psi\rangle|^2 \le \frac{1}{2}(c_0+c_1)^2 = \frac{1}{2}\Big(1+\sqrt{1-r^2}\Big).
+\]
+Since $d = \frac{1}{4} - |\langle s|\psi\rangle|^2$, this is~\eqref{eq:concurrence-tradeoff}.
+
+For the dimer product, $(\mathbf{S}_{m,1}+\mathbf{S}_{m,2})|s\rangle_m = \mathbf{0}$, so every coupling between dimers annihilates $|S\rangle$, and $|S\rangle$ is an eigenstate of $H$ with the energy $-\frac{3}{4}J_d$ per dimer. In the rotated basis $|\tilde{S}\rangle$ is a basis vector. Its column of $U_{\mathrm{ST,tot}}^\dagger H U_{\mathrm{ST,tot}}$ has no off-diagonal entries, and therefore neither has its column of $H_{\abs}^{\mathrm{ST}}$. So $|\tilde{S}\rangle$ is an eigenstate of $H_{\abs}^{\mathrm{ST}}$ with the same energy. The two statements about the cost follow from $\Delta f(\infty, U_{\mathrm{ST}}) = e_0(H) - e_0(H_{\abs}^{\mathrm{ST}})$.
+\end{proof}
+
+\begin{remark}[Weights and energies of dimer bases]
+By~\eqref{eq:concurrence-tradeoff}, a single basis state whose intra-dimer energy approaches the singlet value $-\frac{3}{4}$ has $r \to 0$. The Frobenius weight~\eqref{eq:bloch-gram-exact} depends instead on averages over all basis states, and the two do not always move together. Take a bond of strength $J_{ab}$ between two dimers. For the Bell basis on both dimers $G_{a,a} = G_{b,b} = 0$, and the weight is $\frac{3}{16}J_{ab}^2$. The basis $U_{\mathrm{ST}}$ contains two product states and has $G_{a,a} = \diag(0,0,\frac{1}{2})$. Used on both dimers, it gives the weight $\frac{9}{64}J_{ab}^2$. With $U_B = I_4$, the change from $U_A = I_4$ to $U_{\mathrm{DFT}}$ lowers the minimal intra-dimer diagonal energy from $-\frac{1}{4}$ to $-\frac{3}{4}$, and yet it reduces the weight from $\frac{1}{8}J_{ab}^2$ to $\frac{1}{12}J_{ab}^2$.
+
+If the ground state of $H$ also leaves the singlet product, the cost can still vanish. An example is a pair of dimers $J_d(\mathbf{S}_1\cdot\mathbf{S}_2 + \mathbf{S}_3\cdot\mathbf{S}_4) + J'(\mathbf{S}_1+\mathbf{S}_2)\cdot(\mathbf{S}_3+\mathbf{S}_4)$ with $J' > J_d$. For orthogonal dimers see also~\cite{Wessel2018,Alet2016,Honecker2016,DEmidio2020}.
+\end{remark}
+
+\begin{remark}[Trace norms]
+\label{rem:traceconstants}
+We do not know the infimum $c_*$ of $(d_A d_B)^{-1}\|h_{ab}^{(2)}\|_1/|J_{ab}|$ over all cluster unitaries. By part~(iv) it lies between $\frac18$ and $\frac{2\sqrt5+\sqrt2}{24} \approx 0.24526$, slightly below the value $\frac14$ of the controlled-$\mathrm{SU}(2)$ bases. For the three bonds of $H_{\mathrm{3\text{-}bond}}$ with $|J| = 1$, the value $\frac34$ of three separate bonds is not a floor either. The weight $\frac16$ in part~(iii) and the Cauchy--Schwarz inequality give $\frac{1}{16}\|H_{\mathrm{3\text{-}bond}}^{(2)}\|_1 \le \sqrt{1/6}$ for $U_A = U_{\mathrm{DFT}}$ and $U_B = I_4$. In the $\ell_1$ norm, $U_A = U_{\mathrm{ST}}$ with $U_B = I_4$ gives $\frac{1}{16}\|H_{\mathrm{3\text{-}bond}}^{(2)}\|_{\ell_1} = 1/\sqrt2 < \frac34$, whereas $U_{\mathrm{ST}}$ on both dimers gives $\frac{13}{16}$.
+\end{remark}
+
+\section{The Hubbard model, and dependence on a parameter}
+\label{sec:hubbard-boundary}
+
+Consider the Hubbard Hamiltonian on $M$ sites
+\begin{equation}
+  H = \sum_{i,j=1}^M \sum_{\sigma\in\{\uparrow,\downarrow\}} t_{ij}\,c_{i\sigma}^\dagger c_{j\sigma}
+      + U\sum_{i=1}^M n_{i\uparrow} n_{i\downarrow},
+  \qquad U \in \mathbb{R},
+  \label{eq:hubbard}
+\end{equation}
+and rotate the orbitals of each spin species, $c_{i\sigma} = \sum_{p=1}^M (u_\sigma)_{ip}\tilde{c}_{p\sigma}$ with $(u_\uparrow, u_\downarrow) \in \mathrm{U}(M)\times\mathrm{U}(M)$. The interaction becomes the tensor
+\begin{equation}
+  V_{pq;rs} := U\sum_{i=1}^M (u_\uparrow)^*_{ip} (u_\uparrow)_{iq} (u_\downarrow)^*_{ir} (u_\downarrow)_{is},
+\end{equation}
+and the mean inverse participation ratio of the orbitals is
+\[
+  \IPR(u) := \frac{1}{M}\sum_{i,p=1}^M |u_{ip}|^4 \in \Big[\frac{1}{M}, 1\Big].
+\]
+It equals $1$ if and only if $u$ belongs to the monomial subgroup $S_M \ltimes \mathrm{U}(1)^M$ of site permutations and local phases, and it equals $\frac{1}{M}$ for plane waves. At fixed $(N_\uparrow, N_\downarrow)$, $\Delta f(\beta, u_\uparrow, u_\downarrow)$ denotes the cost of Section~\ref{sec:setup} for the block of $H$ in this sector, in the occupation basis of the $\tilde{c}_{p\sigma}$, with $N = M$.
+
+\begin{theorem}[Interaction weight and participation ratio under orbital rotations]
+\label{thm:hubbard}
+For every $M \ge 1$, every $U \in \mathbb{R}$, and every $(u_\uparrow, u_\downarrow) \in \mathrm{U}(M)\times\mathrm{U}(M)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item The entries that change the orbitals of both species satisfy
+  \begin{equation}
+    \sum_{p\ne q}\sum_{r\ne s} |V_{pq;rs}|^2
+    = U^2 M\big(1 - \IPR(u_\uparrow) - \IPR(u_\downarrow)\big)
+      + \sum_{p,r=1}^M |V_{pp;rr}|^2 .
+    \label{eq:ipr-duality}
+  \end{equation}
+  \item All off-diagonal entries together satisfy
+  \begin{equation}
+    \sum_{(p,r)\ne(q,s)} |V_{pq;rs}|^2
+    = U^2 M - \sum_{p,r=1}^M |V_{pp;rr}|^2
+    \ge U^2 M\Big(1 - \min\!\big(\IPR(u_\uparrow),\, \IPR(u_\downarrow)\big)\Big).
+    \label{eq:total-offdiag-ipr}
+  \end{equation}
+  For $U \ne 0$ the left side vanishes if and only if both $u_\uparrow$ and $u_\downarrow$ lie in the monomial subgroup $S_M \ltimes \mathrm{U}(1)^M$.
+  \item On a one-dimensional open chain (path graph) with nearest-neighbor Hermitian hopping $t_{ij}$, a diagonal site-phase gauge $u \in \mathrm{U}(1)^M$ renders $H$ stoquastic in the localized site occupation basis ($\IPR = 1$). Hence $\Delta f_{\min}^{\mathrm{U}(M)^2}(\beta) = 0$ in all particle-number sectors $(N_\uparrow, N_\downarrow)$ and for all $U$.
+  \item Fix a finite lattice, a particle-number sector and $\beta$ with $\Delta f(\beta, I_M, I_M) > 0$. There is a $\delta > 0$, depending on these data, such that $\Delta f(\beta, u_\uparrow, u_\downarrow) > 0$ whenever $1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)) < \delta$, while the off-diagonal weight~\eqref{eq:total-offdiag-ipr} is at least $\delta U^2 M$ whenever $1 - \min(\IPR(u_\uparrow), \IPR(u_\downarrow)) \ge \delta$. The weight~\eqref{eq:ipr-duality} is at least $\delta U^2 M$ whenever $\IPR(u_\uparrow) + \IPR(u_\downarrow) \le 1 - \delta$. A positive weight does not imply a positive cost: on the cycle with four sites, hopping $-t \le 0$ and $U > 0$, there are orbitals with $\IPR(u_\uparrow) = \IPR(u_\downarrow) = \frac{1}{2}$ and off-diagonal weight $2U^2$ for which $\Delta f = 0$ in every particle-number sector.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $P_i := u_\uparrow^\dagger E_{ii} u_\uparrow$ and $Q_i := u_\downarrow^\dagger E_{ii} u_\downarrow$. Unitarity gives $\Tr(P_i P_j) = \Tr(Q_i Q_j) = \delta_{ij}$, so $\sum_{p,q,r,s}|V_{pq;rs}|^2 = U^2\sum_{i,j}\Tr(P_i P_j)\Tr(Q_i Q_j) = U^2 M$. Fixing $p=q$ and summing over $r,s$ uses $\sum_{r,s}(Q_i)_{rs}(Q_j)^*_{rs} = \delta_{ij}$, giving $\sum_{p,r,s}|V_{pp;rs}|^2 = U^2\sum_{i,p}|(u_\uparrow)_{ip}|^4 = U^2 M\,\IPR(u_\uparrow)$; symmetrically $\sum_{p,q,r}|V_{pq;rr}|^2 = U^2 M\,\IPR(u_\downarrow)$. Setting $A = \{p=q\}$ and $B = \{r=s\}$, the indicator identity $\mathbf{1}_{(A\cup B)^c} = 1 - \mathbf{1}_A - \mathbf{1}_B + \mathbf{1}_{A\cap B}$ yields~\eqref{eq:ipr-duality}. By Cauchy--Schwarz on $\sum_p |u_{ip}|^2 = 1$, $\frac{1}{M} \le \sum_p |u_{ip}|^4 \le 1$, giving $\IPR(u) \in [\frac{1}{M}, 1]$ with equality at $1$ iff $u \in S_M \ltimes \mathrm{U}(1)^M$. For (ii), since $P_{ip} = |(u_\uparrow)_{ip}|^2$ and $Q_{ir} = |(u_\downarrow)_{ir}|^2$ satisfy $\sum_i P_{ip} = \sum_p P_{ip} = 1$, Cauchy--Schwarz yields $\sum_{p,r}(\sum_i P_{ip} Q_{ir})^2 \le \sum_{p,r}(\sum_i P_{ip})(\sum_i P_{ip} Q_{ir}^2) = \sum_{i,r} Q_{ir}^2 = M\,\IPR(u_\downarrow)$, and symmetrically $\le M\,\IPR(u_\uparrow)$; multiplying by $U^2$ and subtracting from $\sum_{p,q,r,s}|V_{pq;rs}|^2 = U^2 M$ proves~\eqref{eq:total-offdiag-ipr}. Statement (iii) follows from the Jordan--Wigner ordering along the path. The first part of (iv) follows from~\eqref{eq:ipr-duality}, \eqref{eq:total-offdiag-ipr}, the invariance of $\Delta f$ under $(S_M \ltimes \mathrm{U}(1)^M)^2$, and continuity on the compact group $\mathrm{U}(M)\times\mathrm{U}(M)$.
+
+For the last claim of~(iv), let $0,1,2,3$ be the sites in cyclic order. We form the orbitals $A_\pm = (|0\rangle \pm |2\rangle)/\sqrt{2}$ and $B_\pm = (|1\rangle \pm |3\rangle)/\sqrt{2}$ on the pairs of opposite sites, put them into the order $(A_-, A_+, B_+, B_-)$, and change the signs of the antisymmetric orbitals of the $\downarrow$ species, $A_{-\downarrow} \mapsto -A_{-\downarrow}$ and $B_{-\downarrow} \mapsto -B_{-\downarrow}$. Up to permutations and phases, this is the basis of Ref.~\cite{LevyClark2021}, SM Eq.~(10), and it has $\IPR = \frac12$. Hopping acts only between the adjacent orbitals $A_+$ and $B_+$. Its coefficient is $-2t \le 0$, and it produces no Jordan--Wigner sign. The interaction acts only within the adjacent pairs $(A_-, A_+)$ and $(B_+, B_-)$, again without such signs, and its off-diagonal pair-hopping entries are $-U/2 \le 0$. So $H$ is stoquastic in this basis in every particle-number sector. Here $V_{pp;rr} = U/2$ if $p$ and $r$ belong to the same pair of sites, and $V_{pp;rr} = 0$ otherwise. By~\eqref{eq:total-offdiag-ipr}, the off-diagonal weight is $4U^2 - 2U^2 = 2U^2$.
+\end{proof}
+
+\begin{remark}[Chains, trees and larger lattices]
+Part~(iii) of Theorem~\ref{thm:hubbard} is standard via the Jordan--Wigner transformation. Branching trees behave differently: a four-vertex star already permits six-hop two-fermion exchange cycles with nontrivial fermion-exchange sign in the site basis. The $\delta$ of part~(iv) is not explicit. Whether the trade-off can be turned into a floor for the free energy that is uniform in $M$, in a fixed filling sector, is Open Question~\ref{q:hubbard}.
+\end{remark}
+
+The next theorem computes the sign cost of one auxiliary field exactly. Consider the repulsive ($U \ge 0$) Hubbard Hamiltonian in the grand-canonical ensemble, centered at half filling, on $M \ge 1$ sites with real symmetric, spin-independent hopping matrix $T = T^{\mathsf T} = (t_{ij}) \in \mathbb{R}^{M\times M}$,
+\begin{equation}
+  K(\mu, U) := \sum_{i,j=1}^M \sum_{\sigma\in\{\uparrow,\downarrow\}} t_{ij}\,c_{i\sigma}^\dagger c_{j\sigma}
+  + U\sum_{i=1}^M \!\left(n_{i\uparrow} - \tfrac{1}{2}\right)\!\left(n_{i\downarrow} - \tfrac{1}{2}\right)
+  - \mu\sum_{i=1}^M \!\left(n_{i\uparrow} + n_{i\downarrow} - 1\right).
+  \label{eq:centered-hubbard}
+\end{equation}
+Let $K_0$ be its part without the interaction, and let $V_{\pm U} = \pm U\sum_i (n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2})$. For $L \ge 1$ Trotter slices of length $\Delta\tau = \beta/L$ we write $Z_L(\mu, \pm U) := \Tr\big[(e^{-\Delta\tau K_0} e^{-\Delta\tau V_{\pm U}})^L\big]$. The charge field consists of independent real Gaussian variables $\phi_{i,\ell} \sim \mathcal{N}(0,1)$ with coupling $\alpha = \sqrt{\Delta\tau U}$. Its weight is
+\[
+  w_L[\phi] := e^{-i\alpha\sum_{i,\ell}\phi_{i,\ell}}\det\!\big(I + B_\uparrow[\phi]\big)\det\!\big(I + B_\downarrow[\phi]\big),
+  \qquad
+  B_\uparrow[\phi] = B_\downarrow[\phi] = \prod_{\ell=1}^L e^{-\Delta\tau T} e^{\Delta\tau\mu I + i\alpha\diag(\phi_{\cdot,\ell})}.
+\]
+With $Z_{\abs,L}^{\mathrm{charge\text{-}HS}}(\mu, +U) := e^{\beta M(U/4-\mu)}\int\mathcal{D}\phi\,|w_L[\phi]|$, $Z_{\abs}^{\mathrm{charge\text{-}HS}} := \lim_{L\to\infty} Z_{\abs,L}^{\mathrm{charge\text{-}HS}}$ and $f_{\mathrm{GC}} := -(\beta M)^{-1}\ln Z$, the sign cost of the charge field is
+\[
+  \Delta f_{\mathrm{HS}}^{\mathrm{charge}} := f_{\mathrm{GC}}(\mu,+U) + (\beta M)^{-1}\ln Z_{\abs}^{\mathrm{charge\text{-}HS}}(\mu,+U).
+\]
+
+\begin{theorem}[Sign cost of the charge field]
+\label{thm:boundary}
+Let $U \ge 0$, $\mu \in \mathbb{R}$, $\beta > 0$, and let $T$ be real symmetric.
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item For every $L \ge 1$,
+  \begin{equation}
+    Z_L(\mu, +U) = e^{\beta M(U/4 - \mu)} \int \mathcal{D}\phi\, w_L[\phi],
+    \qquad
+    Z_{\abs,L}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z_L(\mu, -U).
+  \end{equation}
+  \item In the limit $L\to\infty$ this gives $Z_{\abs}^{\mathrm{charge\text{-}HS}}(\mu, +U) = Z(\mu, -U)$ at the same $\mu$, and
+  \begin{equation}
+    \Delta f_{\mathrm{HS}}^{\mathrm{charge}}(\beta, \mu, U) = f_{\mathrm{GC}}(\mu, +U) - f_{\mathrm{GC}}(\mu, -U) \ge 0 .
+  \end{equation}
+  \item On bipartite lattices with purely inter-sublattice hopping, $\Delta f_{\mathrm{HS}}^{\mathrm{charge}}(\beta, 0, U) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We have $U(n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2}) = \frac{U}{2}(n_{i\uparrow}+n_{i\downarrow}-1)^2 - \frac{U}{4}$. Decoupling the square on each slice by the Gaussian field gives the first identity in~(i). Since $T$, $\mu$ and $\alpha$ are real, complex conjugation of $B_\uparrow[\phi]$ only changes $\phi$ to $-\phi$, and the scalar phase has modulus one. Therefore
+\begin{equation}
+  |w_L[\phi]| = \det\!\big(I + B_\uparrow[\phi]\big)\,\det\!\big(I + B_\uparrow[\phi]^*\big).
+\end{equation}
+This is the weight of a field that couples to $n_{i\uparrow} - n_{i\downarrow}$. Because $\frac{U}{2}(n_{i\uparrow} - n_{i\downarrow})^2 - \frac{U}{4} = -U(n_{i\uparrow}-\frac{1}{2})(n_{i\downarrow}-\frac{1}{2})$, with the same factor $e^{\beta M(U/4 - \mu)}$, the Gaussian integral over $\phi$ gives $Z_L(\mu,-U)$. This proves~(i). The Trotter limit on both sides gives~(ii), and the cost is nonnegative because $|\int w_L| \le \int |w_L|$. For~(iii), the particle--hole transformation of one spin direction gives $Z(0,+U) = Z(0,-U)$.
+\end{proof}
+
+\begin{remark}[The discrete field]
+The identities in Theorem~\ref{thm:boundary}(i) hold in the same way for the discrete binary Hirsch field $s_{i,\ell} \in \{\pm 1\}$ with $\cos\lambda = e^{-\Delta\tau U/2}$~\cite{Hirsch1983}. They refine the repulsive-to-attractive phase-quenching mechanism of Ref.~\cite{Nicholson2016}, Eqs.~(94)--(95). In our computations the cost is strictly positive for $\mu \ne 0$ and on the non-bipartite $2\times 3$ lattice (Appendix~\ref{sec:numerics}).
+\end{remark}
+
+\begin{remark}[Other representations]
+Theorems~\ref{thm:cofactor} to~\ref{thm:hubbard} are about the entrywise cost $\Delta f(\beta,U)$ under changes of the basis. Other algorithms are not bound by them. (a)~On half-filled bipartite lattices, consider the real auxiliary field that couples to the spin. Particle--hole symmetry and Majorana time-reversal symmetries~\cite{WuZhang2005,LiJiangYao2016,Wei2016,LiYao2019} give $\det(I+B_\uparrow[\phi])\det(I+B_\downarrow[\phi]) \ge 0$, so there is no sign problem, even where bases of localized orbitals have a positive cost. (b)~Meron-cluster algorithms~\cite{ChandrasekharanWiese1999} and nested cluster algorithms~\cite{Nyfeler2008} group configurations and cancel signs within the groups. The case of Hamiltonians with vanishing geometric phase~\cite{Hen2021} is different. By Proposition~1 of Karakashian and Hen~\cite{KarakashianHen2026}, they are related to stoquastic Hamiltonians by a diagonal unitary, so $\Delta f = 0$ already holds for them.
+\end{remark}
+
+The last theorem concerns a Hamiltonian that depends on a parameter, such as $J_2/J_1$ or the coupling $J'/J_d$ of dimers.
+
+\begin{theorem}[Dependence on a parameter]
+\label{thm:qpt}
+Let $H(g) = H_0 + g H_1$ be a one-parameter family of Hermitian matrices on $\mathbb{C}^D$, let $\mathcal{G} \subseteq \mathrm{U}(D)$ be a compact subgroup, and let $e_0^{\max}(g) := \sup_{U\in\mathcal{G}} e_0(H_{\abs}^{(U)}(g))$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item The energy $e_0(H(g))$ is concave and Lipschitz continuous in $g$ with constant $N^{-1}\|H_1\|_{\op}$, and $e_0^{\max}(g)$ is Lipschitz continuous with constant $N^{-1}\|H_1\|_F$.
+  \item Suppose that $e_0(H(g))$ has a first-order level crossing at $g = g_c$, that is a downward jump $\Delta e_0'(g_c) < 0$ of its derivative, and that $e_0^{\max}(g)$ has one-sided derivatives at $g_c$ whose jump is larger than $\Delta e_0'(g_c)$, for example because it is differentiable there. Then the derivative of $\Delta f_{\min}^{\mathcal{G}}(g) = e_0(H(g)) - e_0^{\max}(g)$ is discontinuous at $g_c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The least eigenvalue is a minimum of functions that are linear in $g$, which gives the concavity, and it changes by at most the operator norm of a perturbation. Since $\big||a|-|b|\big| \le |a-b|$ holds for each entry, we have $\|H_{\abs}^{(U)}(g) - H_{\abs}^{(U)}(g')\|_F \le \|H_1\|_F\,|g-g'|$ for all $U$, and the supremum over $U$ keeps the Lipschitz constant. This proves~(i). For~(ii), we subtract the two jumps.
+\end{proof}
+
+\begin{remark}[The two norms, and kinks that cancel]
+Part~(i) of Theorem~\ref{thm:qpt} is a statement about finite lattices. For $N$ spins and a sum $H_1$ of local terms, $\|H_1\|_{\op} = O(N)$, but the Frobenius norm is only bounded by $\sqrt{D}\,\|H_1\|_{\op} = O(N 2^{N/2})$. The operator norm cannot take its place in the second constant, because the map $A \mapsto A_{\abs}$ is not a contraction in this norm. The matrix
+\[
+  A = \begin{pmatrix}0&1&i\\1&0&1\\-i&1&0\end{pmatrix}
+\]
+has $\|A\|_{\op} = \sqrt{3}$ and $\|A_{\abs}\|_{\op} = 2$. In part~(ii) the condition on $e_0^{\max}$ is needed. For the diagonal family $H(g) = g\sigma^z$, both energies have the same kink, and $\Delta f_{\min}(g) = 0$ for all $g$.
+\end{remark}
+
+\section{Numerical computations}
+\label{sec:numerics}
+
+This appendix documents the computations behind Section~\ref{sec:close} and behind the examples of Section~\ref{sec:beyond}. No theorem depends on them.
+
+\subsection{Method}
+We minimized the cost over rotations with the gradient method Adam in double precision. The unitaries were parameterized by matrix exponentials, or by an axis and an angle for each spin. Ground-state energies come from the Lanczos method. For small matrices we used full diagonalization instead, namely for all computations at positive temperature, for the Hubbard Hamiltonians, and for their comparison Hamiltonians up to dimension $500$. The minimization is not convex. The best value found is therefore only a numerical upper bound for the least cost. We write $\widehat{\Delta f}^{(1)}$ for single-site rotations, $\widehat{\Delta f}^{(2)}$ for unitaries on pairs of sites, and $\widehat{\Delta f}^{\mathrm{orb}}$ for rotations of orbitals. The energies carry the error of the eigenvalue solver. In the Lanczos runs with $18$ spins the residuals are at most $1.8\times10^{-4}$. Certified bounds are only those of Table~\ref{tab:anderson}.
+
+\subsection{Rotations of single spins}
+We studied $38$ periodic clusters with $12$, $16$ and $18$ spins at zero temperature. For each of them, Theorem~\ref{thm:thermo}(i) gives the numerical lower bound
+\[
+  \widehat{\mathrm{LB}}^{(1)} := \max\big(0,\ \tilde{e}_0(H) + \tfrac14\bar{\sigma}(H)\big),
+\]
+where $\tilde{e}_0(H)$ is the numerical ground-state energy of the cluster. Table~\ref{tab:su2} and Figure~\ref{fig:su2} compare the two bounds. Their ratio lies between $11.5\%$ and $62.8\%$ in the rows of the table with a positive lower bound.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_app_single.pdf}
+\caption{Rotations of single spins: cost and floor. The costs are the best that a numerical search over rotations found, so they are numerical upper bounds for the
+least cost. The floors for one lattice size are $\max\bigl(0, e_0(H)+\tfrac14\bar\sigma(H)\bigr)$ from Theorem~\ref{thm:thermo}, evaluated with the numerical ground-state energy.
+(a)~The XXZ model on the triangular lattice with $12$ spins. For $\Delta\ge1$ the search found nothing better than the $S^z$ basis. At $\Delta=0$ the floor is zero, because
+$\sigma_{\min}(\mathbf J_e)=0$. The stars belong to the Heisenberg model with a chiral Dzyaloshinskii--Moriya term $D=0.3\,J$ (cost $0.2738\,J$, floor $0.0366\,J$).
+(b)~The $J_1$--$J_2$ model on the $4\times4$ lattice. At each of the ten couplings, the search found no rotation better than the $S^z$ basis. The solid green line joins the six certified floors of
+Table~\ref{tab:anderson}. The cost vanishes at $J_2=0$, where the lattice is bipartite.
+(c)~Heisenberg models at positive temperature, in the $S^z$ basis, which was also the best one found at $T=0$. The floors combine \eqref{eq:finiteT-floor} with the numerical free energy of the cluster, so they are not certified.
+(d)~Heisenberg models of different sizes. The numbers are the numbers of spins. For each of them the best basis found was again the $S^z$ basis. The green bars are the floors of Table~\ref{tab:anderson}, which hold for all large lattices.}
+\label{fig:su2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Rotations of single spins on periodic clusters at zero temperature: the best cost found, $\widehat{\Delta f}^{(1)}$, and the numerical lower bound $\widehat{\mathrm{LB}}^{(1)}$ of Theorem~\ref{thm:thermo}(i) with the numerical ground-state energy $\tilde{e}_0(H)$. All values are rounded to four digits, and none of them is certified. The DM rows of the triangular lattice use the steps $\{(1,0),(0,1),(-1,-1)\}$ and $-\mathbf{D}_e$, unlike Table~\ref{tab:anderson} (see Appendix~\ref{app:anderson}).}
+\label{tab:su2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Lattice & Model & $N$ & $\tilde{e}_0(H)/J$ & $\widehat{\Delta f}^{(1)}/J$ & $\widehat{\mathrm{LB}}^{(1)}/J$ & Ratio \\
+\midrule
+Triangular & Heisenberg & $12$ & $-0.5776$ & $0.3735$ & $0.1724$ & $46.2\%$ \\
+Triangular & DM ($D=0.15$) & $12$ & $-0.6293$ & $0.3309$ & $0.1207$ & $36.5\%$ \\
+Triangular & Heisenberg & $16$ & $-0.5347$ & $0.3986$ & $0.2153$ & $54.0\%$ \\
+Triangular & XXZ ($\Delta=1.5$) & $16$ & $-0.6268$ & $0.3712$ & $0.1232$ & $33.2\%$ \\
+Triangular & DM ($D=0.30$) & $16$ & $-0.5918$ & $0.3772$ & $0.1582$ & $41.9\%$ \\
+Triangular & Heisenberg & $18$ & $-0.5811$ & $0.3522$ & $0.1689$ & $48.0\%$ \\
+\midrule
+Kagome & Heisenberg & $18$ & $-0.4471$ & $0.2236$ & $0.0529$ & $23.6\%$ \\
+Kagome & DM, alternating ($D=0.20$) & $18$ & $-0.4763$ & $0.2054$ & $0.0237$ & $11.5\%$ \\
+\midrule
+Pyrochlore & Heisenberg & $16$ & $-0.5506$ & $0.3831$ & $0.1994$ & $52.1\%$ \\
+Pyrochlore & XXZ ($\Delta=1.5$) & $16$ & $-0.6454$ & $0.3537$ & $0.1046$ & $29.6\%$ \\
+\midrule
+Square & $J_2/J_1 = 0.00$ & $16$ & $-0.7018$ & $0.0000$ & $0.0000$ & --- \\
+Square & $J_2/J_1 = 0.50$ & $16$ & $-0.5286$ & $0.3832$ & $0.2214$ & $57.8\%$ \\
+Square & $J_2/J_1 = 0.65$ & $16$ & $-0.5394$ & $0.4547$ & $0.2856$ & $62.8\%$ \\
+Square & $J_2/J_1 = 1.00$ & $16$ & $-0.7685$ & $0.4307$ & $0.2315$ & $53.8\%$ \\
+\midrule
+Square & XY & $16$ & $-0.5625$ & $0.0000$ & $0.0000$ & --- \\
+Honeycomb & Kitaev & $12$ & $-0.2042$ & $0.0617$ & $0.0000$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Anisotropic and DM couplings.} On the triangular lattice with $12$ spins, the XY model ($\Delta = 0$) has $\sigma_{\min}(\mathbf{J}_e) = 0$, and the lower bound is zero. Here rotations help: they reduce the cost from $0.4289\,J_\perp$ in the $S^z$ basis to $0.3122\,J_\perp$. For $\Delta \in \{0.75, 1.0, 1.25, 1.5\}$ the lower bound is positive, and at $\Delta = 1$ it is $0.1724\,J$ against a best cost of $0.3735\,J$. The DM models on the triangular and pyrochlore lattices have a uniform vector $\mathbf{D} = D\hat{z}$ on directed bonds. They do not follow the pattern of DM vectors that Moriya's rules give for a specific crystal. On the kagome lattice with $18$ spins and $D = 0.20\,J$, we chose the arrows $0\to1\to2\to0$ on the up triangles and $1\to0\to2\to1$ on the down triangles. This pattern of alternating chirality differs from that of herbertsmithite, where the arrows run in the same sense around all triangles~\cite{Cepas2008,Essafi2017}. For the latter, $e_0(H) \approx -0.5012\,J$ at $D/J = 0.20$, which is below $-0.50\,J$, and our lower bound is zero.
+
+\emph{Square lattice.} On the $4\times4$ lattice, the best cost at $J_2 = 0$ is zero, as it should be. In the frustrated regime $J_2/J_1 \approx 0.45$ to $0.65$, which is much studied for its possible spin-liquid phase~\cite{NomuraImada2021,ChenHeyl2024}, both bounds rise steeply, to $0.2741\,J_1$ and $0.4403\,J_1$ at $J_2/J_1 = 0.60$. The lower bound is largest at $J_2/J_1 = 0.65$. The best cost has its maximum $0.4568\,J_1$ at $J_2/J_1 = 0.75$, and falls to $0.4307\,J_1$ at $J_2/J_1 = 1$.
+
+\emph{Positive temperature.} For the triangular, kagome and square ($J_2 = 0.5\,J_1$) lattices with $12$ spins, we computed the cost at ten temperatures each, with $\beta J$ between $0.5$ and $10$, in the basis selected at zero temperature. The infimum over $p$ in~\eqref{eq:finiteT-floor} was taken over a grid of $8000$ points. Each point gives a valid upper bound for $f_\beta(H_{\abs}^{(U)})$, so the bound remains valid on the grid. The floors are positive from $\beta J = 1.5$ on for the triangular lattice ($0.0181\,J$) and the square lattice ($0.0828\,J_1$), and from $\beta J = 6$ on for the kagome lattice ($0.0228\,J$, and $0.0391\,J$ at $\beta J = 10$).
+
+\emph{Test cases.} The XY model on the $4\times4$ square lattice has the best cost zero. The Kitaev model on the honeycomb lattice with $12$ spins has $\sigma_{\min}(\mathbf{J}_e) = 0$, and its best cost is $0.0617\,J$.
+
+\subsection{Unitaries on pairs of sites}
+\label{sec:numerics-pairs}
+Here the sites are grouped into dimers, and each dimer has its own unitary in $\mathrm{U}(4)$. Since $\mathrm{SU}(2)^N \subset \mathrm{U}(4)^{N/2}$, we always count the best single-site rotation, including the $S^z$ basis, among the candidates. Table~\ref{tab:cluster} and Figure~\ref{fig:cluster} show the results.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_app_cluster.pdf}
+\caption{Bases of two spins and more.
+(a)~The Shastry--Sutherland model on $16$ spins, in the $S^z$ basis or the best rotation found, and in the singlet--triplet basis of the dimers. At the sampled couplings
+$J'/J_d=0$, $0.2$, $0.4$ and $0.5$ the cost in the dimer basis is zero to the precision of the computation. From $J'/J_d=0.6$ on it is positive again, before the transition near
+$0.675$~\cite{Corboz2013}. The floor (dashed) holds for rotations of single spins only.
+(b)~Best costs found with one-site bases (circles) and with two-site bases (diamonds). On the kagome and triangular lattices the search over two-site bases found no improvement.
+(c)~The squared weight of the terms that change both of two clusters, for $J=1$. Blue: the smallest value among $1000$ random bases for each cluster size. Orange: the basis of the
+singlet and the $\mathbb Z_3$ Fourier transform of the triplets on one cluster, and the $S^z$ basis on the other. Green: the floors of Theorem~\ref{thm:cluster}. If two bonds share a spin, the sum
+$\frac1{16}\sum J_{ab}^2$ (cross) is no longer a floor. For the three bonds, $1000$ random bases gave no value below $0.2563$.}
+\label{fig:cluster}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Costs at zero temperature for the best single-site rotation, for the singlet--triplet basis of the dimers, and for the best basis on pairs of sites. The single-site column includes the $S^z$ basis, and the last basis is the best among all candidates. The values are numerical upper bounds for the least costs, rounded to four digits. The unit is $J_d$ for the Shastry--Sutherland model and $J_1$ for the square lattice.}
+\label{tab:cluster}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Lattice & $e_0(H)/J$ & $\widehat{\Delta f}^{(1)}/J$ & $\Delta f_{\mathrm{ST}}/J$ & $\widehat{\Delta f}^{(2)}/J$ & Ratio $\widehat{\Delta f}^{(2)}/\widehat{\Delta f}^{(1)}$ \\
+\midrule
+Shastry--Sutherland $N=16$ ($J'=0.50$) & $-0.3750$ & $0.1222$ & $0.0000$ & $0.0000$ & $0$ \\
+Shastry--Sutherland $N=16$ ($J'=0.675$) & $-0.3805$ & $0.2180$ & $0.1030$ & $0.1030$ & $0.4725$ \\
+Shastry--Sutherland $N=16$ ($J'=1.00$) & $-0.6015$ & $0.2029$ & $0.1286$ & $0.1286$ & $0.6340$ \\
+\midrule
+Square $N=16$ ($J_2=0.50$) & $-0.5286$ & $0.3832$ & $0.2424$ & $0.2424$ & $0.6325$ \\
+Kagome $N=12$ & $-0.4537$ & $0.2292$ & $0.2353$ & $0.2292$ & $1.0000$ \\
+Triangular $N=12$ & $-0.5776$ & $0.3735$ & $0.5301$ & $0.3735$ & $1.0000$ \\
+Triangular $N=16$ & $-0.5347$ & $0.3986$ & $0.5498$ & $0.3986$ & $1.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Shastry--Sutherland model.} We used the $4\times4$ lattice with eight dimers. The best cost of a single-site rotation rises through the dimer phase, from $0.0121$ at $J'/J_d = 0.2$ to $0.0719$ at $0.4$ and $0.1222$ at $0.5$. Its largest value $0.2180$ lies near the transition between the dimer and the plaquette phase at $J'/J_d \approx 0.675$~\cite{Corboz2013}. In the singlet--triplet basis $U_{\mathrm{ST}}$ of the dimers, the cost is zero within the precision of the solver at the couplings $J'/J_d = 0, 0.2, 0.4, 0.5$. For $J'/J_d \ge 0.60$ the comparison energy falls below $-\frac38 J_d$, before the physical transition and in agreement with~\cite{Wessel2018}. The cost then returns, with values $0.0544$, $0.0902$ and $0.1030$ up to $J'/J_d = 0.675$, and $0.1286$ at $J'/J_d = 1$.
+
+\emph{Frustrated lattices.} On the triangular lattice with $12$ and $16$ spins and on the kagome lattice with $12$ spins, the search over $\mathrm{U}(4)^{N/2}$ did not improve on the $S^z$ basis. Separate runs that started close to this basis ended less than $0.0003\,J$ above its cost. The basis $U_{\mathrm{ST}}$ is much worse on the triangular lattice, but on the square lattice with $16$ spins and $J_2 = 0.5\,J_1$ it lowers the cost by about $37\%$.
+
+\emph{Off-diagonal weight.} We drew $3000$ random pairs of unitaries for a single bond between clusters of $2$, $3$ and $4$ sites. The least normalized weights $\|h_{ab}^{(2)}\|_F^2/(d_A d_B J_{ab}^2)$ were $0.0775$, $0.1290$ and $0.1572$. They lie above the floor $\frac{1}{16} = 0.0625$ of Theorem~\ref{thm:cluster}(ii) and approach the value $\frac{3}{16}$ of maximally entangled bases as the clusters grow. For two and three bonds that share sites, the basis $U_{\mathrm{DFT}}$ gives exactly $\frac{1}{12}$ and $\frac16$, as stated in Theorem~\ref{thm:cluster}(iii). In $1000$ random trials for the three bonds, the least weight was $0.2563$.
+
+\subsection{Orbitals in the Hubbard model}
+We studied $50$ points at zero temperature on periodic lattices with $2\times2$, $2\times3$ and $2\times4$ sites. The hopping is $-t$ on each edge, counted once also where the periodic lattice would double it, and the largest Hilbert space has dimension $4900$. Table~\ref{tab:hubbard} and Figure~\ref{fig:hubbard} show the costs in the site basis, in the eigenbasis of the hopping matrix, and in the best basis found. The cost in the eigenbasis of the hopping matrix depends on the choice of basis in its degenerate eigenspaces. For $(N_\uparrow, N_\downarrow) = (2,1)$ and $U = 8t$ on the $2\times2$ lattice, three different choices give the costs $0.5659$, $0.6712$ and $0.8210$. The last one is used in Table~\ref{tab:hubbard}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_app_hubbard.pdf}
+\caption{The Hubbard model.
+(a)~Cost at zero temperature on periodic $2\times3$ and $2\times4$ lattices. Doped means $(N_\uparrow,N_\downarrow)=(3,2)$ on $2\times3$ and $(3,3)$ on $2\times4$. The vertical axis is linear up
+to $0.1$ and logarithmic above.
+(b)~The inverse participation ratio of the best basis found, for the fillings $(N_\uparrow,N_\downarrow)$. The value $1$ is the site basis. The search is only local and can miss the best basis (see the text).
+(c)~The cost $\Delta f_{\mathrm{HS}}^{\mathrm{charge}}=f_{\mathrm{GC}}(\mu,+U)-f_{\mathrm{GC}}(\mu,-U)$ of Theorem~\ref{thm:boundary} at $\beta t=4$. The crosses belong to the $2\times3$ lattice at $\mu=0$.}
+\label{fig:hubbard}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Hubbard model at zero temperature: costs per site in units of $t$ in the site basis, in the eigenbasis of the hopping matrix, and in the best basis found, whose participation ratio is given in the last column. On the $2\times2$ lattice there is a basis with cost zero for every $U>0$ (Theorem~\ref{thm:hubbard}(iv)).}
+\label{tab:hubbard}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Lattice & $(N_\uparrow, N_\downarrow)$ & $U/t$ & $\Delta f_{\mathrm{site}}$ & $\Delta f_{\mathrm{kin}}$ & $\widehat{\Delta f}^{\mathrm{orb}}$ & $\IPR$ \\
+\midrule
+$2\times 2$ ($M=4$) & $(2,1)$ doped & $4.0$ & $0.1780$ & $0.2285$ & $0.0106$ & $0.500$ \\
+$2\times 2$ ($M=4$) & $(2,1)$ doped & $8.0$ & $0.1436$ & $0.8210$ & $0.0343$ & $0.500$ \\
+$2\times 2$ ($M=4$) & $(2,1)$ doped & $16.0$ & $0.1108$ & $2.0932$ & $0.1108$ & $1.000$ \\
+\midrule
+$2\times 3$ ($M=6$) & $(3,2)$ doped & $4.0$ & $0.3433$ & $0.5663$ & $0.2572$ & $0.333$ \\
+$2\times 3$ ($M=6$) & $(3,2)$ doped & $8.0$ & $0.2323$ & $1.8201$ & $0.2323$ & $1.000$ \\
+$2\times 3$ ($M=6$) & $(3,2)$ doped & $16.0$ & $0.1358$ & $4.2875$ & $0.1358$ & $1.000$ \\
+\midrule
+$2\times 4$ ($M=8$) & $(4,4)$ half-filled & $4.0$ & $0.2445$ & $1.2802$ & $0.2445$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(4,4)$ half-filled & $16.0$ & $0.0158$ & $7.2646$ & $0.0158$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(4,3)$ doped & $8.0$ & $0.2253$ & $3.3170$ & $0.2253$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(4,3)$ doped & $16.0$ & $0.1418$ & $7.2758$ & $0.1418$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(3,3)$ doped & $8.0$ & $0.2417$ & $3.1938$ & $0.2417$ & $1.000$ \\
+$2\times 4$ ($M=8$) & $(3,3)$ doped & $16.0$ & $0.1655$ & $7.1617$ & $0.1655$ & $1.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $U = 0$ the eigenbasis of the hopping matrix has no cost. Its participation ratios lie between $0.222$ and $0.362$. At intermediate coupling, $U/t = 2$ to $6$, the search finds orbitals between the two limits that beat both of them. On the $2\times3$ lattice with $(N_\uparrow, N_\downarrow) = (3,2)$ and $U = 4t$, for example, the site basis costs $0.3433$, the eigenbasis of the hopping matrix $0.5663$, and the best basis found, with $\IPR = 0.333$, costs $0.2572$. At strong coupling, no run improved on the site basis. This holds for $U/t \ge 4$ on the $2\times4$ lattice, for $U/t \ge 8$ on the $2\times3$ lattice and at $U/t = 16$ on the $2\times2$ lattice. The cost of the eigenbasis of the hopping matrix grows linearly in $U$ up to $7.28$.
+
+These searches can miss the best basis. On the $2\times2$ lattice, the orbitals from the proof of Theorem~\ref{thm:hubbard}(iv) have no cost for any $U > 0$, and the search missed them at all sampled $U > 0$.
+
+For the charge field of Theorem~\ref{thm:boundary} we computed the cost at $\beta = 4$. On the bipartite $2\times2$ lattice the cost vanishes at $\mu = 0$ to eight digits, for $U/t \in \{2,4,8,12,16\}$, and rises to $2.740$ at $\mu = 3$. The $2\times3$ lattice contains cycles of length three and is not bipartite. There the cost is positive already at $\mu = 0$, with values from $0.0077$ to $0.0339$, and rises to $2.651$ at $\mu = 3$.
+
+\subsection{Search over the axes of the spins}
+\label{sec:numerics-checks}
+To test Conjecture~\ref{conj:identity}, we searched over the axes of the spins with a separate program. From none of $496$ random starting points did it find a lower cost than that of parallel axes. The search covered the triangular lattice with $9$, $12$ and $16$ sites, the kagome lattice with $12$ and the pyrochlore lattice with $16$ sites, and the square lattice with $9$, $12$ and $16$ sites at several values of $J_2/J_1$. With $16$ sites, all $24$ patterns of tilted axes that we tried raised the cost, for each of six angles. Among the $141$ connected graphs with three to six sites, we found four on which parallel axes are not the best. The tetrahedron is one of them.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{SavaryBalents2017}
+Lucile Savary and Leon Balents.
+\newblock Quantum spin liquids: a review.
+\newblock {\em Rep. Prog. Phys.}, 80:016502, 2017.
+
+\bibitem{Sandvik2010}
+Anders~W. Sandvik.
+\newblock Computational studies of quantum spin systems.
+\newblock {\em AIP Conf. Proc.}, 1297:135--338, 2010.
+
+\bibitem{Loh1990}
+E.~Y. Loh, J.~E. Gubernatis, R.~T. Scalettar, S.~R. White, D.~J. Scalapino, and
+  R.~L. Sugar.
+\newblock Sign problem in the numerical simulation of many-electron systems.
+\newblock {\em Phys. Rev. B}, 41:9301--9307, 1990.
+
+\bibitem{TroyerWiese2005}
+Matthias Troyer and Uwe-Jens Wiese.
+\newblock Computational complexity and fundamental limitations to fermionic
+  quantum {Monte Carlo} simulations.
+\newblock {\em Phys. Rev. Lett.}, 94:170201, 2005.
+
+\bibitem{Foulkes2001}
+W.~M.~C. Foulkes, L.~Mitas, R.~J. Needs, and G.~Rajagopal.
+\newblock Quantum {Monte Carlo} simulations of solids.
+\newblock {\em Rev. Mod. Phys.}, 73:33--83, 2001.
+
+\bibitem{MarvianLidarHen2019}
+Milad Marvian, Daniel~A. Lidar, and Itay Hen.
+\newblock On the computational complexity of curing non-stoquastic
+  {Hamiltonians}.
+\newblock {\em Nat. Commun.}, 10:1571, 2019.
+
+\bibitem{Marshall1955}
+W.~Marshall.
+\newblock Antiferromagnetism.
+\newblock {\em Proc. R. Soc. Lond. A}, 232:48--68, 1955.
+
+\bibitem{HeneliusSandvik2000}
+Patrik Henelius and Anders~W. Sandvik.
+\newblock Sign problem in {Monte Carlo} simulations of frustrated quantum spin systems.
+\newblock {\em Phys. Rev. B}, 62:1102--1113, 2000.
+
+\bibitem{Hangleiter2020}
+Dominik Hangleiter, Ingo Roth, Daniel Nagaj, and Jens Eisert.
+\newblock Easing the {Monte Carlo} sign problem.
+\newblock {\em Sci. Adv.}, 6:eabb8341, 2020.
+
+\bibitem{MurotaTodo2025}
+Keisuke Murota and Synge Todo.
+\newblock Local basis transformation to mitigate negative sign problems, 2025.
+\newblock arXiv:2501.18069.
+
+\bibitem{Herz2026}
+Julius~S. Herz, Robin Sch{\"a}fer, Mat{\'i}as~G. Gonzalez, and David~J. Luitz.
+\newblock Sign-optimized quantum {Monte Carlo}, 2026.
+\newblock arXiv:2607.24679.
+
+\bibitem{KlassenTerhal2019}
+Joel Klassen and Barbara~M. Terhal.
+\newblock Two-local qubit {Hamiltonians}: when are they stoquastic?
+\newblock {\em Quantum}, 3:139, 2019.
+
+\bibitem{Prokofev1998}
+N.~V. Prokof'ev, B.~V. Svistunov, and I.~S. Tupitsyn.
+\newblock Exact, complete, and universal continuous-time worldline {Monte
+  Carlo} approach to the statistics of discrete quantum systems.
+\newblock {\em J. Exp. Theor. Phys.}, 87:310--321,
+  1998.
+
+\bibitem{Klassen2020}
+Joel Klassen, Milad Marvian, Stephen Piddock, Marios Ioannou, Itay Hen, and
+  Barbara~M. Terhal.
+\newblock Hardness and ease of curing the sign problem for two-local qubit
+  {Hamiltonians}.
+\newblock {\em SIAM J. Comput.}, 49:1332--1362, 2020.
+
+\bibitem{Ioannou2020}
+Marios Ioannou, Stephen Piddock, Milad Marvian, Joel Klassen, and Barbara~M.
+  Terhal.
+\newblock Termwise versus globally stoquastic local {Hamiltonians}: questions
+  of complexity and sign-curing, 2020.
+\newblock arXiv:2007.11964.
+
+\bibitem{Bravyi2008}
+Sergey Bravyi, David~P. DiVincenzo, Roberto Oliveira, and Barbara~M. Terhal.
+\newblock The complexity of stoquastic local {Hamiltonian} problems.
+\newblock {\em Quantum Inf. Comput.}, 8:361--385, 2008.
+
+\bibitem{Hen2021}
+Itay Hen.
+\newblock Determining quantum {Monte Carlo} simulability with geometric phases.
+\newblock {\em Phys. Rev. Research}, 3:023080, 2021.
+
+\bibitem{Hastings2016}
+Matthew~B. Hastings.
+\newblock How quantum are non-negative wavefunctions?
+\newblock {\em J. Math. Phys.}, 57:015210, 2016.
+
+\bibitem{RingelKovrizhin2017}
+Zohar Ringel and Dmitry~L. Kovrizhin.
+\newblock Quantized gravitational responses, the sign problem, and quantum
+  complexity.
+\newblock {\em Sci. Adv.}, 3:e1701758, 2017.
+
+\bibitem{Golan2020}
+Omri Golan, Adam Smith, and Zohar Ringel.
+\newblock Intrinsic sign problem in fermionic and bosonic chiral topological
+  matter.
+\newblock {\em Phys. Rev. Research}, 2:043032, 2020.
+
+\bibitem{Ellison2021}
+Tyler~D. Ellison, Kohtaro Kato, Zi-Wen Liu, and Timothy~H. Hsieh.
+\newblock Symmetry-protected sign problem and magic in quantum phases of
+  matter.
+\newblock {\em Quantum}, 5:612, 2021.
+
+\bibitem{LevyClark2021}
+Ryan Levy and Bryan~K. Clark.
+\newblock Mitigating the sign problem through basis rotations.
+\newblock {\em Phys. Rev. Lett.}, 126:216401, 2021.
+
+\bibitem{Booth2009}
+George~H. Booth, Alex J.~W. Thom, and Ali Alavi.
+\newblock Fermion {Monte Carlo} without fixed nodes: A game of life, death, and
+  annihilation in {Slater} determinant space.
+\newblock {\em J. Chem. Phys.}, 131:054106, 2009.
+
+\bibitem{Shepherd2014}
+James~J. Shepherd, Gustavo~E. Scuseria, and James~S. Spencer.
+\newblock Sign problem in full configuration interaction quantum {Monte Carlo}:
+  Linear and sublinear representation regimes for the exact wave function.
+\newblock {\em Phys. Rev. B}, 90:155130, 2014.
+
+\bibitem{ShastrySutherland1981}
+B.~Sriram Shastry and Bill Sutherland.
+\newblock Exact ground state of a quantum mechanical antiferromagnet.
+\newblock {\em Physica B+C}, 108:1069--1070, 1981.
+
+\bibitem{Wessel2018}
+Stefan Wessel, I.~Niesen, J.~Stapmanns, B.~Normand, F.~Mila, P.~Corboz, and
+  A.~Honecker.
+\newblock Thermodynamic properties of the {Shastry-Sutherland} model from
+  quantum {Monte Carlo} simulations.
+\newblock {\em Phys. Rev. B}, 98:174432, 2018.
+
+\bibitem{Alet2016}
+Fabien Alet, Kedar Damle, and Sumiran Pujari.
+\newblock Sign-problem-free {Monte Carlo} simulation of certain frustrated
+  quantum magnets.
+\newblock {\em Phys. Rev. Lett.}, 117:197203, 2016.
+
+\bibitem{Honecker2016}
+Andreas Honecker, Stefan Wessel, R.~Kerkdyk, Thomas Pruschke, Fr{\'e}d{\'e}ric
+  Mila, and Bruce Normand.
+\newblock Thermodynamic properties of highly frustrated quantum spin ladders:
+  Influence of many-particle bound states.
+\newblock {\em Phys. Rev. B}, 93:054408, 2016.
+
+\bibitem{Weber2022}
+Lukas Weber, Nils Caci, and Stefan Wessel.
+\newblock Cluster quantum {Monte Carlo} study of two-dimensional weakly coupled
+  frustrated trimer antiferromagnets.
+\newblock {\em Phys. Rev. B}, 106:035141, 2022.
+
+\bibitem{DEmidio2020}
+Jonathan D'Emidio, Stefan Wessel, and Fr{\'e}d{\'e}ric Mila.
+\newblock Reduction of the sign problem near {$T=0$} in quantum {Monte Carlo}
+  simulations.
+\newblock {\em Phys. Rev. B}, 102:064420, 2020.
+
+\bibitem{Zhang2022}
+Xu~Zhang, Gaopei Pan, Xiao~Yan Xu, and Zi~Yang Meng.
+\newblock Fermion sign bounds theory in quantum {Monte Carlo} simulation.
+\newblock {\em Phys. Rev. B}, 106:035121, 2022.
+
+\bibitem{Mondaini2022}
+Rubem Mondaini, S.~Tarat, and Richard~T. Scalettar.
+\newblock Quantum critical points and the sign problem.
+\newblock {\em Science}, 375:418--424, 2022.
+
+\bibitem{Anderson1951}
+P.~W. Anderson.
+\newblock Limits on the energy of the antiferromagnetic ground state.
+\newblock {\em Phys. Rev.}, 83:1260, 1951.
+
+\bibitem{Viteritti2026}
+Luciano~Loris Viteritti, Riccardo Rende, Subir Sachdev, and Giuseppe Carleo.
+\newblock Approaching the thermodynamic limit with neural-network quantum
+  states, 2026.
+\newblock arXiv:2602.02665.
+
+\bibitem{Hagymasi2021}
+Imre Hagym{\'a}si, Robin Sch{\"a}fer, Roderich Moessner, and David~J. Luitz.
+\newblock Possible inversion symmetry breaking in the {$S=1/2$} pyrochlore
+  {Heisenberg} magnet.
+\newblock {\em Phys. Rev. Lett.}, 126:117204, 2021.
+
+\bibitem{Gong2014}
+Shou-Shu Gong, Wei Zhu, D.~N. Sheng, Olexei~I. Motrunich, and Matthew P.~A.
+  Fisher.
+\newblock Plaquette ordered phase and quantum phase diagram in the spin-{$1/2$}
+  {$J_1$--$J_2$} square {Heisenberg} model.
+\newblock {\em Phys. Rev. Lett.}, 113:027201, 2014.
+
+\bibitem{Depenbrock2012}
+Stefan Depenbrock, Ian~P. McCulloch, and Ulrich Schollw{\"o}ck.
+\newblock Nature of the spin-liquid ground state of the {$S=1/2$} {Heisenberg}
+  model on the kagome lattice.
+\newblock {\em Phys. Rev. Lett.}, 109:067201, 2012.
+
+\bibitem{Thompson1972}
+Robert~C. Thompson.
+\newblock Principal submatrices {IX}: Interlacing inequalities for singular
+  values of submatrices.
+\newblock {\em Linear Algebra Appl.}, 5:1--12, 1972.
+
+\bibitem{KranitzPenc2026}
+P{\'e}ter Kr{\'a}nitz and Karlo Penc.
+\newblock Rigorous {Anderson}-type lower bounds on the ground-state energy of
+  the pyrochlore {Heisenberg} antiferromagnet, 2026.
+\newblock arXiv:2601.07800.
+
+\bibitem{Blankenbecler1981}
+R.~Blankenbecler, D.~J. Scalapino, and R.~L. Sugar.
+\newblock {Monte Carlo} calculations of coupled boson-fermion systems. {I}.
+\newblock {\em Phys. Rev. D}, 24:2278--2286, 1981.
+
+\bibitem{WuZhang2005}
+Congjun Wu and Shou-Cheng Zhang.
+\newblock Sufficient condition for absence of the sign problem in the fermionic
+  quantum {Monte Carlo} algorithm.
+\newblock {\em Phys. Rev. B}, 71:155115, 2005.
+
+\bibitem{LiJiangYao2016}
+Zi-Xiang Li, Yi-Fan Jiang, and Hong Yao.
+\newblock Majorana-time-reversal symmetries: A fundamental principle for
+  sign-problem-free quantum {Monte Carlo} simulations.
+\newblock {\em Phys. Rev. Lett.}, 117:267002, 2016.
+
+\bibitem{Wei2016}
+Z.~C. Wei, Congjun Wu, Yi~Li, Shiwei Zhang, and T.~Xiang.
+\newblock Majorana positivity and the fermion sign problem of quantum {Monte
+  Carlo} simulations.
+\newblock {\em Phys. Rev. Lett.}, 116:250601, 2016.
+
+\bibitem{LiYao2019}
+Zi-Xiang Li and Hong Yao.
+\newblock Sign-problem-free fermionic quantum {Monte Carlo}: Developments and
+  applications.
+\newblock {\em Annu. Rev. Condens. Matter Phys.}, 10:337--356, 2019.
+
+\bibitem{Hirsch1983}
+J.~E. Hirsch.
+\newblock Discrete {Hubbard-Stratonovich} transformation for fermion lattice
+  models.
+\newblock {\em Phys. Rev. B}, 28:4059--4061, 1983.
+
+\bibitem{Nicholson2016}
+Amy~N. Nicholson.
+\newblock Lattice methods and effective field theory.
+\newblock In {\em An Advanced Course in Computational Nuclear Physics}, volume
+  936 of {\em Lect. Notes Phys.}, pages 155--236. Springer, 2017.
+
+\bibitem{ChandrasekharanWiese1999}
+Shailesh Chandrasekharan and Uwe-Jens Wiese.
+\newblock Meron-cluster solution of fermion sign problems.
+\newblock {\em Phys. Rev. Lett.}, 83:3116--3119, 1999.
+
+\bibitem{Nyfeler2008}
+Matthias Nyfeler, F.-J. Jiang, F.~K{\"a}mpfer, and U.-J. Wiese.
+\newblock Nested cluster algorithm for frustrated quantum antiferromagnets.
+\newblock {\em Phys. Rev. Lett.}, 100:247206, 2008.
+
+\bibitem{KarakashianHen2026}
+Armen Karakashian and Itay Hen.
+\newblock Dismantling the stoquastic dichotomy, 2026.
+\newblock arXiv:2607.18596.
+
+\bibitem{WesselTroyer2005}
+S.~Wessel and M.~Troyer.
+\newblock Supersolid hard-core bosons on the triangular lattice.
+\newblock {\em Phys. Rev. Lett.}, 95:127205, 2005.
+
+\bibitem{Isakov2006}
+S.~V. Isakov, S.~Wessel, R.~G. Melko, K.~Sengupta, and Yong~Baek Kim.
+\newblock Hard-core bosons on the kagome lattice: valence-bond solids and their quantum melting.
+\newblock {\em Phys. Rev. Lett.}, 97:147202, 2006.
+
+\bibitem{Banerjee2008}
+Argha Banerjee, Sergei~V. Isakov, Kedar Damle, and Yong~Baek Kim.
+\newblock Unusual liquid state of hard-core bosons on the pyrochlore lattice.
+\newblock {\em Phys. Rev. Lett.}, 100:047208, 2008.
+
+\bibitem{Liao2017}
+H.~J. Liao, Z.~Y. Xie, J.~Chen, Z.~Y. Liu, H.~D. Xie, R.~Z. Huang, B.~Normand,
+  and T.~Xiang.
+\newblock Gapless spin-liquid ground state in the {$S=1/2$} kagome
+  antiferromagnet.
+\newblock {\em Phys. Rev. Lett.}, 118:137202, 2017.
+
+\bibitem{NomuraImada2021}
+Yusuke Nomura and Masatoshi Imada.
+\newblock Dirac-type nodal spin liquid revealed by refined quantum many-body
+  solver using neural-network wave function, correlation ratio, and level
+  spectroscopy.
+\newblock {\em Phys. Rev. X}, 11:031034, 2021.
+
+\bibitem{Verstraete2002}
+Frank Verstraete and Henri Verschelde.
+\newblock Fidelity of mixed states of two qubits.
+\newblock {\em Phys. Rev. A}, 66:022307, 2002.
+
+\bibitem{Cepas2008}
+O.~C{\'e}pas, C.~M. Fong, P.~W. Leung, and C.~Lhuillier.
+\newblock Quantum phase transition induced by {Dzyaloshinskii-Moriya}
+  interactions in the kagome antiferromagnet.
+\newblock {\em Phys. Rev. B}, 78:140405, 2008.
+
+\bibitem{Essafi2017}
+Karim Essafi, Owen Benton, and L.~D.~C. Jaubert.
+\newblock Generic nearest-neighbor kagome model: {XYZ} and
+  {Dzyaloshinskii-Moriya} couplings with comparison to the pyrochlore-lattice
+  case.
+\newblock {\em Phys. Rev. B}, 96:205126, 2017.
+
+\bibitem{ChenHeyl2024}
+Ao~Chen and Markus Heyl.
+\newblock Empowering deep neural quantum states through efficient optimization.
+\newblock {\em Nat. Phys.}, 20:1476--1481, 2024.
+
+\bibitem{Corboz2013}
+Philippe Corboz and Fr{\'e}d{\'e}ric Mila.
+\newblock Tensor network study of the {Shastry-Sutherland} model in zero
+  magnetic field.
+\newblock {\em Phys. Rev. B}, 87:115144, 2013.
+
+\end{thebibliography}
+\end{document}
